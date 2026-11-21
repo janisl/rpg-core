@@ -7,4 +7,3 @@ script = ExtResource("1_gjx6s")
 attribute_type = 6
 display_name = "ATTRIBUTE Lockpicking"
 max_value = 100.0
-initial_value = 1.0

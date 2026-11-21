@@ -1,16 +1,14 @@
 class_name LockpickMinigame
 extends Node3D
 
-const MIN_RANGE := 0.0
-const LOCKPICK_SUCCESS_ZONE := -90.0
+const MIN_PICK_PIVOT_ANGLE := -90.0
+const MAX_PICK_PIVOT_ANGLE := 90.0
+const MAX_KEYHOLE_PIVOT_ANGLE := -90.0
 
 signal unlocked
 signal cancelled
 signal lockpick_broke
 
-@export var default_sweet_spot_range: float = 10.0
-
-@export var max_range := 10.0
 @export var lockpick_move_sensitivity := 0.003
 
 @export var lockpick_pivot: Node3D
@@ -22,9 +20,11 @@ signal lockpick_broke
 
 @export var keyhole_rotation_speed := 4.0
 
-@export_subgroup("Attribute Skill Settings")
-@export var attribute_influences_difficulty := true
-@export var attribute_influences_lockpick_health := true
+@export_subgroup("Skill Settings")
+@export var min_sweet_spot_width := 3.0
+@export var max_sweet_spot_width := 45.0
+@export var success_angle := -85.0
+@export var attribute_influences_lockpick_health := false
 
 @export_subgroup("Animations")
 @export var start_animation := "start"
@@ -47,21 +47,17 @@ var _is_turning_keyhole := false
 var _is_changing_lockpicks := false
 var _is_jiggling := false
 
-var _sweet_spot_range: float
-var _lockpick_spot: float
+var _effective_difficulty: float
+var _sweet_spot_width: float
 var _sweet_spot := 0.0
 
 var _lockpick_attribute: BaseAttribute
-
-var _unlock_difficulty_modifier := 1.0
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 
 func _ready() -> void:
-	_lockpick_spot = max_range / 2
 	_lockpick_health = lockpick_health_max
-	_sweet_spot_range = default_sweet_spot_range
 
 	animation_player.play(start_animation)
 	await animation_player.animation_finished
@@ -75,18 +71,17 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		if not _is_turning_keyhole and not _is_changing_lockpicks and not _is_unlocked:
 			lockpick_pivot.rotate_z(-event.relative.x * lockpick_move_sensitivity)
-			lockpick_pivot.rotation.z = clampf(lockpick_pivot.rotation.z, deg_to_rad(-90), deg_to_rad(90))
+			lockpick_pivot.rotation.z = clampf(lockpick_pivot.rotation.z, deg_to_rad(MIN_PICK_PIVOT_ANGLE), deg_to_rad(MAX_PICK_PIVOT_ANGLE))
 
 
 func _physics_process(delta: float) -> void:
-	_lockpick_spot = snappedf(remap(rad_to_deg(lockpick_pivot.rotation.z), -90, 90, MIN_RANGE, max_range), 0.1)
-
 	if not _is_unlocked:
 		_handle_keyhole(delta)
 
 
-func pass_player_attribute(passed_lockpick_attribute: BaseAttribute) -> void:
-	_lockpick_attribute = passed_lockpick_attribute
+func intialize(player: Player, difficulty: float) -> void:
+	_lockpick_attribute = player.player_attributes.get(BaseAttribute.AttributeType.LOCKPICKING)
+	_effective_difficulty = clampf(difficulty - _lockpick_attribute.value, 0.0, 100.0) / 100.0
 	_set_attribute_dependencies()
 
 
@@ -111,15 +106,13 @@ func exit_game() -> void:
 
 func _place_sweetspot() -> void:
 	var rand_range: RandomNumberGenerator = RandomNumberGenerator.new()
-	_sweet_spot = snappedf(rand_range.randf_range(MIN_RANGE, max_range), 0.1)
+	_sweet_spot = snappedf(rand_range.randf_range(MIN_PICK_PIVOT_ANGLE, MAX_PICK_PIVOT_ANGLE), 2)
 
 
 func _set_attribute_dependencies() -> void:
-	var normalized_lockpick_attribute := _lockpick_attribute.value / _lockpick_attribute.max_value
+	_sweet_spot_width = lerpf(max_sweet_spot_width, min_sweet_spot_width, _effective_difficulty)
 
-	if attribute_influences_difficulty:
-		_sweet_spot_range = normalized_lockpick_attribute * default_sweet_spot_range
-		_unlock_difficulty_modifier = (normalized_lockpick_attribute * 10)
+	var normalized_lockpick_attribute := _lockpick_attribute.value / _lockpick_attribute.max_value
 
 	if attribute_influences_lockpick_health:
 		var adjusted_lockpick_health := lockpick_health_max * normalized_lockpick_attribute
@@ -138,11 +131,11 @@ func _handle_keyhole(delta: float) -> void:
 		keyhole_pivot.rotation.z = lerp_angle(keyhole_pivot.rotation.z, 0, 4 * delta)
 		_is_turning_keyhole = false
 
-	var distance := absf(_lockpick_spot - _sweet_spot)
-	var grad_lock := snappedf(remap(distance, _sweet_spot_range, 0, 0, LOCKPICK_SUCCESS_ZONE), 0.1)
+	var distance := minf(absf(lockpick_pivot.rotation_degrees.z - _sweet_spot), _sweet_spot_width / 2)
+	var grad_lock := snappedf(remap(distance, _sweet_spot_width / 2, 0, 0, MAX_KEYHOLE_PIVOT_ANGLE), 0.1)
 	keyhole_pivot.rotation_degrees.z = clampf(keyhole_pivot.rotation_degrees.z, grad_lock, 0)
 
-	if rad_to_deg(keyhole_pivot.rotation.z) <= LOCKPICK_SUCCESS_ZONE + _unlock_difficulty_modifier:
+	if rad_to_deg(keyhole_pivot.rotation.z) <= success_angle:
 		_unlock_lock()
 	elif _is_turning_keyhole:
 		if distance <= 1:

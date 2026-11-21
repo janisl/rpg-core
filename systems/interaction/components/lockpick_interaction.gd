@@ -7,6 +7,7 @@ signal lockpick_success
 
 @export var lockpick_minigame: PackedScene
 @export var required_lockpick_item: ItemData
+@export var difficulty := 0.0
 @export var doors_to_unlock: Array[Door]
 
 @export_subgroup("Hint messages")
@@ -45,9 +46,7 @@ func interact(player: Player) -> void:
 	_spawned_lockpick_game.cancelled.connect(_on_cancel)
 	_spawned_lockpick_game.lockpick_broke.connect(_discard_lockpick)
 
-	if attribute_check != AttributeCheck.NONE:
-		var fetched_attribute: BaseAttribute = _player.player_attributes.get(attribute_to_check)
-		_spawned_lockpick_game.pass_player_attribute(fetched_attribute)
+	_spawned_lockpick_game.intialize(player, difficulty)
 
 	_lockpick_ui.update(required_lockpick_item, _get_lockpick_amount_in_inventory())
 
