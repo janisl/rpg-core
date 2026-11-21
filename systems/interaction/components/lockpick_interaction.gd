@@ -36,7 +36,7 @@ func interact(player: Player) -> void:
 			EventBus.show_notification.emit(lockpick_item_hint)
 		return
 
-	_lockpick_ui = UserInterface.show_in_game_screen(LOCKPICK_UI)
+	_lockpick_ui = UserInterface.show_in_game_screen(LOCKPICK_UI, false)
 
 	if not _spawned_lockpick_game:
 		_spawned_lockpick_game = lockpick_minigame.instantiate()
