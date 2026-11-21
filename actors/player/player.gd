@@ -26,6 +26,10 @@ extends Actor
 @export var crouch_camera_height := 0.7
 @export var death_camera_height := 0.1
 
+@export_group("Fall damage")
+@export var fall_damage_threshold := -7.0
+@export var fall_damage_scale := 4.0
+
 @export_group("Damage effects")
 @export var damage_kick_pitch := 5.0
 @export var damage_kick_roll := 5.0
@@ -215,6 +219,10 @@ func handle_landing(current_fall_velocity: float) -> void:
 		var volume := lerpf(min_volume_db, max_volume_db, velocity_ratio)
 		var pitch := lerpf(max_pitch, min_pitch, velocity_ratio)
 		footstep_player.play_landing(volume, pitch, current_fall_velocity)
+
+	if current_fall_velocity <= fall_damage_threshold:
+		var hit_info := HitInfo.new((-current_fall_velocity + fall_damage_threshold) * fall_damage_scale)
+		health_attribute.take_damage(hit_info)
 
 
 func drop_item(item_stack: ItemStack) -> bool:
