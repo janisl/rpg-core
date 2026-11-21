@@ -29,6 +29,12 @@ var quests: Dictionary[QuestData, Dictionary]
 func _ready() -> void:
 	start_quest(QUEST_1)
 	start_quest(QUEST_2)
+	var s1 := get_quest_state(QUEST_1)
+	_set_task_status(s1, "t2", TaskStatus.COMPLETED)
+	_set_task_status(s1, "t3", TaskStatus.FAILED)
+	_set_quest_status(s1, QuestStatus.FAILED)
+	var s2 := get_quest_state(QUEST_2)
+	_set_quest_status(s2, QuestStatus.COMPLETED)
 
 
 func start_quest(quest: QuestData) -> void:
@@ -53,6 +59,10 @@ func get_task_state(quest_state: Dictionary, task_id: String) -> Dictionary:
 	if not task_states.has(task_id):
 		task_states[task_id] = Dictionary()
 	return task_states[task_id]
+
+
+func _set_quest_status(quest_state: Dictionary, status: QuestStatus) -> void:
+	quest_state[QUEST_STATUS_KEY] = status
 
 
 func _set_task_status(quest_state: Dictionary, task_id: String, status: TaskStatus) -> void:

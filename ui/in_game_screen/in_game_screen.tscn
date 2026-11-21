@@ -1,10 +1,8 @@
 [gd_scene format=3 uid="uid://li5ryexfavom"]
 
 [ext_resource type="Script" uid="uid://ni25kqrant6d" path="res://ui/in_game_screen/in_game_screen.gd" id="1_kbxrr"]
-[ext_resource type="PackedScene" uid="uid://cg7g7edvnesgr" path="res://ui/in_game_screen/inventory_list.tscn" id="2_kbxrr"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lihay"]
-bg_color = Color(0, 0, 0, 0.49411765)
+[ext_resource type="PackedScene" uid="uid://d01g8lkqccoys" path="res://ui/in_game_screen/inventory_tab.tscn" id="2_kbxrr"]
+[ext_resource type="PackedScene" uid="uid://ccw6uxldgoc8d" path="res://ui/in_game_screen/quests_tab.tscn" id="3_l0cv5"]
 
 [node name="InGameScreen" type="Control" unique_id=606499691]
 layout_mode = 3
@@ -25,77 +23,21 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.7058824)
 
-[node name="InventoryList" parent="." unique_id=1345309669 instance=ExtResource("2_kbxrr")]
-layout_mode = 0
-offset_left = 76.0
-offset_top = 60.0
-offset_right = 896.0
-offset_bottom = 1026.0
-
-[node name="DetailslContainer" type="ScrollContainer" parent="." unique_id=1684081375]
-layout_mode = 0
-offset_left = 991.0
-offset_top = 96.0
-offset_right = 1855.0
-offset_bottom = 800.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_lihay")
-
-[node name="MarginContainer" type="MarginContainer" parent="DetailslContainer" unique_id=492455488]
-layout_mode = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
-
-[node name="VBoxContainer" type="VBoxContainer" parent="DetailslContainer/MarginContainer" unique_id=1378610088]
-layout_mode = 2
-
-[node name="NameLabel" type="Label" parent="DetailslContainer/MarginContainer/VBoxContainer" unique_id=1215223959]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(800, 0)
-layout_mode = 2
+[node name="TabContainer" type="TabContainer" parent="." unique_id=594747251]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -959.0
+offset_right = 961.0
+offset_bottom = 89.0
+grow_horizontal = 2
 theme_override_font_sizes/font_size = 64
-autowrap_mode = 2
+current_tab = 0
 
-[node name="IconRect" type="TextureRect" parent="DetailslContainer/MarginContainer/VBoxContainer" unique_id=1365178634]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(256, 256)
-custom_maximum_size = Vector2(256, 256)
+[node name="Inventory" parent="TabContainer" unique_id=541145850 instance=ExtResource("2_kbxrr")]
 layout_mode = 2
 
-[node name="DescriptionLabel" type="Label" parent="DetailslContainer/MarginContainer/VBoxContainer" unique_id=30625926]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(800, 0)
+[node name="Quests" parent="TabContainer" unique_id=1236093208 instance=ExtResource("3_l0cv5")]
+visible = false
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
-autowrap_mode = 2
-
-[node name="EquipButton" type="Button" parent="DetailslContainer/MarginContainer/VBoxContainer" unique_id=152489329]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Equip"
-
-[node name="UnequipButton" type="Button" parent="DetailslContainer/MarginContainer/VBoxContainer" unique_id=1967397958]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Unequip"
-
-[node name="UseButton" type="Button" parent="DetailslContainer/MarginContainer/VBoxContainer" unique_id=1609937428]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Use"
-
-[node name="DropButton" type="Button" parent="DetailslContainer/MarginContainer/VBoxContainer" unique_id=545343389]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Drop"
-
-[connection signal="item_selected" from="InventoryList" to="." method="_on_inventory_list_item_selected"]
-[connection signal="pressed" from="DetailslContainer/MarginContainer/VBoxContainer/EquipButton" to="." method="_on_equip_button_pressed"]
-[connection signal="pressed" from="DetailslContainer/MarginContainer/VBoxContainer/UnequipButton" to="." method="_on_unequip_button_pressed"]
-[connection signal="pressed" from="DetailslContainer/MarginContainer/VBoxContainer/UseButton" to="." method="_on_use_button_pressed"]
-[connection signal="pressed" from="DetailslContainer/MarginContainer/VBoxContainer/DropButton" to="." method="_on_drop_button_pressed"]

@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://d01g8lkqccoys"]
+
+[ext_resource type="Script" uid="uid://c1y536ltbrcqq" path="res://ui/in_game_screen/inventory_tab.gd" id="1_oos8r"]
+[ext_resource type="PackedScene" uid="uid://cg7g7edvnesgr" path="res://ui/in_game_screen/inventory_list.tscn" id="2_7r5th"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lihay"]
+bg_color = Color(0, 0, 0, 0.49411765)
+
+[node name="Inventory" type="Control" unique_id=541145850]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_oos8r")
+metadata/_tab_index = 0
+
+[node name="InventoryList" parent="." unique_id=1345309669 instance=ExtResource("2_7r5th")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 71.0
+offset_top = 16.0
+offset_right = 891.0
+offset_bottom = 939.0
+
+[node name="DetailslContainer" type="ScrollContainer" parent="." unique_id=489781085]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 986.0
+offset_top = 9.0
+offset_right = 1850.0
+offset_bottom = 713.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_lihay")
+
+[node name="MarginContainer" type="MarginContainer" parent="DetailslContainer" unique_id=2897750]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DetailslContainer/MarginContainer" unique_id=1203924205]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="DetailslContainer/MarginContainer/VBoxContainer" unique_id=1505422829]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+autowrap_mode = 2
+
+[node name="IconRect" type="TextureRect" parent="DetailslContainer/MarginContainer/VBoxContainer" unique_id=1775921696]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(256, 256)
+custom_maximum_size = Vector2(256, 256)
+layout_mode = 2
+
+[node name="DescriptionLabel" type="Label" parent="DetailslContainer/MarginContainer/VBoxContainer" unique_id=1709458649]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+autowrap_mode = 2
+
+[node name="EquipButton" type="Button" parent="DetailslContainer/MarginContainer/VBoxContainer" unique_id=1829882237]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Equip"
+
+[node name="UnequipButton" type="Button" parent="DetailslContainer/MarginContainer/VBoxContainer" unique_id=1412096401]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Unequip"
+
+[node name="UseButton" type="Button" parent="DetailslContainer/MarginContainer/VBoxContainer" unique_id=324837032]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Use"
+
+[node name="DropButton" type="Button" parent="DetailslContainer/MarginContainer/VBoxContainer" unique_id=1005701440]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Drop"
