@@ -53,6 +53,8 @@ folder_colors={
 "res://effects/": "green",
 "res://items/": "blue",
 "res://levels/": "yellow",
+"res://localization/": "teal",
+"res://quests/": "blue",
 "res://systems/": "red",
 "res://ui/": "gray"
 }

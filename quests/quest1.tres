@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="QuestData" format=3 uid="uid://dsq2mh3teqtnb"]
+
+[ext_resource type="Script" uid="uid://ca8kquqy8t127" path="res://systems/quests/quest_data.gd" id="1_o1osy"]
+[ext_resource type="Script" uid="uid://bjq6pjwfc8qld" path="res://systems/quests/quest_task_data.gd" id="2_prv5n"]
+
+[sub_resource type="Resource" id="Resource_rygr1"]
+script = ExtResource("2_prv5n")
+id = "t1"
+description = "Task 1"
+metadata/_custom_type_script = "uid://bjq6pjwfc8qld"
+
+[sub_resource type="Resource" id="Resource_ghiul"]
+script = ExtResource("2_prv5n")
+id = "t2"
+description = "Task 2"
+metadata/_custom_type_script = "uid://bjq6pjwfc8qld"
+
+[sub_resource type="Resource" id="Resource_f7xtm"]
+script = ExtResource("2_prv5n")
+id = "t3"
+description = "Task 3"
+metadata/_custom_type_script = "uid://bjq6pjwfc8qld"
+
+[resource]
+script = ExtResource("1_o1osy")
+id = "quest1"
+title = "Quest 1"
+description = "Description of quest 1"
+tasks = Array[ExtResource("2_prv5n")]([SubResource("Resource_rygr1"), SubResource("Resource_ghiul"), SubResource("Resource_f7xtm")])
+metadata/_custom_type_script = "uid://ca8kquqy8t127"
