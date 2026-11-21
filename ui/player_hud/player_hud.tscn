@@ -9,6 +9,16 @@ shader = ExtResource("2_rtdb5")
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_4cl3s"]
 
+[sub_resource type="Gradient" id="Gradient_sqrx6"]
+offsets = PackedFloat32Array(0.5800317, 1)
+colors = PackedColorArray(1, 0, 0, 0, 1, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bsiym"]
+gradient = SubResource("Gradient_sqrx6")
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
 [node name="PlayerHud" type="Control" unique_id=155558568]
 layout_mode = 3
 anchors_preset = 15
@@ -44,6 +54,16 @@ grow_vertical = 2
 layout_mode = 2
 script = ExtResource("3_sqrx6")
 metadata/_custom_type_script = "uid://blwu7xyl5slu4"
+
+[node name="DamageFlashRect" type="TextureRect" parent="." unique_id=198422483]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_bsiym")
 
 [node name="AmmoLabel" type="Label" parent="." unique_id=966090477]
 layout_mode = 0

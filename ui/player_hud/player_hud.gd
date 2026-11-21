@@ -12,13 +12,24 @@ const OBJECT_NAME_CONTROL = preload("uid://c4twshu73fcms")
 @onready var water_ripple_overlay: TextureRect = $WaterRippleOverlay
 @onready var interaction_container: VBoxContainer = $InteractionContainer
 @onready var notifications_container: VBoxContainer = $NotificationsContainer
+@onready var damage_flash_rect: TextureRect = $DamageFlashRect
 
 var _player: Player
 var _wieldable: Wieldable
+var _damage_flash: float
+
+
+func _process(delta: float) -> void:
+	var a := 0.0
+	if _damage_flash:
+		a = minf(_damage_flash, 1.0)
+		_damage_flash = maxf(_damage_flash - delta, 0.0)
+	damage_flash_rect.modulate.a = a
 
 
 func connect_to_player(player: Player) -> void:
 	_player = player
+	_damage_flash = 0
 
 	_player.inventory.changed.connect(_on_inventory_changed)
 	_player.wield_controller.wieldable_changed.connect(_on_wieldable_changed)
@@ -26,6 +37,7 @@ func connect_to_player(player: Player) -> void:
 	_player.interaction_controller.nothing_detected.connect(_on_nothing_detected)
 	_player.carry_controller.started_carrying.connect(_set_drop_prompt)
 	_player.liquid_level_changed.connect(_on_liquid_level_changed)
+	_player.health_attribute.damage_taken.connect(_on_damage_taken)
 	EventBus.show_notification.connect(_on_show_notification)
 
 	interaction_container.visible = false
@@ -160,3 +172,7 @@ func _on_show_notification(text: String) -> void:
 	var item := NOTIFICATION_ITEM.instantiate()
 	notifications_container.add_child(item)
 	item.text = text
+
+
+func _on_damage_taken(hit_info: HitInfo) -> void:
+	_damage_flash = minf(_damage_flash + hit_info.actual_damage / 20.0, 3.0)
