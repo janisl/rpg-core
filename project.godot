@@ -23,10 +23,11 @@ buses/default_bus_layout="uid://doshytrcde70x"
 
 EventBus="*uid://dt1bhqw7367ca"
 AudioManager="*uid://bw56nh3y503kv"
+QuestManager="*uid://ddn3y47vtmjpu"
 EffectsManager="*uid://xaq71ee0rvh2"
+LevelManager="*uid://ero0l8bg86td"
 UserInterface="*uid://6ygkwtxr8bbo"
 DevTools="*uid://bf0htswuay7cy"
-LevelManager="*uid://ero0l8bg86td"
 
 [debug]
 
