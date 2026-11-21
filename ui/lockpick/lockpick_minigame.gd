@@ -24,7 +24,6 @@ signal lockpick_broke
 @export var min_sweet_spot_width := 3.0
 @export var max_sweet_spot_width := 45.0
 @export var success_angle := -85.0
-@export var attribute_influences_lockpick_health := false
 
 @export_subgroup("Animations")
 @export var start_animation := "start"
@@ -51,8 +50,6 @@ var _effective_difficulty: float
 var _sweet_spot_width: float
 var _sweet_spot := 0.0
 
-var _lockpick_attribute: BaseAttribute
-
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 
@@ -70,7 +67,7 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		if not _is_turning_keyhole and not _is_changing_lockpicks and not _is_unlocked:
-			lockpick_pivot.rotate_z(-event.relative.x * lockpick_move_sensitivity)
+			lockpick_pivot.rotate_z(event.relative.x * lockpick_move_sensitivity)
 			lockpick_pivot.rotation.z = clampf(lockpick_pivot.rotation.z, deg_to_rad(MIN_PICK_PIVOT_ANGLE), deg_to_rad(MAX_PICK_PIVOT_ANGLE))
 
 
@@ -80,9 +77,9 @@ func _physics_process(delta: float) -> void:
 
 
 func intialize(player: Player, difficulty: float) -> void:
-	_lockpick_attribute = player.player_attributes.get(BaseAttribute.AttributeType.LOCKPICKING)
-	_effective_difficulty = clampf(difficulty - _lockpick_attribute.value, 0.0, 100.0) / 100.0
-	_set_attribute_dependencies()
+	var lockpick_attribute: BaseAttribute = player.player_attributes.get(BaseAttribute.AttributeType.LOCKPICKING)
+	_effective_difficulty = clampf(difficulty - lockpick_attribute.value, 0.0, 100.0) / 100.0
+	_sweet_spot_width = lerpf(max_sweet_spot_width, min_sweet_spot_width, _effective_difficulty)
 
 
 func grab_new_lockpick() -> void:
@@ -109,17 +106,6 @@ func _place_sweetspot() -> void:
 	_sweet_spot = snappedf(rand_range.randf_range(MIN_PICK_PIVOT_ANGLE, MAX_PICK_PIVOT_ANGLE), 2)
 
 
-func _set_attribute_dependencies() -> void:
-	_sweet_spot_width = lerpf(max_sweet_spot_width, min_sweet_spot_width, _effective_difficulty)
-
-	var normalized_lockpick_attribute := _lockpick_attribute.value / _lockpick_attribute.max_value
-
-	if attribute_influences_lockpick_health:
-		var adjusted_lockpick_health := lockpick_health_max * normalized_lockpick_attribute
-		lockpick_health_max = adjusted_lockpick_health
-		_lockpick_health = adjusted_lockpick_health
-
-
 func _handle_keyhole(delta: float) -> void:
 	if _is_jiggling or _is_changing_lockpicks:
 		return
@@ -138,10 +124,7 @@ func _handle_keyhole(delta: float) -> void:
 	if rad_to_deg(keyhole_pivot.rotation.z) <= success_angle:
 		_unlock_lock()
 	elif _is_turning_keyhole:
-		if distance <= 1:
-			if abs(grad_lock - rad_to_deg(keyhole_pivot.rotation.z)) <= 1:
-				_jiggle_lock(delta, distance)
-		else:
+		if abs(grad_lock - rad_to_deg(keyhole_pivot.rotation.z)) <= 1:
 			_jiggle_lock(delta, distance)
 
 
@@ -152,7 +135,8 @@ func _jiggle_lock(delta: float, distance_to_unlock: float) -> void:
 	_is_jiggling = true
 	AudioManager.play_ui_sound(jiggle_sound)
 
-	var lockpick_damage := remap(distance_to_unlock, 0, 10, lockpick_damage_per_second_min, lockpick_damage_per_second_max)
+	var lockpick_damage := remap(distance_to_unlock, 0, _sweet_spot_width / 2, lockpick_damage_per_second_min, lockpick_damage_per_second_max)
+	lockpick_damage *= 1.0 + _effective_difficulty
 	_lockpick_health = _lockpick_health - (lockpick_damage * delta)
 
 	if _lockpick_health == 0:
