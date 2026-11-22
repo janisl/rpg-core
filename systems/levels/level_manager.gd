@@ -129,6 +129,7 @@ func _load_player_state(slot: String, player: Player) -> void:
 	var state := _read_player_state(slot)
 	player.load_state(state.state)
 	_load_persist_object_components(player, state.state)
+	QuestManager.quests = state.quests
 
 
 func _save_player_state(slot: String, player: Player) -> void:
@@ -137,6 +138,7 @@ func _save_player_state(slot: String, player: Player) -> void:
 	state.current_scene_path = get_tree().current_scene.scene_file_path
 	state.savetime = int(Time.get_unix_time_from_system())
 	state.state = player.save_state()
+	state.quests = QuestManager.quests
 	_save_persist_object_components(player, state.state)
 	_write_player_state(slot, state)
 

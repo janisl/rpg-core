@@ -6,3 +6,5 @@ extends Resource
 @export var savetime : int
 
 @export var state: Dictionary
+
+@export var quests: Dictionary[QuestData, Dictionary]
