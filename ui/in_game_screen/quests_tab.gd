@@ -40,11 +40,11 @@ func _on_item_clicked(quest: QuestData, quest_state: Dictionary) -> void:
 	description_label.text = quest.description
 	match quest_state.get(QuestManager.QUEST_STATUS_KEY, QuestManager.QuestStatus.NONE):
 		QuestManager.QuestStatus.ACTIVE:
-			status_label.text = "Active"
+			status_label.text = tr("QUEST STATUS Active")
 		QuestManager.QuestStatus.COMPLETED:
-			status_label.text = "Completed"
+			status_label.text = tr("QUEST STATUS Completed")
 		QuestManager.QuestStatus.FAILED:
-			status_label.text = "Failed"
+			status_label.text = tr("QUEST STATUS Failed")
 	_clear_tasks()
 	_populate_task_list(quest, quest_state)
 	detils_container.show()

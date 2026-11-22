@@ -70,3 +70,10 @@ LOCKPICK HINT Required,You need a lockpick to pick this lock
 LOCKPICK HINT Broke,Lockpick broke
 LOCKPICK HINT Success,Lock picked
 LOCKPICK HINT Skill required,You need lockpicking level %d to pick this lock
+QUEST STATUS Active,Active
+QUEST STATUS Completed,Completed
+QUEST STATUS Failed,Failed
+QUEST ACTION Started,Quest started
+QUEST ACTION Updated,Quest updated
+QUEST ACTION Completed,Quest completed
+QUEST ACTION Failed,Quest failed

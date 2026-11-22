@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://6ygkwtxr8bbo"]
 
 [ext_resource type="Script" uid="uid://btgmq5uw4sufl" path="res://ui/user_interface.gd" id="1_r3gyj"]
+[ext_resource type="AudioStream" uid="uid://dhvfsk2qrb4a5" path="res://assets/sounds/kenney_interface_sounds/confirmation_002.ogg" id="2_5skvp"]
 [ext_resource type="PackedScene" uid="uid://qobbrsn8t2k4" path="res://ui/player_hud/player_hud.tscn" id="3_j1g8x"]
 [ext_resource type="PackedScene" uid="uid://li5ryexfavom" path="res://ui/in_game_screen/in_game_screen.tscn" id="4_5skvp"]
 
 [node name="UserInterface" type="CanvasLayer" unique_id=82762904]
 script = ExtResource("1_r3gyj")
+quest_updated_sound = ExtResource("2_5skvp")
 
 [node name="PlayerHud" parent="." unique_id=155558568 instance=ExtResource("3_j1g8x")]
 visible = false

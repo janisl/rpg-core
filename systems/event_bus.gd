@@ -15,3 +15,8 @@ signal show_notification(text: String)
 
 signal in_game_screen_shown(screen: Control)
 signal in_game_screen_closed(screen: Control)
+
+signal quest_started(quest: QuestData)
+signal quest_updated(quest: QuestData)
+signal quest_completed(quest: QuestData)
+signal quest_failed(quest: QuestData)

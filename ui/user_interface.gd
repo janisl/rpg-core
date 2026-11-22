@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+@export var quest_updated_sound: AudioStream
+
 @onready var player_hud: PlayerHud = $PlayerHud
 @onready var in_game_screen: InGameScreen = $InGameScreen
 
@@ -9,6 +11,10 @@ var _current_screen_needs_mouse: bool
 
 func _ready() -> void:
 	EventBus.player_spawned.connect(_on_player_spawned)
+	EventBus.quest_started.connect(_on_quest_started)
+	EventBus.quest_updated.connect(_on_quest_updated)
+	EventBus.quest_completed.connect(_on_quest_completed)
+	EventBus.quest_failed.connect(_on_quest_failed)
 
 
 func _input(event: InputEvent) -> void:
@@ -53,3 +59,23 @@ func close_in_game_screen() -> void:
 func _on_player_spawned(player: Player) -> void:
 	player_hud.connect_to_player(player)
 	in_game_screen.connect_to_player(player)
+
+
+func _on_quest_started(quest: QuestData) -> void:
+	EventBus.show_notification.emit(tr("QUEST ACTION Started") + ": " + tr(quest.title))
+	AudioManager.play_ui_sound(quest_updated_sound)
+
+
+func _on_quest_updated(quest: QuestData) -> void:
+	EventBus.show_notification.emit(tr("QUEST ACTION Updated") + ": " + tr(quest.title))
+	AudioManager.play_ui_sound(quest_updated_sound)
+
+
+func _on_quest_completed(quest: QuestData) -> void:
+	EventBus.show_notification.emit(tr("QUEST ACTION Completed") + ": " + tr(quest.title))
+	AudioManager.play_ui_sound(quest_updated_sound)
+
+
+func _on_quest_failed(quest: QuestData) -> void:
+	EventBus.show_notification.emit(tr("QUEST ACTION Failed") + ": " + tr(quest.title))
+	AudioManager.play_ui_sound(quest_updated_sound)
