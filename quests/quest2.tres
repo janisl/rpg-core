@@ -6,20 +6,20 @@
 [sub_resource type="Resource" id="Resource_30vqy"]
 script = ExtResource("2_02sxg")
 id = "t1"
-description = "Do this 5 times"
-counter_goal = 5
+description = "Go to chests area"
 metadata/_custom_type_script = "uid://bjq6pjwfc8qld"
 
 [sub_resource type="Resource" id="Resource_dlyqw"]
 script = ExtResource("2_02sxg")
 id = "t2"
-description = "Do something else."
+description = "Destroy the boxes"
+counter_goal = 2
 metadata/_custom_type_script = "uid://bjq6pjwfc8qld"
 
 [resource]
 script = ExtResource("1_hyy71")
 id = "quest2"
-title = "Quest 2"
-description = "A quest number 2."
+title = "Destruction"
+description = "Destruction must happen."
 tasks = Array[ExtResource("2_02sxg")]([SubResource("Resource_30vqy"), SubResource("Resource_dlyqw")])
 metadata/_custom_type_script = "uid://ca8kquqy8t127"

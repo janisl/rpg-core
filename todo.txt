@@ -5,15 +5,12 @@ Player
 UI
 - pause menu
 - title screen
-- quest UI
-- quest notifications
 
 Inventory
 - weight based inventory
 
 Enemies
 - wandering
-- item drops
 - ragdool
 
 NPCs
@@ -30,7 +27,7 @@ Environment
 Systems
 - crafting
 - music manager
-- quest system
 
 Weapons
 - knockback
+- no sprint while aiming

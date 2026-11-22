@@ -6,25 +6,19 @@
 [sub_resource type="Resource" id="Resource_rygr1"]
 script = ExtResource("2_prv5n")
 id = "t1"
-description = "Task 1"
+description = "Pick up the keys"
 metadata/_custom_type_script = "uid://bjq6pjwfc8qld"
 
 [sub_resource type="Resource" id="Resource_ghiul"]
 script = ExtResource("2_prv5n")
 id = "t2"
-description = "Task 2"
-metadata/_custom_type_script = "uid://bjq6pjwfc8qld"
-
-[sub_resource type="Resource" id="Resource_f7xtm"]
-script = ExtResource("2_prv5n")
-id = "t3"
-description = "Task 3"
+description = "Put blue key inthe first chest."
 metadata/_custom_type_script = "uid://bjq6pjwfc8qld"
 
 [resource]
 script = ExtResource("1_o1osy")
 id = "quest1"
-title = "Quest 1"
-description = "Description of quest 1"
-tasks = Array[ExtResource("2_prv5n")]([SubResource("Resource_rygr1"), SubResource("Resource_ghiul"), SubResource("Resource_f7xtm")])
+title = "Keys"
+description = "Quest with inventories."
+tasks = Array[ExtResource("2_prv5n")]([SubResource("Resource_rygr1"), SubResource("Resource_ghiul")])
 metadata/_custom_type_script = "uid://ca8kquqy8t127"

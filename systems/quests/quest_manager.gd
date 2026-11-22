@@ -20,29 +20,7 @@ const QUEST_TASKS_KEY = &"tasks"
 const TASK_STATUS_KEY = &"status"
 const TASK_COUNTER_KEY = &"counter"
 
-const QUEST_1 = preload("uid://dsq2mh3teqtnb")
-const QUEST_2 = preload("uid://citivwukvkhci")
-
 var quests: Dictionary[QuestData, Dictionary]
-
-
-func _ready() -> void:
-	await get_tree().create_timer(5).timeout
-	start_quest(QUEST_1)
-	start_quest(QUEST_2)
-	await get_tree().create_timer(5).timeout
-	advance_to_next_task(QUEST_1, "t1", "t2")
-	advance_to_next_task(QUEST_1, "t2", "t3")
-	fail_quest(QUEST_1)
-	await get_tree().create_timer(5).timeout
-	update_task_counter(QUEST_2, "t1", 1)
-	update_task_counter(QUEST_2, "t1", 1)
-	update_task_counter(QUEST_2, "t1", 1)
-	update_task_counter(QUEST_2, "t1", 1)
-	update_task_counter(QUEST_2, "t1", 1)
-	await get_tree().create_timer(5).timeout
-	start_task(QUEST_2, "t2")
-	complete_quest(QUEST_2)
 
 
 func start_quest(quest: QuestData) -> void:
