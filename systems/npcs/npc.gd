@@ -74,6 +74,11 @@ var _wiggle_index := 0.0
 @onready var attack_action: NpcAttackAction = $AttackAction
 @onready var search_action: NpcSearchAction = $SearchAction
 @onready var alerted_action: NpcAlertedAction = $AlertedAction
+@onready var collision_shape: CollisionShape3D = $CollisionShape
+@onready var physical_bone_simulator: PhysicalBoneSimulator3D = $Rig/GeneralSkeleton/PhysicalBoneSimulator
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var animation_tree: AnimationTree = $AnimationTree
+@onready var physical_bone_chest: PhysicalBone3D = $"Rig/GeneralSkeleton/PhysicalBoneSimulator/Physical Bone Chest"
 
 
 func _ready() -> void:
@@ -435,3 +440,16 @@ func _on_velocity_computed(safe_velocity: Vector3) -> void:
 	var accel := acceleration if not safe_velocity.is_zero_approx() else deceleration
 	velocity.x = move_toward(velocity.x, target_velocity.x, accel * get_physics_process_delta_time())
 	velocity.z = move_toward(velocity.z, target_velocity.z, accel * get_physics_process_delta_time())
+
+
+func _on_health_attribute_died(hit_info: HitInfo) -> void:
+	behavior.active = false
+	state_chart.freeze()
+	collision_shape.disabled = true
+	animation_tree.process_mode = Node.PROCESS_MODE_DISABLED
+	animation_player.stop()
+	animation_player.process_mode = Node.PROCESS_MODE_DISABLED
+	physical_bone_simulator.active = true
+	physical_bone_simulator.physical_bones_start_simulation()
+	if not hit_info.direction.is_zero_approx():
+		physical_bone_chest.apply_central_impulse(hit_info.direction * 50)

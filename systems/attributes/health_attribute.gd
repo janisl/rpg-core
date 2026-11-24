@@ -2,7 +2,7 @@ class_name HealthAttribute
 extends BaseAttribute
 
 signal damage_taken(hit_info: HitInfo)
-signal died()
+signal died(hit_info: HitInfo)
 
 @export var impact_sound: AudioStream
 @export var hurt_sound: AudioStream
@@ -11,11 +11,6 @@ signal died()
 @export var spawn_on_death: Array[PackedScene]
 
 var is_alive := true
-
-
-func _ready() -> void:
-	super()
-	value_reached_zero.connect(_handle_death)
 
 
 func take_damage(hit_info: HitInfo) -> void:
@@ -29,6 +24,8 @@ func take_damage(hit_info: HitInfo) -> void:
 		AudioManager.play_sound_3d(hurt_sound, get_parent().global_position)
 
 	damage_taken.emit(hit_info)
+	if value <= 0:
+		_handle_death(hit_info)
 
 
 func heal(amount: float) -> void:
@@ -39,7 +36,7 @@ func heal(amount: float) -> void:
 	add(actual_heal)
 
 
-func _handle_death() -> void:
+func _handle_death(hit_info: HitInfo) -> void:
 	if not is_alive:
 		return
 
@@ -61,7 +58,7 @@ func _handle_death() -> void:
 		if get_node(nodepath):
 			get_node(nodepath).queue_free()
 
-	died.emit()
+	died.emit(hit_info)
 
 
 func save_state() -> Dictionary:
