@@ -79,6 +79,7 @@ var _wiggle_index := 0.0
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var physical_bone_chest: PhysicalBone3D = $"Rig/GeneralSkeleton/PhysicalBoneSimulator/Physical Bone Chest"
+@onready var ragdoll_skeleton_modifier: RagdollSkeletonModifier = $Rig/GeneralSkeleton/RagdollSkeletonModifier
 
 
 func _ready() -> void:
@@ -332,6 +333,10 @@ func save_state() -> Dictionary:
 	state[&"alerted_action"] = alerted_action.save_state()
 	state[&"sight_attention_point"] = sight_attention_point.save_state()
 	state[&"hearing_attention_point"] = hearing_attention_point.save_state()
+
+	state[&"is_ragdoll"] = physical_bone_simulator.active
+	if physical_bone_simulator.active:
+		state[&"ragdoll"] = ragdoll_skeleton_modifier.save_state()
 	return state
 
 
@@ -366,6 +371,11 @@ func load_state(state: Dictionary) -> void:
 	alerted_action.load_state(state.get(&"alerted_action", Dictionary()))
 	sight_attention_point.load_state(state.get(&"sight_attention_point", Dictionary()))
 	hearing_attention_point.load_state(state.get(&"hearing_attention_point", Dictionary()))
+
+	var is_ragdoll: bool = state.get(&"is_ragdoll", false)
+	if is_ragdoll:
+		_set_ragdoll_state()
+		ragdoll_skeleton_modifier.load_state(state.get(&"ragdoll", Dictionary()))
 
 
 func _spawn_weapon() -> void:
@@ -443,6 +453,12 @@ func _on_velocity_computed(safe_velocity: Vector3) -> void:
 
 
 func _on_health_attribute_died(hit_info: HitInfo) -> void:
+	_set_ragdoll_state()
+	if not hit_info.direction.is_zero_approx():
+		physical_bone_chest.apply_central_impulse(hit_info.direction * 50)
+
+
+func _set_ragdoll_state() -> void:
 	behavior.active = false
 	state_chart.freeze()
 	collision_shape.disabled = true
@@ -451,5 +467,3 @@ func _on_health_attribute_died(hit_info: HitInfo) -> void:
 	animation_player.process_mode = Node.PROCESS_MODE_DISABLED
 	physical_bone_simulator.active = true
 	physical_bone_simulator.physical_bones_start_simulation()
-	if not hit_info.direction.is_zero_approx():
-		physical_bone_chest.apply_central_impulse(hit_info.direction * 50)

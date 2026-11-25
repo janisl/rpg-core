@@ -19,6 +19,7 @@
 [ext_resource type="AudioStream" uid="uid://cba5cvqpa62l1" path="res://assets/sounds/kenney_impact-sounds/impact_punch_medium_003.ogg" id="15_rpt3r"]
 [ext_resource type="AudioStream" uid="uid://l5srpaiywb2d" path="res://assets/sounds/kenney_impact-sounds/impact_punch_medium_004.ogg" id="16_gbejp"]
 [ext_resource type="PackedScene" uid="uid://ukmk3wjft8no" path="res://systems/npcs/detection/sight_indicator.tscn" id="17_dqk6m"]
+[ext_resource type="Script" uid="uid://b5fvbx4t0j21x" path="res://systems/actors/ragdoll_skeleton_modifier.gd" id="18_dqwjh"]
 [ext_resource type="AnimationNodeBlendTree" uid="uid://bbe1e835q82bc" path="res://systems/actors/humanoid_animation_tree.tres" id="19_thjgf"]
 [ext_resource type="Script" uid="uid://crvmh56qwb83k" path="res://systems/npcs/detection/sight_detection.gd" id="22_gbejp"]
 [ext_resource type="Script" uid="uid://ccwu2fc84l1rx" path="res://systems/footsteps/footstep_player.gd" id="31_gxn4h"]
@@ -3958,6 +3959,26 @@ joint_constraints/z/angular_equilibrium_point = 0.0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Rig/GeneralSkeleton/PhysicalBoneSimulator/Physical Bone RightFoot" unique_id=1127532618]
 transform = Transform3D(1, 1.4210855e-14, 1.2212453e-15, -1.1723955e-13, 0.50000006, 0.86602557, -5.684342e-14, -0.86602557, 0.50000006, 6.7055225e-08, 0.00090146065, -0.008773264)
 shape = SubResource("CapsuleShape3D_sw8iw")
+
+[node name="RagdollSkeletonModifier" type="SkeletonModifier3D" parent="Rig/GeneralSkeleton" unique_id=748771467]
+unique_name_in_owner = false
+process_mode = 0
+process_priority = 0
+process_physics_priority = 0
+process_thread_group = 0
+physics_interpolation_mode = 0
+auto_translate_mode = 0
+editor_description = ""
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+rotation_edit_mode = 0
+rotation_order = 2
+top_level = false
+visible = true
+visibility_parent = NodePath("")
+active = true
+influence = 1.0
+script = ExtResource("18_dqwjh")
+metadata/_custom_type_script = "uid://b5fvbx4t0j21x"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=196694139]
 libraries/ = SubResource("AnimationLibrary_a0x3i")
