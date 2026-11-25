@@ -107,11 +107,14 @@ func _on_interactive_object_detected(nodes: Array[Node]) -> void:
 		return
 
 	var interactive_object := nodes[0].get_parent()
-	var display_name: String = interactive_object.display_name
-	if display_name:
-		var instanced_object_name : ObjectNameControl = OBJECT_NAME_CONTROL.instantiate()
-		interaction_container.add_child(instanced_object_name)
-		instanced_object_name.set_object_name(display_name)
+	while interactive_object and &"display_name" not in interactive_object:
+		interactive_object = interactive_object.get_parent()
+	if interactive_object:
+		var display_name: String = interactive_object.display_name
+		if display_name:
+			var instanced_object_name : ObjectNameControl = OBJECT_NAME_CONTROL.instantiate()
+			interaction_container.add_child(instanced_object_name)
+			instanced_object_name.set_object_name(display_name)
 
 	for node: InteractionComponent in nodes:
 		node.update_disabled_state(_player)

@@ -18,7 +18,9 @@ signal thrown(impulse: Vector3)
 
 var carried_by: Player
 
-var _parent_object: RigidBody3D
+var _parent_object: Node3D
+var _parent_rigid: RigidBody3D
+var _parent_bone: PhysicalBone3D
 
 
 func _ready() -> void:
@@ -29,10 +31,13 @@ func _ready() -> void:
 		if len(players):
 			audio_stream_player = players[0]
 
-	_parent_object = get_parent() as RigidBody3D
-	assert(_parent_object, "Parent must be a RigidBody3D to work.")
+	_parent_object = get_parent()
+	_parent_rigid = get_parent() as RigidBody3D
+	_parent_bone = get_parent() as PhysicalBone3D
+	assert(_parent_rigid or _parent_bone, "Parent must be a RigidBody3D or PhysicalBone3D to work.")
 
-	_parent_object.body_entered.connect(_on_body_entered)
+	if _parent_rigid:
+		_parent_rigid.body_entered.connect(_on_body_entered)
 
 
 func _physics_process(_delta: float) -> void:
@@ -86,9 +91,10 @@ func throw(power: float) -> void:
 
 
 func _start_carrying(player: Player) -> void:
-	if lock_rotation_when_carried:
-		_parent_object.lock_rotation = true
-	_parent_object.freeze = false
+	if _parent_rigid:
+		if lock_rotation_when_carried:
+			_parent_rigid.lock_rotation = true
+		_parent_rigid.freeze = false
 
 	player.carry_controller.start_carrying(self)
 	player.interaction_controller.add_exception(_parent_object)
@@ -100,8 +106,9 @@ func _start_carrying(player: Player) -> void:
 
 
 func _stop_carrying() -> void:
-	if lock_rotation_when_carried:
-		_parent_object.lock_rotation = false
+	if _parent_rigid:
+		if lock_rotation_when_carried:
+			_parent_rigid.lock_rotation = false
 
 	if carried_by and is_instance_valid(carried_by):
 		carried_by.carry_controller.stop_carrying()

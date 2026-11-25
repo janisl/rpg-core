@@ -147,10 +147,12 @@ environment = SubResource("Environment_bsiym")
 
 [node name="SimpleEnemy" parent="Enemies" unique_id=1330723701 node_paths=PackedStringArray("patrol_path") instance=ExtResource("3_gbo73")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 17)
+display_name = "Bob"
 patrol_path = NodePath("../PatrolPath")
 
 [node name="SimpleEnemy2" parent="Enemies" unique_id=268849966 instance=ExtResource("3_gbo73")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10, 0, 1)
+display_name = "Tod"
 weapon_stack = SubResource("Resource_08uri")
 
 [node name="PatrolPath" type="Node3D" parent="Enemies" unique_id=148961647 node_paths=PackedStringArray("starting_patrol_point", "simulate_with")]
