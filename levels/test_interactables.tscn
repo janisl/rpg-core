@@ -121,9 +121,8 @@ drops = Array[ExtResource("24_grnd0")]([SubResource("Resource_sgeon"), SubResour
 amount_of_items_to_drop = 2
 metadata/_custom_type_script = "uid://dj1uuvia16dhm"
 
-[node name="TestInteractables" type="Node3D" unique_id=867766289 node_paths=PackedStringArray("connectors")]
+[node name="TestInteractables" type="Node3D" unique_id=867766289]
 script = ExtResource("1_47lc4")
-connectors = [null]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2018932275]
 environment = SubResource("Environment_bsiym")

@@ -1,0 +1,441 @@
+[gd_scene format=3 uid="uid://wbt6eg7mtvbh"]
+
+[ext_resource type="Script" uid="uid://km8g6alxc0f1" path="res://systems/levels/level.gd" id="1_vnuiy"]
+[ext_resource type="MeshLibrary" uid="uid://cno5c1t746t5n" path="res://assets/gridmaps/prototype/prototype.meshlib" id="2_k820e"]
+[ext_resource type="PackedScene" uid="uid://dtaji4kxnotrq" path="res://actors/simple_enemy.tscn" id="3_gbo73"]
+[ext_resource type="Resource" uid="uid://k8m0m32cwhsd" path="res://items/weapons/pistol/pistol.tres" id="4_mae4y"]
+[ext_resource type="Script" uid="uid://ryjb8ge7pqnj" path="res://systems/inventory/item_stack.gd" id="5_dhhfk"]
+[ext_resource type="Script" uid="uid://cabgyitb3d8cj" path="res://systems/npcs/patrol_path.gd" id="6_kk136"]
+[ext_resource type="Script" uid="uid://b86ng5iq10uei" path="res://systems/npcs/patrol_point.gd" id="7_3yri7"]
+[ext_resource type="PackedScene" uid="uid://cbtrf5bt881ri" path="res://items/weapons/pistol/pistol_pickup.tscn" id="8_v3boh"]
+[ext_resource type="PackedScene" uid="uid://c1w5e3ieei41o" path="res://items/weapons/shotgun/shotgun_pickup.tscn" id="9_460yd"]
+[ext_resource type="PackedScene" uid="uid://bmq87quw8icqf" path="res://items/weapons/laser/laser_pickup.tscn" id="10_vxckd"]
+[ext_resource type="PackedScene" uid="uid://b16alro8fspcn" path="res://items/ammo/pistol_ammo.tscn" id="11_qhdva"]
+[ext_resource type="PackedScene" uid="uid://kcm3gee3e08y" path="res://items/ammo/shotgun_ammo.tscn" id="12_5e810"]
+[ext_resource type="PackedScene" uid="uid://drtbte28rd2iw" path="res://items/ammo/shotgun_ammo2.tscn" id="13_uk1ag"]
+[ext_resource type="PackedScene" uid="uid://u5kjeyq7rd1m" path="res://items/ammo/laser_ammo.tscn" id="14_v0drt"]
+[ext_resource type="PackedScene" uid="uid://dex007ygnwk83" path="res://items/consumables/health_extension.tscn" id="15_hcboj"]
+[ext_resource type="PackedScene" uid="uid://bdih6iygs2l05" path="res://items/consumables/medkit.tscn" id="16_ytedj"]
+[ext_resource type="PackedScene" uid="uid://h63prh2hngne" path="res://items/consumables/strength_potion.tscn" id="17_rw23m"]
+[ext_resource type="PackedScene" uid="uid://dh75686jc3dg7" path="res://items/weapons/grenade/grenade_pickup.tscn" id="18_r2yj2"]
+[ext_resource type="PackedScene" uid="uid://cuikktpfjqv0" path="res://items/weapons/crowbar/crowbar_pickup.tscn" id="19_8r302"]
+[ext_resource type="PackedScene" uid="uid://c6rioo3yrr6uk" path="res://items/weapons/throwing_blade/throwing_blade_pickup.tscn" id="20_5054p"]
+[ext_resource type="Script" uid="uid://dclv4hr3v4ipm" path="res://systems/objects/dynamic_object.gd" id="21_41486"]
+[ext_resource type="PackedScene" uid="uid://cj1cbhi5vwsb5" path="res://assets/props/destructible_box.tscn" id="22_ebd3f"]
+[ext_resource type="PackedScene" uid="uid://crytf2marbeak" path="res://assets/props/exploding_barrel.tscn" id="23_nsnrb"]
+[ext_resource type="Script" uid="uid://dkyw6ncoxwu4k" path="res://systems/utils/triggers/trigger_volume.gd" id="25_alob4"]
+[ext_resource type="PackedScene" uid="uid://dmm1368oglfp0" path="res://actors/player/player.tscn" id="26_muy2i"]
+[ext_resource type="Script" uid="uid://co3ihnup4mtgl" path="res://systems/levels/level_transition.gd" id="27_560dc"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_bsiym"]
+vertices = PackedVector3Array(-0.25, 0.49999997, 2.5, -0.75, 0.49999997, 3, -0.5, 0.49999997, 3.25, -0.25, 0.49999997, 4.5, -0.75, 0.49999997, 5, -0.5, 0.49999997, 5.25, -0.25, 0.49999997, 6.5, -0.75, 0.49999997, 7, -0.5, 0.49999997, 7.25, -0.25, 0.49999997, 8.5, -0.75, 0.49999997, 9, -0.5, 0.49999997, 9.25, -0.25, 0.49999997, 10.5, -0.75, 0.49999997, 11, -0.5, 0.49999997, 11.25, -0.5, 0.49999997, 0.75, -0.5, 0.49999997, 1.25, 0.5, 0.49999997, 0.75, 0.25, 0.49999997, -3.25, -0.25, 0.49999997, -3.25, 0.75, 0.49999997, 11.25, 0.25, 0.49999997, 11.75, 4.25, 0.49999997, 11.25, 4.25, 0.49999997, 0.75, 8.5, 0.49999997, 17.25, 8.5, 0.49999997, 16.75, 0.25, 0.49999997, 16.5, -0.25, 0.49999997, 17.25, 12.25, 0.49999997, 17.25, 12.25, 0.49999997, -0.25, 8.75, 0.49999997, -0.25, -3.25, 0.49999997, 11, -4.25, 0.49999997, 11.25, -3.5, 0.49999997, 3.5, -4.25, 0.49999997, 0.75, -3.5, 0.49999997, 5.5, -3.25, 0.49999997, 5, -3.5, 0.49999997, 9.5, -3.25, 0.49999997, 9, -3.5, 0.49999997, 7.5, -3.25, 0.49999997, 7, -3.5, 0.49999997, 1.5, -3.25, 0.49999997, 3)
+polygons = [PackedInt32Array(0, 2, 1), PackedInt32Array(3, 5, 4), PackedInt32Array(6, 8, 7), PackedInt32Array(9, 11, 10), PackedInt32Array(12, 14, 13), PackedInt32Array(16, 15, 0), PackedInt32Array(0, 15, 17), PackedInt32Array(17, 15, 19), PackedInt32Array(17, 19, 18), PackedInt32Array(2, 0, 3), PackedInt32Array(3, 0, 17), PackedInt32Array(6, 5, 3), PackedInt32Array(8, 6, 9), PackedInt32Array(9, 6, 20), PackedInt32Array(21, 12, 20), PackedInt32Array(20, 12, 11), PackedInt32Array(20, 11, 9), PackedInt32Array(3, 17, 6), PackedInt32Array(6, 17, 23), PackedInt32Array(6, 23, 20), PackedInt32Array(20, 23, 22), PackedInt32Array(25, 24, 26), PackedInt32Array(26, 24, 27), PackedInt32Array(12, 21, 14), PackedInt32Array(14, 21, 26), PackedInt32Array(14, 26, 27), PackedInt32Array(24, 25, 28), PackedInt32Array(28, 25, 30), PackedInt32Array(28, 30, 29), PackedInt32Array(13, 14, 31), PackedInt32Array(31, 14, 32), PackedInt32Array(36, 35, 33), PackedInt32Array(33, 35, 34), PackedInt32Array(32, 37, 31), PackedInt32Array(10, 11, 38), PackedInt32Array(38, 11, 37), PackedInt32Array(39, 37, 32), PackedInt32Array(39, 38, 37), PackedInt32Array(7, 8, 40), PackedInt32Array(40, 8, 39), PackedInt32Array(42, 33, 41), PackedInt32Array(41, 33, 34), PackedInt32Array(35, 40, 39), PackedInt32Array(4, 5, 36), PackedInt32Array(36, 5, 35), PackedInt32Array(39, 32, 35), PackedInt32Array(35, 32, 34), PackedInt32Array(16, 41, 15), PackedInt32Array(15, 41, 34), PackedInt32Array(1, 2, 42), PackedInt32Array(42, 2, 33)]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b4548"]
+albedo_color = Color(0.63648176, 0.2678351, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nylvy"]
+material = SubResource("StandardMaterial3D_b4548")
+size = Vector3(2, 1, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mteop"]
+size = Vector3(2, 1, 0.5)
+
+[sub_resource type="Environment" id="Environment_bsiym"]
+background_mode = 1
+background_color = Color(7.70092e-07, 0.68970317, 0.8517272, 1)
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0
+
+[sub_resource type="Resource" id="Resource_08uri"]
+script = ExtResource("5_dhhfk")
+item = ExtResource("4_mae4y")
+metadata/_custom_type_script = "uid://ryjb8ge7pqnj"
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_bsiym"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rdqwp"]
+albedo_color = Color(0.05188883, 0.5375777, 0.6576247, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_bsiym"]
+material = SubResource("StandardMaterial3D_rdqwp")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g5r3q"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g5r3q"]
+transparency = 1
+albedo_color = Color(0.8980392, 0.11372549, 0, 0.4509804)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6qnao"]
+material = SubResource("StandardMaterial3D_g5r3q")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uyurq"]
+transparency = 1
+albedo_color = Color(0.6313726, 0.003921569, 0.8352941, 0.5019608)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6k6bt"]
+size = Vector3(1, 2, 1)
+
+[node name="TestCombat" type="Node3D" unique_id=867766289 node_paths=PackedStringArray("connectors")]
+script = ExtResource("1_vnuiy")
+connectors = [NodePath("LevelTransitions/FromTest")]
+
+[node name="NavigationRegion" type="NavigationRegion3D" parent="." unique_id=2061881241]
+navigation_mesh = SubResource("NavigationMesh_bsiym")
+
+[node name="GridMap" type="GridMap" parent="NavigationRegion" unique_id=1836350915]
+mesh_library = ExtResource("2_k820e")
+cell_size = Vector3(1, 1, 1)
+data = {
+"cells": PackedInt32Array(-4, 0, 0, -4, 1, 0, -4, 2, 0, -4, 3, 0, -4, 4, 0, -4, 5, 0, -4, 6, 0, -4, 7, 0, -4, 8, 0, -4, 9, 0, -4, 10, 0, -4, 11, 0, -3, 0, 0, -3, 1, 0, -3, 2, 0, -3, 3, 0, -3, 4, 0, -3, 5, 0, -3, 6, 0, -3, 7, 0, -3, 8, 0, -3, 9, 0, -3, 10, 0, -3, 11, 0, -2, 0, 0, -2, 1, 0, -2, 2, 0, -2, 3, 0, -2, 4, 0, -2, 5, 0, -2, 6, 0, -2, 7, 0, -2, 8, 0, -2, 9, 0, -2, 10, 0, -2, 11, 0, -1, 0, 0, -1, 1, 0, -1, 2, 0, -1, 3, 0, -1, 4, 0, -1, 5, 0, -1, 6, 0, -1, 7, 0, -1, 8, 0, -1, 9, 0, -1, 10, 0, -1, 11, 0, -5, 0, 0, -5, 1, 0, -5, 2, 0, -5, 3, 0, -5, 4, 0, -5, 5, 0, -5, 6, 0, -5, 7, 0, -5, 8, 0, -5, 9, 0, -5, 10, 0, -5, 11, 0, 65531, 11, 6, 65531, 0, 1441798, 65531, 10, 1441795, 65531, 9, 1441795, 65531, 8, 1441795, 65531, 7, 1441795, 65531, 6, 1441795, 65531, 5, 1441795, 65531, 4, 1441795, 65531, 3, 1441795, 65531, 2, 1441795, 65531, 1, 1441795, 65534, 0, 655363, 65533, 0, 655363, 65532, 0, 655363, 65534, 11, 3, 65533, 11, 3, 65532, 11, 3, -65536, 0, 0, -65536, 1, 0, -65536, 2, 0, -65536, 3, 0, -65536, 4, 0, -65536, 5, 0, -65536, 6, 0, -65536, 7, 0, -65536, 8, 0, -65536, 9, 0, -65536, 10, 0, -65536, 11, 0, -65535, 0, 0, -65535, 1, 0, -65535, 2, 0, -65535, 3, 0, -65535, 4, 0, -65535, 5, 0, -65535, 6, 0, -65535, 7, 0, -65535, 8, 0, -65535, 9, 0, -65535, 10, 0, -65535, 11, 0, -65534, 0, 0, -65534, 1, 0, -65534, 2, 0, -65534, 3, 0, -65534, 4, 0, -65534, 5, 0, -65534, 6, 0, -65534, 7, 0, -65534, 8, 0, -65534, 9, 0, -65534, 10, 0, -65534, 11, 0, -65533, 0, 0, -65533, 1, 0, -65533, 2, 0, -65533, 3, 0, -65533, 4, 0, -65533, 5, 0, -65533, 6, 0, -65533, 7, 0, -65533, 8, 0, -65533, 9, 0, -65533, 10, 0, -65533, 11, 0, -65532, 0, 0, -65532, 1, 0, -65532, 2, 0, -65532, 3, 0, -65532, 4, 0, -65532, 5, 0, -65532, 6, 0, -65532, 7, 0, -65532, 8, 0, -65532, 9, 0, -65532, 10, 0, -65532, 11, 0, -1, 65535, 0, -1, 65534, 0, -1, 65533, 0, -1, 65532, 0, -65536, 65532, 0, -65536, 65533, 0, -65536, 65534, 0, -65536, 65535, 0, -65536, 12, 0, -65536, 13, 0, -65536, 14, 0, -65536, 15, 0, -1, 15, 0, -1, 14, 0, -1, 13, 0, -1, 12, 0, 65535, 65532, 1441798, 0, 65532, 655366, 4, 0, 655366, 4, 11, 1048582, 4, 1, 1048579, 4, 2, 1048579, 4, 3, 1048579, 4, 4, 1048579, 4, 5, 1048579, 4, 6, 1048579, 4, 7, 1048579, 4, 8, 1048579, 4, 9, 1048579, 4, 10, 1048579, 0, 12, 1048579, 0, 13, 1048579, 0, 14, 1048579, 0, 15, 1048579, 0, 65533, 1048579, 0, 65534, 1048579, 0, 65535, 1048579, 3, 11, 3, 2, 11, 3, 1, 11, 3, 65535, 65535, 1441795, 65535, 65534, 1441795, 65535, 65533, 1441795, 65535, 15, 1441795, 65535, 14, 1441795, 65535, 13, 1441795, 65535, 12, 1441795, 1, 0, 655363, 2, 0, 655363, 3, 0, 655363, -1, 16, 0, -1, 17, 0, -65536, 16, 0, -65536, 17, 0, -65535, 16, 0, -65535, 17, 0, -65534, 16, 0, -65534, 17, 0, -65533, 16, 0, -65533, 17, 0, -65532, 16, 0, -65532, 17, 0, -65531, 16, 0, -65531, 17, 0, -65530, 16, 0, -65530, 17, 0, -65529, 16, 0, -65529, 17, 0, -65528, 16, 0, -65528, 17, 0, -65527, 16, 0, -65527, 17, 0, -65526, 16, 0, -65526, 17, 0, -65525, 16, 0, -65525, 17, 0, -65524, 16, 0, -65524, 17, 0, -65528, 65535, 0, -65528, 0, 0, -65528, 1, 0, -65528, 2, 0, -65528, 3, 0, -65528, 4, 0, -65528, 5, 0, -65528, 6, 0, -65528, 7, 0, -65528, 8, 0, -65528, 9, 0, -65528, 10, 0, -65528, 11, 0, -65528, 12, 0, -65528, 13, 0, -65528, 14, 0, -65528, 15, 0, -65527, 65535, 0, -65527, 0, 0, -65527, 1, 0, -65527, 2, 0, -65527, 3, 0, -65527, 4, 0, -65527, 5, 0, -65527, 6, 0, -65527, 7, 0, -65527, 8, 0, -65527, 9, 0, -65527, 10, 0, -65527, 11, 0, -65527, 12, 0, -65527, 13, 0, -65527, 14, 0, -65527, 15, 0, -65526, 65535, 0, -65526, 0, 0, -65526, 1, 0, -65526, 2, 0, -65526, 3, 0, -65526, 4, 0, -65526, 5, 0, -65526, 6, 0, -65526, 7, 0, -65526, 8, 0, -65526, 9, 0, -65526, 10, 0, -65526, 11, 0, -65526, 12, 0, -65526, 13, 0, -65526, 14, 0, -65526, 15, 0, -65525, 65535, 0, -65525, 0, 0, -65525, 1, 0, -65525, 2, 0, -65525, 3, 0, -65525, 4, 0, -65525, 5, 0, -65525, 6, 0, -65525, 7, 0, -65525, 8, 0, -65525, 9, 0, -65525, 10, 0, -65525, 11, 0, -65525, 12, 0, -65525, 13, 0, -65525, 14, 0, -65525, 15, 0, -65524, 65535, 0, -65524, 0, 0, -65524, 1, 0, -65524, 2, 0, -65524, 3, 0, -65524, 4, 0, -65524, 5, 0, -65524, 6, 0, -65524, 7, 0, -65524, 8, 0, -65524, 9, 0, -65524, 10, 0, -65524, 11, 0, -65524, 12, 0, -65524, 13, 0, -65524, 14, 0, -65524, 15, 0, 65535, 17, 6, 8, 65535, 1441798, 12, 65535, 655366, 12, 17, 1048582, 12, 16, 1048579, 12, 15, 1048579, 12, 14, 1048579, 12, 13, 1048579, 12, 12, 1048579, 12, 11, 1048579, 12, 10, 1048579, 12, 9, 1048579, 12, 8, 1048579, 12, 7, 1048579, 12, 6, 1048579, 12, 5, 1048579, 12, 4, 1048579, 12, 3, 1048579, 12, 2, 1048579, 12, 1, 1048579, 12, 0, 1048579, 0, 17, 3, 1, 17, 3, 2, 17, 3, 3, 17, 3, 4, 17, 3, 5, 17, 3, 6, 17, 3, 7, 17, 3, 8, 17, 3, 9, 17, 3, 10, 17, 3, 11, 17, 3, 65535, 16, 1441795, 8, 15, 1441795, 8, 14, 1441795, 8, 13, 1441795, 8, 12, 1441795, 8, 11, 1441795, 8, 10, 1441795, 8, 9, 1441795, 8, 8, 1441795, 8, 7, 1441795, 8, 6, 1441795, 8, 5, 1441795, 8, 4, 1441795, 8, 3, 1441795, 8, 2, 1441795, 8, 1, 1441795, 8, 0, 1441795, 9, 65535, 655363, 10, 65535, 655363, 11, 65535, 655363, 1, 16, 655363, 2, 16, 655363, 3, 16, 655363, 4, 16, 655363, 5, 16, 655363, 6, 16, 655363, 7, 16, 655363)
+}
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="WeaponsTable1" type="MeshInstance3D" parent="NavigationRegion" unique_id=2036995961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, 2)
+mesh = SubResource("BoxMesh_nylvy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion/WeaponsTable1" unique_id=1141210877]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion/WeaponsTable1/StaticBody3D" unique_id=253876384]
+shape = SubResource("BoxShape3D_mteop")
+
+[node name="WeaponsTable2" type="MeshInstance3D" parent="NavigationRegion" unique_id=1281803200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, 4)
+mesh = SubResource("BoxMesh_nylvy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion/WeaponsTable2" unique_id=892654553]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion/WeaponsTable2/StaticBody3D" unique_id=402988589]
+shape = SubResource("BoxShape3D_mteop")
+
+[node name="WeaponsTable3" type="MeshInstance3D" parent="NavigationRegion" unique_id=1711004237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, 6)
+mesh = SubResource("BoxMesh_nylvy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion/WeaponsTable3" unique_id=120455974]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion/WeaponsTable3/StaticBody3D" unique_id=153131489]
+shape = SubResource("BoxShape3D_mteop")
+
+[node name="WeaponsTable4" type="MeshInstance3D" parent="NavigationRegion" unique_id=62719349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, 8)
+mesh = SubResource("BoxMesh_nylvy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion/WeaponsTable4" unique_id=1586757357]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion/WeaponsTable4/StaticBody3D" unique_id=322362801]
+shape = SubResource("BoxShape3D_mteop")
+
+[node name="WeaponsTable5" type="MeshInstance3D" parent="NavigationRegion" unique_id=426750411]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, 10)
+mesh = SubResource("BoxMesh_nylvy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion/WeaponsTable5" unique_id=1184860573]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion/WeaponsTable5/StaticBody3D" unique_id=2075327995]
+shape = SubResource("BoxShape3D_mteop")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=850189060]
+transform = Transform3D(1, 0, 0, 0, 0.17364822, 0.9848077, 0, -0.9848077, 0.17364822, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2018932275]
+environment = SubResource("Environment_bsiym")
+
+[node name="Enemies" type="Node3D" parent="." unique_id=164662087]
+
+[node name="SimpleEnemy" parent="Enemies" unique_id=1330723701 node_paths=PackedStringArray("patrol_path") instance=ExtResource("3_gbo73")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 17)
+patrol_path = NodePath("../PatrolPath")
+
+[node name="SimpleEnemy2" parent="Enemies" unique_id=268849966 instance=ExtResource("3_gbo73")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10, 0, 1)
+weapon_stack = SubResource("Resource_08uri")
+
+[node name="PatrolPath" type="Node3D" parent="Enemies" unique_id=148961647 node_paths=PackedStringArray("starting_patrol_point", "simulate_with")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 5)
+script = ExtResource("6_kk136")
+starting_patrol_point = NodePath("PatrolPoint")
+simulate_with = NodePath("../SimpleEnemy")
+metadata/_custom_type_script = "uid://cabgyitb3d8cj"
+
+[node name="PatrolPoint" type="Marker3D" parent="Enemies/PatrolPath" unique_id=965936434 node_paths=PackedStringArray("next_patrol_points")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 12)
+script = ExtResource("7_3yri7")
+next_patrol_points = [NodePath("../PatrolPoint2")]
+metadata/_custom_type_script = "uid://b86ng5iq10uei"
+
+[node name="PatrolPoint2" type="Marker3D" parent="Enemies/PatrolPath" unique_id=2052871273 node_paths=PackedStringArray("next_patrol_points")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 12)
+script = ExtResource("7_3yri7")
+next_patrol_points = [NodePath("../PatrolPoint3")]
+metadata/_custom_type_script = "uid://b86ng5iq10uei"
+
+[node name="PatrolPoint3" type="Marker3D" parent="Enemies/PatrolPath" unique_id=284795663]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -5)
+script = ExtResource("7_3yri7")
+metadata/_custom_type_script = "uid://b86ng5iq10uei"
+
+[node name="Pickups" type="Node3D" parent="." unique_id=564936879]
+
+[node name="Pistol" parent="Pickups" unique_id=2029630907 instance=ExtResource("8_v3boh")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.4, 1.01, 2)
+
+[node name="Shotgun" parent="Pickups" unique_id=2119485406 instance=ExtResource("9_460yd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.4, 1.01, 3.9776902)
+
+[node name="Laser" parent="Pickups" unique_id=1424478614 instance=ExtResource("10_vxckd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.4, 1.06, 5.9781394)
+
+[node name="PistolAmmo" parent="Pickups" unique_id=270468499 instance=ExtResource("11_qhdva")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.9, 1.005, 1.9)
+
+[node name="PistolAmmo2" parent="Pickups" unique_id=1518665244 instance=ExtResource("11_qhdva")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 1.005, 1.9)
+
+[node name="PistolAmmo3" parent="Pickups" unique_id=1166445658 instance=ExtResource("11_qhdva")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.1, 1.005, 1.9)
+
+[node name="PistolAmmo4" parent="Pickups" unique_id=861940822 instance=ExtResource("11_qhdva")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.2, 1.005, 1.9)
+
+[node name="PistolAmmo5" parent="Pickups" unique_id=1401475824 instance=ExtResource("11_qhdva")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.3, 1.005, 1.9)
+
+[node name="PistolAmmo6" parent="Pickups" unique_id=989469194 instance=ExtResource("11_qhdva")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.4, 1.005, 1.9)
+
+[node name="PistolAmmo7" parent="Pickups" unique_id=1693047151 instance=ExtResource("11_qhdva")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.5, 1.005, 1.9)
+
+[node name="PistolAmmo8" parent="Pickups" unique_id=1562377524 instance=ExtResource("11_qhdva")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.6, 1.005, 1.9)
+
+[node name="PistolAmmo9" parent="Pickups" unique_id=425456097 instance=ExtResource("11_qhdva")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.7, 1.005, 1.9)
+
+[node name="PistolAmmo10" parent="Pickups" unique_id=1464972819 instance=ExtResource("11_qhdva")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.8, 1.005, 1.9)
+
+[node name="ShotgunAmmoA" parent="Pickups" unique_id=1592093488 instance=ExtResource("12_5e810")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.9, 1.005, 3.9)
+
+[node name="ShotgunAmmoA2" parent="Pickups" unique_id=658088389 instance=ExtResource("12_5e810")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 1.005, 3.9)
+
+[node name="ShotgunAmmoA3" parent="Pickups" unique_id=1783200984 instance=ExtResource("12_5e810")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.1, 1.005, 3.9)
+
+[node name="ShotgunAmmoA4" parent="Pickups" unique_id=365365177 instance=ExtResource("12_5e810")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.2, 1.005, 3.9)
+
+[node name="ShotgunAmmoA5" parent="Pickups" unique_id=789215816 instance=ExtResource("12_5e810")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.3, 1.005, 3.9)
+
+[node name="ShotgunAmmoA6" parent="Pickups" unique_id=81771972 instance=ExtResource("12_5e810")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.4, 1.005, 3.9)
+
+[node name="ShotgunAmmoA7" parent="Pickups" unique_id=135464537 instance=ExtResource("12_5e810")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.5, 1.005, 3.9)
+
+[node name="ShotgunAmmoA8" parent="Pickups" unique_id=759354311 instance=ExtResource("12_5e810")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.6, 1.005, 3.9)
+
+[node name="ShotgunAmmoA9" parent="Pickups" unique_id=65629772 instance=ExtResource("12_5e810")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.7, 1.005, 3.9)
+
+[node name="ShotgunAmmoA10" parent="Pickups" unique_id=1098557401 instance=ExtResource("12_5e810")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.8, 1.005, 3.9)
+
+[node name="ShotgunAmmoB" parent="Pickups" unique_id=1088767563 instance=ExtResource("13_uk1ag")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.9, 1.005, 4.1)
+
+[node name="ShotgunAmmoB2" parent="Pickups" unique_id=1437412343 instance=ExtResource("13_uk1ag")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 1.005, 4.1)
+
+[node name="ShotgunAmmoB3" parent="Pickups" unique_id=705067298 instance=ExtResource("13_uk1ag")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.1, 1.005, 4.1)
+
+[node name="ShotgunAmmoB4" parent="Pickups" unique_id=1020575444 instance=ExtResource("13_uk1ag")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.2, 1.005, 4.1)
+
+[node name="ShotgunAmmoB5" parent="Pickups" unique_id=1853411002 instance=ExtResource("13_uk1ag")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.3, 1.005, 4.1)
+
+[node name="ShotgunAmmoB6" parent="Pickups" unique_id=811592703 instance=ExtResource("13_uk1ag")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.4, 1.005, 4.1)
+
+[node name="ShotgunAmmoB7" parent="Pickups" unique_id=2135991728 instance=ExtResource("13_uk1ag")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.5, 1.005, 4.1)
+
+[node name="ShotgunAmmoB8" parent="Pickups" unique_id=1198586365 instance=ExtResource("13_uk1ag")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.6, 1.005, 4.1)
+
+[node name="ShotgunAmmoB9" parent="Pickups" unique_id=342746881 instance=ExtResource("13_uk1ag")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.7, 1.005, 4.1)
+
+[node name="ShotgunAmmoB10" parent="Pickups" unique_id=1565812224 instance=ExtResource("13_uk1ag")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.8, 1.005, 4.1)
+
+[node name="LaserAmmo" parent="Pickups" unique_id=1193519023 instance=ExtResource("14_v0drt")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.9, 1.005, 5.9)
+
+[node name="LaserAmmo2" parent="Pickups" unique_id=585453909 instance=ExtResource("14_v0drt")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 1.005, 5.9)
+
+[node name="LaserAmmo3" parent="Pickups" unique_id=1465116081 instance=ExtResource("14_v0drt")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.1, 1.005, 5.9)
+
+[node name="LaserAmmo4" parent="Pickups" unique_id=620011862 instance=ExtResource("14_v0drt")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.2, 1.005, 5.9)
+
+[node name="LaserAmmo5" parent="Pickups" unique_id=399938717 instance=ExtResource("14_v0drt")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.3, 1.005, 5.9)
+
+[node name="LaserAmmo6" parent="Pickups" unique_id=706915738 instance=ExtResource("14_v0drt")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.4, 1.005, 5.9)
+
+[node name="LaserAmmo7" parent="Pickups" unique_id=1420267374 instance=ExtResource("14_v0drt")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.5, 1.005, 5.9)
+
+[node name="LaserAmmo8" parent="Pickups" unique_id=1007204252 instance=ExtResource("14_v0drt")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.6, 1.005, 5.9)
+
+[node name="LaserAmmo9" parent="Pickups" unique_id=1468060818 instance=ExtResource("14_v0drt")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.7, 1.005, 5.9)
+
+[node name="LaserAmmo10" parent="Pickups" unique_id=9996306 instance=ExtResource("14_v0drt")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.8, 1.005, 5.9)
+
+[node name="HealthExtension" parent="Pickups" unique_id=1644956133 instance=ExtResource("15_hcboj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 1.05, 8)
+
+[node name="Medkit" parent="Pickups" unique_id=311091802 instance=ExtResource("16_ytedj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 1.05, 8)
+
+[node name="Medkit2" parent="Pickups" unique_id=199931140 instance=ExtResource("16_ytedj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.05, 8)
+
+[node name="Medkit3" parent="Pickups" unique_id=638323636 instance=ExtResource("16_ytedj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 1.05, 8)
+
+[node name="Medkit4" parent="Pickups" unique_id=143822989 instance=ExtResource("16_ytedj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 1.05, 8)
+
+[node name="Medkit5" parent="Pickups" unique_id=1798713504 instance=ExtResource("16_ytedj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 1.05, 8)
+
+[node name="StrengthPotion" parent="Pickups" unique_id=1548254880 instance=ExtResource("17_rw23m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 1.1, 8)
+
+[node name="GrenadePickup" parent="Pickups" unique_id=531163192 instance=ExtResource("18_r2yj2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 1.02, 10)
+
+[node name="GrenadePickup2" parent="Pickups" unique_id=1896954986 instance=ExtResource("18_r2yj2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.02, 10)
+
+[node name="GrenadePickup3" parent="Pickups" unique_id=105849759 instance=ExtResource("18_r2yj2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.02, 10)
+
+[node name="GrenadePickup4" parent="Pickups" unique_id=1620321901 instance=ExtResource("18_r2yj2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 1.02, 10)
+
+[node name="GrenadePickup5" parent="Pickups" unique_id=241176284 instance=ExtResource("18_r2yj2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 1.02, 10)
+
+[node name="GrenadePickup6" parent="Pickups" unique_id=1851242626 instance=ExtResource("18_r2yj2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 1.02, 10)
+
+[node name="GrenadePickup7" parent="Pickups" unique_id=1205691291 instance=ExtResource("18_r2yj2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 1.02, 10)
+
+[node name="GrenadePickup8" parent="Pickups" unique_id=1797589423 instance=ExtResource("18_r2yj2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 1.02, 10)
+
+[node name="GrenadePickup9" parent="Pickups" unique_id=696767064 instance=ExtResource("18_r2yj2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.02, 10)
+
+[node name="GrenadePickup10" parent="Pickups" unique_id=1072353023 instance=ExtResource("18_r2yj2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 1.02, 10)
+
+[node name="Crowbar" parent="Pickups" unique_id=932254342 instance=ExtResource("19_8r302")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1.01, 9.9)
+
+[node name="ThrowingBladePickup" parent="Pickups" unique_id=990470374 instance=ExtResource("20_5054p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 1.005, 10.1)
+
+[node name="ThrowingBladePickup2" parent="Pickups" unique_id=1356871598 instance=ExtResource("20_5054p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1.005, 10.1)
+
+[node name="ThrowingBladePickup3" parent="Pickups" unique_id=620154136 instance=ExtResource("20_5054p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 1.005, 10.1)
+
+[node name="ThrowingBladePickup4" parent="Pickups" unique_id=1549780099 instance=ExtResource("20_5054p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7, 1.005, 10.1)
+
+[node name="Decorations" type="Node3D" parent="." unique_id=211340265]
+
+[node name="Ball" type="RigidBody3D" parent="Decorations" unique_id=589787673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, 6)
+collision_layer = 32
+collision_mask = 45
+script = ExtResource("21_41486")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Decorations/Ball" unique_id=1167890926]
+shape = SubResource("SphereShape3D_bsiym")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Decorations/Ball" unique_id=1991482352]
+mesh = SubResource("SphereMesh_bsiym")
+
+[node name="DestructibleBox" parent="Decorations" unique_id=1172205483 instance=ExtResource("22_ebd3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 1)
+
+[node name="DestructibleBox2" parent="Decorations" unique_id=1727946077 instance=ExtResource("22_ebd3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 1)
+
+[node name="ExplodingBarrel" parent="Decorations" unique_id=23067863 instance=ExtResource("23_nsnrb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, 11)
+
+[node name="ExplodingBarrel2" parent="Decorations" unique_id=1834983115 instance=ExtResource("23_nsnrb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, 11)
+
+[node name="TriggerVolume" type="Area3D" parent="." unique_id=355576465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.5, 17)
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = ExtResource("25_alob4")
+metadata/_custom_type_script = "uid://dkyw6ncoxwu4k"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TriggerVolume" unique_id=1153436555]
+shape = SubResource("BoxShape3D_g5r3q")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TriggerVolume" unique_id=931368805]
+mesh = SubResource("BoxMesh_6qnao")
+
+[node name="Player" parent="." unique_id=86196454 instance=ExtResource("26_muy2i")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -1)
+
+[node name="LevelTransitions" type="Node3D" parent="." unique_id=802532283]
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="LevelTransitions" unique_id=650715055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -3)
+size = Vector3(1, 2, 1)
+material = SubResource("StandardMaterial3D_uyurq")
+
+[node name="LevelTransition" type="Area3D" parent="LevelTransitions/CSGBox3D2" unique_id=1210128166]
+collision_mask = 4
+monitorable = false
+script = ExtResource("27_560dc")
+target_level = "uid://d1m2ngmuqlqgn"
+target_connector = "FromTestCombat"
+metadata/_custom_type_script = "uid://co3ihnup4mtgl"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelTransitions/CSGBox3D2/LevelTransition" unique_id=1014313366]
+shape = SubResource("BoxShape3D_6k6bt")
+
+[node name="FromTest" type="Marker3D" parent="LevelTransitions" unique_id=962041617]
+transform = Transform3D(-1.0000001, 0, 8.7422784e-08, 0, 1, 0, -8.7422784e-08, 0, -1.0000001, 0, 0, -1)
+
+[connection signal="activated" from="TriggerVolume" to="Enemies/SimpleEnemy" method="on_trigger"]
