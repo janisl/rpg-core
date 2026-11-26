@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dmwc7d1vks3le"]
+
+[ext_resource type="Script" uid="uid://b4oc55l0f8dly" path="res://levels/title/title.gd" id="1_vucde"]
+[ext_resource type="Script" uid="uid://bxr2onwa06jra" path="res://systems/objects/rotator_tool.gd" id="2_i4hfk"]
+
+[sub_resource type="Environment" id="Environment_vucde"]
+background_mode = 1
+background_color = Color(7.70092e-07, 0.68970317, 0.8517272, 1)
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0
+
+[node name="Title" type="Node3D" unique_id=297812266]
+script = ExtResource("1_vucde")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1726418791]
+transform = Transform3D(1, 0, 0, 0, 0.17364822, 0.9848077, 0, -0.9848077, 0.17364822, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2002472160]
+environment = SubResource("Environment_vucde")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1048597145]
+text = "RPG
+CORE"
+font_size = 128
+script = ExtResource("2_i4hfk")
+rotation_axis = Vector3(0, 1, 0)
+is_rotating = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2017697256]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5429363)

@@ -4,7 +4,6 @@ Player
 
 UI
 - game over screen
-- title screen
 
 Inventory
 - weight based inventory

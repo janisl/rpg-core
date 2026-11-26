@@ -56,11 +56,6 @@ func _on_save_game_screen_game_saved() -> void:
 	hide_screen()
 
 
-func _on_new_game_button_pressed() -> void:
-	LevelManager.start_new_game("res://levels/test.tscn")
-	hide_screen()
-
-
 func _on_settings_button_pressed() -> void:
 	main_screen.hide()
 	settings_screen.init()
@@ -74,3 +69,8 @@ func _on_settings_screen_closed() -> void:
 
 func _on_quit_button_pressed() -> void:
 	get_tree().quit()
+
+
+func _on_quit_to_title_button_pressed() -> void:
+	hide_screen()
+	LevelManager.show_title()

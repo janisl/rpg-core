@@ -86,6 +86,7 @@ MENU BUTTON Settings,Settings
 MENU BUTTON Apply,Apply
 MENU BUTTON Quit,Quit
 MENU BUTTON New save,New save
+MENU BUTTON Quit to title,Quit to title
 MENU TAB Gameplay,Gameplay
 MENU TAB Graphics,Graphics
 MENU TAB Audio,Audio

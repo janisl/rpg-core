@@ -4,6 +4,7 @@ const SAVE_VERSION = 1
 const TEMP_SLOT = "temp"
 const SAVES_ROOT = "user://saves/"
 const STATE_FILE_EXT = ".tres"
+const TITLE_SCENE_PATH = "res://levels/title/title.tscn"
 
 var current_player: Player
 var is_loading := false
@@ -26,6 +27,11 @@ func _process(_delta: float) -> void:
 
 func _exit_tree() -> void:
 	_clear_slot(TEMP_SLOT)
+
+
+func show_title() -> void:
+	_clear_slot(TEMP_SLOT)
+	_start_loading_level(TITLE_SCENE_PATH)
 
 
 func start_new_game(level_name: String) -> void:
@@ -121,15 +127,17 @@ func _process_loading_level() -> void:
 	if ResourceLoader.load_threaded_get_status(_current_loading_level, progress_array) == ResourceLoader.THREAD_LOAD_LOADED:
 		var packed_scene := ResourceLoader.load_threaded_get(_current_loading_level)
 		var connector_name := _current_connector_name
+		var is_title := _current_loading_level == TITLE_SCENE_PATH
 		_current_loading_level = ""
 		_current_connector_name = ""
 
 		get_tree().change_scene_to_packed(packed_scene)
 		await get_tree().scene_changed
 
-		_load_from_temp()
-		if connector_name:
-			get_tree().current_scene.move_player_to_connector(current_player, connector_name)
+		if not is_title:
+			_load_from_temp()
+			if connector_name:
+				get_tree().current_scene.move_player_to_connector(current_player, connector_name)
 
 		is_loading = false
 		EventBus.load_level_finished.emit()
