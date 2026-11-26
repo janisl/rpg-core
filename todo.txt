@@ -2,9 +2,6 @@ Player
 - stats, leveling
 - equipment
 
-UI
-- game over screen
-
 Inventory
 - weight based inventory
 

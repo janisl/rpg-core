@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://cymunjy80x0i6"]
+
+[ext_resource type="Script" uid="uid://cx30i642btpig" path="res://ui/game_over_screen/game_over_screen.gd" id="1_c73pu"]
+[ext_resource type="PackedScene" uid="uid://uvx5vc6fvqbc" path="res://ui/load_save/load_game_screen.tscn" id="2_25s3h"]
+
+[node name="GameOverScreen" type="Control" unique_id=1474542015]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_c73pu")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=572879256]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.627451)
+
+[node name="Label" type="Label" parent="." unique_id=1126713804]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 21.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 128
+text = "MENU TITLE Game over"
+
+[node name="MainScreen" type="Control" parent="." unique_id=539373998]
+auto_translate_mode = 1
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainScreen" unique_id=1459619417]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 767.0
+offset_top = 422.0
+offset_right = 1113.0
+offset_bottom = 618.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="QuitToTitleButton" type="Button" parent="MainScreen/VBoxContainer" unique_id=475043005]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "MENU BUTTON Quit to title"
+
+[node name="LoadGameButton" type="Button" parent="MainScreen/VBoxContainer" unique_id=1608473929]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "MENU BUTTON Load game"
+
+[node name="QuitButton" type="Button" parent="MainScreen/VBoxContainer" unique_id=277178825]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "MENU BUTTON Quit"
+
+[node name="LoadGameScreen" parent="." unique_id=358803467 instance=ExtResource("2_25s3h")]
+visible = false
+layout_mode = 1
+
+[connection signal="pressed" from="MainScreen/VBoxContainer/QuitToTitleButton" to="." method="_on_quit_to_title_button_pressed"]
+[connection signal="pressed" from="MainScreen/VBoxContainer/LoadGameButton" to="." method="_on_load_game_button_pressed"]
+[connection signal="pressed" from="MainScreen/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="back_pressed" from="LoadGameScreen" to="." method="_on_load_game_screen_back_pressed"]
+[connection signal="game_loaded" from="LoadGameScreen" to="." method="_on_load_game_screen_game_loaded"]

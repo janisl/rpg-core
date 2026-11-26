@@ -297,11 +297,12 @@ func _on_crouching_state_entered() -> void:
 	anim_tree_state.travel("Crouching")
 
 
-func _on_health_attribute_died() -> void:
+func _on_health_attribute_died(_hit_info: HitInfo) -> void:
 	state_chart.set_expression_property(&"is_dead", true)
 	anim_tree_state.travel("Death")
 	wield_controller.switch_wieldable(null)
 	carry_controller.carried_object = null
+	UserInterface.show_game_over()
 
 
 func _on_health_attribute_damage_taken(hit_info: HitInfo) -> void:

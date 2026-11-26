@@ -6,6 +6,7 @@ extends CanvasLayer
 @onready var in_game_screen: InGameScreen = $InGameScreen
 @onready var in_game_menu: InGameMenu = $InGameMenu
 @onready var main_menu: MainMenu = $MainMenu
+@onready var game_over_screen: GameOverScreen = $GameOverScreen
 
 var _current_in_game_screen: Control
 var _current_screen_needs_mouse: bool
@@ -76,6 +77,11 @@ func close_in_game_screen() -> void:
 	screen.queue_free()
 	if _current_screen_needs_mouse:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func show_game_over() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	game_over_screen.show()
 
 
 func _on_player_spawned(player: Player) -> void:

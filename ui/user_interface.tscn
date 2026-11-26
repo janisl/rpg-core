@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://li5ryexfavom" path="res://ui/in_game_screen/in_game_screen.tscn" id="4_5skvp"]
 [ext_resource type="PackedScene" uid="uid://d0g428f3x3xy1" path="res://ui/in_game_menu/in_game_menu.tscn" id="5_j1g8x"]
 [ext_resource type="PackedScene" uid="uid://cj3gpmlw48frm" path="res://ui/main_menu/main_menu.tscn" id="6_wy7nh"]
+[ext_resource type="PackedScene" uid="uid://cymunjy80x0i6" path="res://ui/game_over_screen/game_over_screen.tscn" id="7_bmx2r"]
 
 [node name="UserInterface" type="CanvasLayer" unique_id=82762904]
 process_mode = 3
@@ -23,4 +24,7 @@ visible = false
 visible = false
 
 [node name="MainMenu" parent="." unique_id=1770811887 instance=ExtResource("6_wy7nh")]
+visible = false
+
+[node name="GameOverScreen" parent="." unique_id=1949669219 instance=ExtResource("7_bmx2r")]
 visible = false
