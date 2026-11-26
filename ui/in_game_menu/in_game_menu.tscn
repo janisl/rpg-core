@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://d0g428f3x3xy1"]
+
+[ext_resource type="Script" uid="uid://cainq17gev3vh" path="res://ui/in_game_menu/in_game_menu.gd" id="1_wef4k"]
+[ext_resource type="PackedScene" uid="uid://uvx5vc6fvqbc" path="res://ui/load_save/load_game_screen.tscn" id="2_xfjdh"]
+[ext_resource type="PackedScene" uid="uid://tx18dvdh2lan" path="res://ui/load_save/save_game_screen.tscn" id="3_f786o"]
+
+[node name="InGameMenu" type="Control" unique_id=1474542015]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wef4k")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=572879256]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.627451)
+
+[node name="MainScreen" type="Control" parent="." unique_id=539373998]
+auto_translate_mode = 1
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainScreen" unique_id=1459619417]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 767.0
+offset_top = 422.0
+offset_right = 1113.0
+offset_bottom = 618.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LoadGameButton" type="Button" parent="MainScreen/VBoxContainer" unique_id=1608473929]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "MENU BUTTON Load game"
+
+[node name="SaveGameButton" type="Button" parent="MainScreen/VBoxContainer" unique_id=1053717482]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "MENU BUTTON Save game"
+
+[node name="LoadGameScreen" parent="." unique_id=358803467 instance=ExtResource("2_xfjdh")]
+visible = false
+layout_mode = 1
+
+[node name="SaveGameScreen" parent="." unique_id=1608394853 instance=ExtResource("3_f786o")]
+visible = false
+layout_mode = 1
+
+[connection signal="pressed" from="MainScreen/VBoxContainer/LoadGameButton" to="." method="_on_load_game_button_pressed"]
+[connection signal="pressed" from="MainScreen/VBoxContainer/SaveGameButton" to="." method="_on_save_game_button_pressed"]
+[connection signal="back_pressed" from="LoadGameScreen" to="." method="_on_load_game_screen_back_pressed"]
+[connection signal="back_pressed" from="SaveGameScreen" to="." method="_on_save_game_screen_back_pressed"]

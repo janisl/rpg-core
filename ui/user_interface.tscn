@@ -4,8 +4,10 @@
 [ext_resource type="AudioStream" uid="uid://dhvfsk2qrb4a5" path="res://assets/sounds/kenney_interface_sounds/confirmation_002.ogg" id="2_5skvp"]
 [ext_resource type="PackedScene" uid="uid://qobbrsn8t2k4" path="res://ui/player_hud/player_hud.tscn" id="3_j1g8x"]
 [ext_resource type="PackedScene" uid="uid://li5ryexfavom" path="res://ui/in_game_screen/in_game_screen.tscn" id="4_5skvp"]
+[ext_resource type="PackedScene" uid="uid://d0g428f3x3xy1" path="res://ui/in_game_menu/in_game_menu.tscn" id="5_j1g8x"]
 
 [node name="UserInterface" type="CanvasLayer" unique_id=82762904]
+process_mode = 3
 script = ExtResource("1_r3gyj")
 quest_updated_sound = ExtResource("2_5skvp")
 
@@ -14,4 +16,7 @@ visible = false
 
 [node name="InGameScreen" parent="." unique_id=606499691 instance=ExtResource("4_5skvp")]
 process_mode = 3
+visible = false
+
+[node name="InGameMenu" parent="." unique_id=1474542015 instance=ExtResource("5_j1g8x")]
 visible = false

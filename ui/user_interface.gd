@@ -4,6 +4,7 @@ extends CanvasLayer
 
 @onready var player_hud: PlayerHud = $PlayerHud
 @onready var in_game_screen: InGameScreen = $InGameScreen
+@onready var in_game_menu: InGameMenu = $InGameMenu
 
 var _current_in_game_screen: Control
 var _current_screen_needs_mouse: bool
@@ -27,11 +28,19 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _current_in_game_screen:
 		return
 
-	if event.is_action_pressed("inventory"):
+	if not in_game_menu.visible and event.is_action_pressed("inventory"):
 		if in_game_screen.visible:
 			in_game_screen.hide_screen()
 		else:
 			in_game_screen.show_screen()
+
+	if event.is_action_pressed("menu"):
+		if in_game_screen.visible:
+			in_game_screen.hide_screen()
+		elif in_game_menu.visible:
+			in_game_menu.hide_screen()
+		else:
+			in_game_menu.show_screen()
 
 
 func show_in_game_screen(scene: PackedScene, needs_mouse: bool = true) -> Control:

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://c44iqp30q1wan"]
+
+[ext_resource type="Script" uid="uid://5hyrqmtjaj7u" path="res://ui/load_save/saves_list_control.gd" id="1_gpy5m"]
+
+[node name="SavesListControl" type="ScrollContainer" unique_id=1901561186]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_gpy5m")
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=1426695973]
+layout_mode = 2
+columns = 2

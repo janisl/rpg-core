@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://tx18dvdh2lan"]
+
+[ext_resource type="Script" uid="uid://b3x1x2bcsvho3" path="res://ui/load_save/save_game_screen.gd" id="1_gmm22"]
+[ext_resource type="PackedScene" uid="uid://c44iqp30q1wan" path="res://ui/load_save/saves_list_control.tscn" id="2_4cxo4"]
+
+[node name="SaveGameScreen" type="Control" unique_id=358803467]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gmm22")
+
+[node name="Label" type="Label" parent="." unique_id=350153136]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -368.0
+offset_right = 368.0
+offset_bottom = 88.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 64
+text = "MENU TITLE Save Game"
+
+[node name="BackButton" type="Button" parent="." unique_id=1229194850]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+theme_override_font_sizes/font_size = 64
+text = "MENU BUTTON Back"
+
+[node name="SavesListControl" parent="." unique_id=1901561186 instance=ExtResource("2_4cxo4")]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 114.0
+offset_right = 1830.0
+offset_bottom = 1051.0
+
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
