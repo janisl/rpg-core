@@ -20,3 +20,5 @@ signal quest_started(quest: QuestData)
 signal quest_updated(quest: QuestData)
 signal quest_completed(quest: QuestData)
 signal quest_failed(quest: QuestData)
+
+signal settings_changed

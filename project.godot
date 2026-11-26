@@ -22,6 +22,7 @@ buses/default_bus_layout="uid://doshytrcde70x"
 [autoload]
 
 EventBus="*uid://dt1bhqw7367ca"
+SettingsManager="*uid://cu1a6j0lc25y0"
 AudioManager="*uid://bw56nh3y503kv"
 QuestManager="*uid://ddn3y47vtmjpu"
 EffectsManager="*uid://xaq71ee0rvh2"

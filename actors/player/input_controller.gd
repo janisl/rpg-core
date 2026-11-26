@@ -123,6 +123,14 @@ func _physics_process(_delta: float) -> void:
 	_clear_just_pressed()
 
 
+func apply_settings() -> void:
+	mouse_sensitivity = SettingsManager.settings.mouse_sensitivity
+	joypad_deadzone = SettingsManager.settings.joypad_deadzone
+	joypad_horizontal_sensitivity = SettingsManager.settings.joypad_horizontal_sensitivity
+	joypad_vertical_sensitivity = SettingsManager.settings.joypad_vertical_sensitivity
+	invert_y_axis = SettingsManager.settings.invert_y_axis
+
+
 func consume_look_delta() -> Vector2:
 	var result := look_delta
 	look_delta = Vector2.ZERO

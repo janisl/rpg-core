@@ -102,6 +102,9 @@ func _ready() -> void:
 	stamina_attribute = player_attributes.get(BaseAttribute.AttributeType.STAMINA)
 	visibility_attribute = player_attributes.get(BaseAttribute.AttributeType.VISIBILITY)
 
+	_apply_settings()
+	EventBus.settings_changed.connect(_apply_settings)
+
 	EventBus.player_spawned.emit(self)
 
 
@@ -347,3 +350,7 @@ func _play_footstep_sound() -> void:
 
 	if !_can_play_footstep && step_sin < 0.9:
 		_can_play_footstep = true
+
+
+func _apply_settings() -> void:
+	input_controller.apply_settings()
