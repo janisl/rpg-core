@@ -80,5 +80,6 @@ QUEST ACTION Failed,Quest failed
 MENU BUTTON Load game,Load game
 MENU BUTTON Save game,Save game
 MENU BUTTON Back,Back
+MENU BUTTON Delete,Delete
 MENU TITLE Load Game,LOAD GAME
 MENU TITLE Save Game,SAVE GAME
