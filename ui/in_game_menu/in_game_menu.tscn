@@ -67,6 +67,12 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 64
 text = "MENU BUTTON Settings"
 
+[node name="QuitButton" type="Button" parent="MainScreen/VBoxContainer" unique_id=277178825]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "MENU BUTTON Quit"
+
 [node name="LoadGameScreen" parent="." unique_id=358803467 instance=ExtResource("2_xfjdh")]
 visible = false
 layout_mode = 1
@@ -83,6 +89,7 @@ layout_mode = 1
 [connection signal="pressed" from="MainScreen/VBoxContainer/LoadGameButton" to="." method="_on_load_game_button_pressed"]
 [connection signal="pressed" from="MainScreen/VBoxContainer/SaveGameButton" to="." method="_on_save_game_button_pressed"]
 [connection signal="pressed" from="MainScreen/VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="MainScreen/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
 [connection signal="back_pressed" from="LoadGameScreen" to="." method="_on_load_game_screen_back_pressed"]
 [connection signal="game_loaded" from="LoadGameScreen" to="." method="_on_load_game_screen_game_loaded"]
 [connection signal="back_pressed" from="SaveGameScreen" to="." method="_on_save_game_screen_back_pressed"]
