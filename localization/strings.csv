@@ -97,3 +97,7 @@ MENU OPTION Invert y axis,Invert y axis
 MENU OPTION Toggle crouch,Toggle crouch
 MENU OPTION SFX volume,SFX volume
 MENU OPTION Music volume,Music volume
+MENU OPTION Fullscreen,Fullscreen
+MENU OPTION VSync,V-Sync
+MENU OPTION Anti aliasing,Anti aliasing
+MENU OPTION Off,Off

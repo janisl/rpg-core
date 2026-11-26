@@ -3,7 +3,7 @@ Player
 - equipment
 
 UI
-- pause menu
+- game over screen
 - title screen
 
 Inventory

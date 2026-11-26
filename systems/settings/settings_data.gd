@@ -9,6 +9,11 @@ extends Resource
 @export var invert_y_axis := false
 @export var toggle_crouch := false
 
+@export_group("Graphics settings")
+@export var fullscreen := true
+@export var msaa := 0
+@export var vsync := true
+
 @export_group("Sound settings")
 @export var sfx_volume := 1.0
 @export var music_volume := 1.0

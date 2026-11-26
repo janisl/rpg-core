@@ -11,6 +11,9 @@ func _ready() -> void:
 	if not settings:
 		settings = DEFAULT_SETTINGS
 
+	EventBus.settings_changed.connect(_apply_graphics_settings)
+	_apply_graphics_settings()
+
 
 func save() -> void:
 	_write_settings(settings)
@@ -22,3 +25,32 @@ func _read_settings() -> SettingsData:
 
 func _write_settings(data: SettingsData) -> void:
 	ResourceSaver.save(data, SETTINGS_FILE, ResourceSaver.FLAG_CHANGE_PATH)
+
+
+func _apply_graphics_settings() -> void:
+	if settings.fullscreen:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
+	else:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+		#DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, false)
+
+	if settings.vsync:
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED)
+	else:
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+
+	var msaa := _convert_msaa(settings.msaa)
+	get_viewport().msaa_2d = msaa
+	get_viewport().msaa_3d = msaa
+
+
+func _convert_msaa(index: int) -> Viewport.MSAA:
+	match index:
+		1:
+			return Viewport.MSAA_2X
+		2:
+			return Viewport.MSAA_4X
+		3:
+			return Viewport.MSAA_8X
+		_:
+			return Viewport.MSAA_DISABLED

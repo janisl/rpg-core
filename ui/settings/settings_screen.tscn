@@ -95,6 +95,42 @@ columns = 2
 metadata/_tab_index = 1
 metadata/_tab_name = "MENU TAB Graphics"
 
+[node name="Label" type="Label" parent="TabContainer/Graphics" unique_id=1424684522]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "MENU OPTION Fullscreen"
+
+[node name="FullscreenCheckButton" type="CheckButton" parent="TabContainer/Graphics" unique_id=928628469]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="TabContainer/Graphics" unique_id=1643581609]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "MENU OPTION VSync"
+
+[node name="VSyncCheckButton" type="CheckButton" parent="TabContainer/Graphics" unique_id=1447285716]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="TabContainer/Graphics" unique_id=1593783692]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "MENU OPTION Anti aliasing"
+
+[node name="MsaaOptionButton" type="OptionButton" parent="TabContainer/Graphics" unique_id=226835988]
+unique_name_in_owner = true
+layout_mode = 2
+item_count = 4
+popup/item_0/text = "MENU OPTION Off"
+popup/item_0/id = 0
+popup/item_1/text = "2x"
+popup/item_1/id = 1
+popup/item_2/text = "4x"
+popup/item_2/id = 2
+popup/item_3/text = "8x"
+popup/item_3/id = 3
+
 [node name="Audio" type="GridContainer" parent="TabContainer" unique_id=1761949824]
 visible = false
 layout_mode = 2
