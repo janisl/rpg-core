@@ -353,4 +353,5 @@ func _play_footstep_sound() -> void:
 
 
 func _apply_settings() -> void:
+	toggle_crouch = SettingsManager.settings.toggle_crouch
 	input_controller.apply_settings()

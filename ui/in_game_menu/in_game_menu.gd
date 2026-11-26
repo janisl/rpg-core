@@ -4,6 +4,7 @@ extends Control
 @onready var main_screen: Control = $MainScreen
 @onready var load_game_screen: LoadGameScreen = $LoadGameScreen
 @onready var save_game_screen: SaveGameScreen = $SaveGameScreen
+@onready var settings_screen: SettingsScreen = $SettingsScreen
 
 var _screen_image: Image
 
@@ -15,6 +16,7 @@ func show_screen() -> void:
 	main_screen.show()
 	load_game_screen.hide()
 	save_game_screen.hide()
+	settings_screen.hide()
 	show()
 
 
@@ -57,3 +59,14 @@ func _on_save_game_screen_game_saved() -> void:
 func _on_new_game_button_pressed() -> void:
 	LevelManager.start_new_game("res://levels/test.tscn")
 	hide_screen()
+
+
+func _on_settings_button_pressed() -> void:
+	main_screen.hide()
+	settings_screen.init()
+	settings_screen.show()
+
+
+func _on_settings_screen_closed() -> void:
+	settings_screen.hide()
+	main_screen.show()

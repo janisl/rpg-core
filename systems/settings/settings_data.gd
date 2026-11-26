@@ -7,3 +7,4 @@ extends Resource
 @export_range(0, 10, 0.001, "radians_as_degrees") var joypad_horizontal_sensitivity := deg_to_rad(2.0)
 @export_range(0, 10, 0.001, "radians_as_degrees") var joypad_vertical_sensitivity := deg_to_rad(2.0)
 @export var invert_y_axis := false
+@export var toggle_crouch := false

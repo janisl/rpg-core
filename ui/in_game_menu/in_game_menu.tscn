@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cainq17gev3vh" path="res://ui/in_game_menu/in_game_menu.gd" id="1_wef4k"]
 [ext_resource type="PackedScene" uid="uid://uvx5vc6fvqbc" path="res://ui/load_save/load_game_screen.tscn" id="2_xfjdh"]
 [ext_resource type="PackedScene" uid="uid://tx18dvdh2lan" path="res://ui/load_save/save_game_screen.tscn" id="3_f786o"]
+[ext_resource type="PackedScene" uid="uid://dlrugrnoj5r83" path="res://ui/settings/settings_screen.tscn" id="4_xqw10"]
 
 [node name="InGameMenu" type="Control" unique_id=1474542015]
 layout_mode = 3
@@ -60,6 +61,12 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 64
 text = "MENU BUTTON Save game"
 
+[node name="SettingsButton" type="Button" parent="MainScreen/VBoxContainer" unique_id=673387717]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "MENU BUTTON Settings"
+
 [node name="LoadGameScreen" parent="." unique_id=358803467 instance=ExtResource("2_xfjdh")]
 visible = false
 layout_mode = 1
@@ -68,10 +75,16 @@ layout_mode = 1
 visible = false
 layout_mode = 1
 
+[node name="SettingsScreen" parent="." unique_id=334441187 instance=ExtResource("4_xqw10")]
+visible = false
+layout_mode = 1
+
 [connection signal="pressed" from="MainScreen/VBoxContainer/NewGameButton" to="." method="_on_new_game_button_pressed"]
 [connection signal="pressed" from="MainScreen/VBoxContainer/LoadGameButton" to="." method="_on_load_game_button_pressed"]
 [connection signal="pressed" from="MainScreen/VBoxContainer/SaveGameButton" to="." method="_on_save_game_button_pressed"]
+[connection signal="pressed" from="MainScreen/VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="back_pressed" from="LoadGameScreen" to="." method="_on_load_game_screen_back_pressed"]
 [connection signal="game_loaded" from="LoadGameScreen" to="." method="_on_load_game_screen_game_loaded"]
 [connection signal="back_pressed" from="SaveGameScreen" to="." method="_on_save_game_screen_back_pressed"]
 [connection signal="game_saved" from="SaveGameScreen" to="." method="_on_save_game_screen_game_saved"]
+[connection signal="closed" from="SettingsScreen" to="." method="_on_settings_screen_closed"]
