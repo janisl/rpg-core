@@ -124,11 +124,7 @@ func _physics_process(_delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("test"):
-		#set_collision_layer_value(PhysicsLayers.PLAYER, not get_collision_layer_value(PhysicsLayers.PLAYER))
-		if not health_attribute.is_alive:
-			LevelManager.start_new_game("res://levels/test.tscn")
-		elif input_controller.crouch_pressed:
-			LevelManager.delete_save("test")
+		set_collision_layer_value(PhysicsLayers.PLAYER, not get_collision_layer_value(PhysicsLayers.PLAYER))
 
 
 func save_state() -> Dictionary:

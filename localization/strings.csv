@@ -77,6 +77,7 @@ QUEST ACTION Started,Quest started
 QUEST ACTION Updated,Quest updated
 QUEST ACTION Completed,Quest completed
 QUEST ACTION Failed,Quest failed
+MENU BUTTON New game,New game
 MENU BUTTON Load game,Load game
 MENU BUTTON Save game,Save game
 MENU BUTTON Back,Back

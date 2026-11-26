@@ -42,6 +42,12 @@ offset_bottom = 618.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="NewGameButton" type="Button" parent="MainScreen/VBoxContainer" unique_id=475043005]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "MENU BUTTON New game"
+
 [node name="LoadGameButton" type="Button" parent="MainScreen/VBoxContainer" unique_id=1608473929]
 unique_name_in_owner = true
 layout_mode = 2
@@ -62,6 +68,7 @@ layout_mode = 1
 visible = false
 layout_mode = 1
 
+[connection signal="pressed" from="MainScreen/VBoxContainer/NewGameButton" to="." method="_on_new_game_button_pressed"]
 [connection signal="pressed" from="MainScreen/VBoxContainer/LoadGameButton" to="." method="_on_load_game_button_pressed"]
 [connection signal="pressed" from="MainScreen/VBoxContainer/SaveGameButton" to="." method="_on_save_game_button_pressed"]
 [connection signal="back_pressed" from="LoadGameScreen" to="." method="_on_load_game_screen_back_pressed"]

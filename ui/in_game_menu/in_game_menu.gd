@@ -52,3 +52,8 @@ func _on_load_game_screen_game_loaded() -> void:
 
 func _on_save_game_screen_game_saved() -> void:
 	hide_screen()
+
+
+func _on_new_game_button_pressed() -> void:
+	LevelManager.start_new_game("res://levels/test.tscn")
+	hide_screen()
