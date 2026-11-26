@@ -8,3 +8,5 @@ extends Resource
 @export var state: Dictionary
 
 @export var quests: Dictionary[QuestData, Dictionary]
+
+@export var world_properties: Dictionary

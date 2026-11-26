@@ -8,6 +8,8 @@ const STATE_FILE_EXT = ".tres"
 var current_player: Player
 var is_loading := false
 
+var world_properties: Dictionary
+
 var _current_loading_level: String
 var _current_connector_name: String
 
@@ -28,6 +30,7 @@ func _exit_tree() -> void:
 
 func start_new_game(level_name: String) -> void:
 	_clear_slot(TEMP_SLOT)
+	world_properties.clear()
 	_start_loading_level(level_name)
 	EventBus.new_game_started.emit()
 
@@ -130,6 +133,7 @@ func _load_player_state(slot: String, player: Player) -> void:
 	player.load_state(state.state)
 	_load_persist_object_components(player, state.state)
 	QuestManager.quests = state.quests
+	world_properties = state.world_properties
 
 
 func _save_player_state(slot: String, player: Player) -> void:
@@ -139,6 +143,7 @@ func _save_player_state(slot: String, player: Player) -> void:
 	state.savetime = int(Time.get_unix_time_from_system())
 	state.state = player.save_state()
 	state.quests = QuestManager.quests
+	state.world_properties = world_properties
 	_save_persist_object_components(player, state.state)
 	_write_player_state(slot, state)
 
