@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://qobbrsn8t2k4" path="res://ui/player_hud/player_hud.tscn" id="3_j1g8x"]
 [ext_resource type="PackedScene" uid="uid://li5ryexfavom" path="res://ui/in_game_screen/in_game_screen.tscn" id="4_5skvp"]
 [ext_resource type="PackedScene" uid="uid://d0g428f3x3xy1" path="res://ui/in_game_menu/in_game_menu.tscn" id="5_j1g8x"]
+[ext_resource type="PackedScene" uid="uid://cj3gpmlw48frm" path="res://ui/main_menu/main_menu.tscn" id="6_wy7nh"]
 
 [node name="UserInterface" type="CanvasLayer" unique_id=82762904]
 process_mode = 3
@@ -19,4 +20,7 @@ process_mode = 3
 visible = false
 
 [node name="InGameMenu" parent="." unique_id=1474542015 instance=ExtResource("5_j1g8x")]
+visible = false
+
+[node name="MainMenu" parent="." unique_id=1770811887 instance=ExtResource("6_wy7nh")]
 visible = false
