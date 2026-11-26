@@ -85,6 +85,7 @@ MENU BUTTON Delete,Delete
 MENU BUTTON Settings,Settings
 MENU BUTTON Apply,Apply
 MENU BUTTON Quit,Quit
+MENU BUTTON New save,New save
 MENU TITLE Load Game,LOAD GAME
 MENU TITLE Save Game,SAVE GAME
 MENU TITLE Settings,SETTINGS

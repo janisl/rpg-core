@@ -31,6 +31,17 @@ offset_bottom = 8.0
 theme_override_font_sizes/font_size = 64
 text = "MENU BUTTON Back"
 
+[node name="NewSaveButton" type="Button" parent="." unique_id=1946439361]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -685.0
+offset_bottom = 81.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 64
+text = "MENU BUTTON New save"
+
 [node name="SavesListControl" parent="." unique_id=1901561186 instance=ExtResource("2_4cxo4")]
 layout_mode = 0
 offset_left = 38.0
@@ -39,4 +50,5 @@ offset_right = 1830.0
 offset_bottom = 1051.0
 
 [connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="NewSaveButton" to="." method="_on_new_save_button_pressed"]
 [connection signal="slot_clicked" from="SavesListControl" to="." method="_on_saves_list_control_slot_clicked"]

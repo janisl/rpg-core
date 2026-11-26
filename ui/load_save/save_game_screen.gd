@@ -21,3 +21,9 @@ func _on_back_button_pressed() -> void:
 func _on_saves_list_control_slot_clicked(save_slot_info: SaveSlotInfo) -> void:
 	LevelManager.save_game(save_slot_info.slot, _screen_image)
 	game_saved.emit()
+
+
+func _on_new_save_button_pressed() -> void:
+	var slot := LevelManager.get_next_available_slot()
+	LevelManager.save_game(slot, _screen_image)
+	game_saved.emit()

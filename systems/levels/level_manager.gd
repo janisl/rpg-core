@@ -80,11 +80,17 @@ func list_save_slots() -> Array[SaveSlotInfo]:
 	var slot_name := dir.get_next();
 	while slot_name != "":
 		if dir.current_is_dir() and slot_name != TEMP_SLOT:
-			print(slot_name)
 			result.append(get_save_slot_info(slot_name))
 		slot_name = dir.get_next()
 	result.sort_custom(_compare_slot_infos)
 	return result
+
+
+func get_next_available_slot() -> String:
+	for i in 1000:
+		if not DirAccess.dir_exists_absolute(_get_slot_path(str(i))):
+			return str(i)
+	return "9999"
 
 
 func get_save_slot_info(slot: String) -> SaveSlotInfo:
