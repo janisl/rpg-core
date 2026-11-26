@@ -127,15 +127,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		#set_collision_layer_value(PhysicsLayers.PLAYER, not get_collision_layer_value(PhysicsLayers.PLAYER))
 		if not health_attribute.is_alive:
 			LevelManager.start_new_game("res://levels/test.tscn")
-		elif input_controller.sprint_pressed:
-			if not LevelManager.get_save_slot_info("test"):
-				print("Save is missing")
-				return
-			LevelManager.load_game("test")
 		elif input_controller.crouch_pressed:
 			LevelManager.delete_save("test")
-		else:
-			LevelManager.save_game("test", get_viewport().get_texture().get_image())
 
 
 func save_state() -> Dictionary:

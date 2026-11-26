@@ -39,3 +39,4 @@ offset_right = 1857.0
 offset_bottom = 1059.0
 
 [connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="slot_clicked" from="SavesListControl" to="." method="_on_saves_list_control_slot_clicked"]

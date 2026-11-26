@@ -70,6 +70,23 @@ func transition_to_level(level_path: String, connector_name: String) -> void:
 	get_tree().paused = false
 
 
+func list_save_slots() -> Array[SaveSlotInfo]:
+	var result: Array[SaveSlotInfo]
+	var dir := DirAccess.open(SAVES_ROOT)
+	if not dir:
+		return result
+
+	dir.list_dir_begin()
+	var slot_name := dir.get_next();
+	while slot_name != "":
+		if dir.current_is_dir() and slot_name != TEMP_SLOT:
+			print(slot_name)
+			result.append(get_save_slot_info(slot_name))
+		slot_name = dir.get_next()
+	result.sort_custom(_compare_slot_infos)
+	return result
+
+
 func get_save_slot_info(slot: String) -> SaveSlotInfo:
 	if not _player_state_exists(slot):
 		return null
@@ -347,3 +364,7 @@ func _copy_slot(slot_from: String, slot_to: String) -> bool:
 			return false
 		file_name = from_dir.get_next()
 	return true
+
+
+func _compare_slot_infos(s1: SaveSlotInfo, s2: SaveSlotInfo) -> bool:
+	return s1.savetime > s2.savetime

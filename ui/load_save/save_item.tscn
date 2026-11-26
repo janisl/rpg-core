@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://2nisgg74lp88"]
+
+[ext_resource type="Script" uid="uid://dn856y5w7mlub" path="res://ui/load_save/save_item.gd" id="1_j3jl6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bsiym"]
+
+[node name="SaveItem" type="PanelContainer" unique_id=943537993]
+custom_minimum_size = Vector2(480, 400)
+offset_right = 480.0
+offset_bottom = 400.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_bsiym")
+script = ExtResource("1_j3jl6")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1705753591]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer" unique_id=407283179]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(480, 270)
+layout_mode = 2
+expand_mode = 2
+
+[node name="TimeLabel" type="Label" parent="VBoxContainer" unique_id=1484307254]
+unique_name_in_owner = true
+layout_mode = 2
