@@ -71,7 +71,7 @@ func _attempt_attack() -> void:
 		npc.set_upper_body_attack()
 		_punch_attack()
 	else:
-		_count_down = attack_duration
+		_count_down = npc.get_weapon_attack_time()
 		npc.do_weapon_attack()
 
 

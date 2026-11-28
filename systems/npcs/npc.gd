@@ -165,6 +165,10 @@ func get_weapon_range() -> float:
 	return _weapon_data.weapon_range
 
 
+func get_weapon_attack_time() -> float:
+	return _weapon.get_attack_time()
+
+
 func do_weapon_attack() -> void:
 	if not _can_attack_with_weapon():
 		return
