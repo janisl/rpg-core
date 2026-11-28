@@ -421,7 +421,9 @@ func _find_health_attribute() -> void:
 
 
 func _on_health_attribute_damage_taken(hit_info: HitInfo) -> void:
-	if not hit_info.direction.is_zero_approx():
+	if sight_detection.check_los_to(hit_info.source):
+		start_chasing(hit_info.source)
+	elif not hit_info.direction.is_zero_approx():
 		set_sight_target(hit_info.source_position)
 		notify_alerted()
 

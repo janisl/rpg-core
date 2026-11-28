@@ -50,6 +50,7 @@ func _apply_damage_to_target(result: Dictionary, direction: Vector3) -> void:
 		return
 
 	var hit_info := HitInfo.new(_get_damage())
+	hit_info.source = _item_owner
 	hit_info.source_position = _item_owner.global_position
 	hit_info.direction = direction
 	hit_info.impact_position = result.position

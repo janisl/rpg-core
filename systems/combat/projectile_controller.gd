@@ -81,6 +81,7 @@ func _deal_damage(body: Node3D, hit_direction: Vector3, hit_position: Vector3) -
 		return
 
 	var hit_info := HitInfo.new(_damage)
+	hit_info.source = _source
 	hit_info.source_position = _spawn_position
 	hit_info.direction = hit_direction
 	hit_info.impact_position = hit_position

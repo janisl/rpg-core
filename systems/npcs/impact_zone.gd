@@ -24,6 +24,7 @@ func _outgoing_body_entered(node: Node3D) -> void:
 		return
 
 	var hit_info := HitInfo.new(damage_on_impact)
+	hit_info.source = npc
 	hit_info.source_position = npc.global_position
 	hit_info.impact_position = global_position
 	hit_info.direction = global_position.direction_to(node.global_position)
