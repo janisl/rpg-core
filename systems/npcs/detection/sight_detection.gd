@@ -11,7 +11,7 @@ extends Node3D
 @export var sight_suspicion_indicator: DetectionIndicator
 @export var investigation_threshold := 3.0
 @export var aggro_threshold := 5.0
-@export var buildup_to_investigation_rate := 1.0
+@export var buildup_to_investigation_rate := 2.0
 @export var buildup_to_aggro_rate := 3.0
 @export var sight_range_cone := Vector3(10, 10, 15)
 @export var max_distance_multiplier := 0.1
@@ -83,12 +83,12 @@ func load_state(state: Dictionary) -> void:
 	_is_decaying = state.get(&"is_decaying", false)
 
 
-func check_if_chase_target_in_los() -> bool:
-	if not npc.chase_target:
+func check_los_to(actor: Actor) -> bool:
+	if not actor:
 		return false
-	if not _nodes_inside_detection_area.has(npc.chase_target):
+	if not _nodes_inside_detection_area.has(actor):
 		return false
-	return _fire_raycast_at(npc.chase_target)
+	return _fire_raycast_at(actor)
 
 
 func is_aggro_to_target() -> bool:
