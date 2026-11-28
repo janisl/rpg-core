@@ -93,6 +93,9 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if not _health.is_alive:
+		return
+
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
@@ -424,27 +427,24 @@ func _on_health_attribute_damage_taken(hit_info: HitInfo) -> void:
 
 
 func _npc_footsteps(delta: float) -> void:
+	var volume: float
+	var widdle_speed: float
 	if round(velocity.length()) >= sprint_speed:
-		_wiggle_vector.y = sin(_wiggle_index)
-		_wiggle_index += wiggle_on_walking_speed * delta
-
-		if _can_play_footstep and _wiggle_vector.y > 0.9:
-			footstep_player.play_footstep(sprint_volume_db, 1)
-			_can_play_footstep = false
-
-		if !_can_play_footstep and _wiggle_vector.y < 0.9:
-			_can_play_footstep = true
-
+		widdle_speed = wiggle_on_walking_speed
+		volume = sprint_volume_db
 	elif velocity.length() >= 0.2:
-		_wiggle_vector.y = sin(_wiggle_index)
-		_wiggle_index += wiggle_on_sprinting_speed * delta
+		widdle_speed = wiggle_on_sprinting_speed
+		volume = walk_volume_db
 
-		if _can_play_footstep and _wiggle_vector.y > 0.9:
-			footstep_player.play_footstep(walk_volume_db, 1)
-			_can_play_footstep = false
+	_wiggle_vector.y = sin(_wiggle_index)
+	_wiggle_index += widdle_speed * delta
 
-		if !_can_play_footstep and _wiggle_vector.y < 0.9:
-			_can_play_footstep = true
+	if _can_play_footstep and _wiggle_vector.y > 0.9:
+		footstep_player.play_footstep(volume, 1)
+		_can_play_footstep = false
+
+	if !_can_play_footstep and _wiggle_vector.y < 0.9:
+		_can_play_footstep = true
 
 
 func _create_attention_points() -> void:
@@ -477,3 +477,4 @@ func _set_ragdoll_state() -> void:
 	animation_player.process_mode = Node.PROCESS_MODE_DISABLED
 	physical_bone_simulator.active = true
 	physical_bone_simulator.physical_bones_start_simulation()
+	velocity = Vector3.ZERO
