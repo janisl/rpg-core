@@ -1,6 +1,13 @@
 class_name Npc
 extends Actor
 
+enum Awareness {
+	IDLE,
+	ALERT,
+	INVESTIGATING,
+	IN_COMBAT,
+}
+
 const SIGHT_POINT = preload("uid://de4wqr4onwgie")
 const HEARING_POINT = preload("uid://b4r73momnv102")
 
@@ -43,9 +50,11 @@ var last_known_target_point: Vector3
 var _was_alerted := false
 var _heard_suspicious_noise := false
 
-var _alerted := false
-var _investigating := false
-var _in_combat := false
+var awareness: Awareness:
+	get:
+		return behavior.blackboard.get_var(&"awareness", Awareness.IDLE)
+	set(value):
+		behavior.blackboard.set_var(&"awareness", value)
 
 var _health: HealthAttribute
 
@@ -104,12 +113,12 @@ func _physics_process(delta: float) -> void:
 
 	if _was_alerted:
 		_was_alerted = false
-		if not (_investigating or _alerted or _in_combat):
-			_alerted = true
+		if awareness < Awareness.ALERT:
+			awareness = Awareness.ALERT
 
 	if _heard_suspicious_noise:
 		_heard_suspicious_noise = false
-		if not (_investigating or _in_combat):
+		if awareness < Awareness.INVESTIGATING:
 			start_investigating()
 
 
@@ -244,41 +253,38 @@ func notify_suspicious_noise() -> void:
 
 
 func is_alerted() -> bool:
-	return _alerted
+	return awareness == Awareness.ALERT
 
 
 func end_alert() -> void:
-	_alerted = false
+	awareness = Awareness.IDLE
 
 
 func is_investigating() -> bool:
-	return _investigating
+	return awareness == Awareness.INVESTIGATING
 
 
 func start_investigating() -> void:
-	_investigating = true
-	_alerted = false
+	awareness = Awareness.INVESTIGATING
 
 
 func end_investigating() -> void:
-	_investigating = false
+	awareness = Awareness.IDLE
 
 
 func is_in_combat() -> bool:
-	return _in_combat
+	return awareness == Awareness.IN_COMBAT
 
 
 func start_chasing(target: Actor) -> void:
 	chase_target = target
 	play_sound(sounds.start_chase_sound)
-	_in_combat = true
-	_investigating = false
-	_alerted = false
+	awareness = Awareness.IN_COMBAT
 
 
 func end_combat() -> void:
 	chase_target = null
-	_in_combat = false
+	awareness = Awareness.IDLE
 
 
 func remember_lost_target() -> void:
@@ -324,9 +330,6 @@ func save_state() -> Dictionary:
 	state[&"last_known_target_point"] = last_known_target_point
 	state[&"was_alerted"] = _was_alerted
 	state[&"heard_suspicious_noise"] = _heard_suspicious_noise
-	state[&"alerted"] = _alerted
-	state[&"investigating"] = _investigating
-	state[&"in_combat"] = _in_combat
 
 	state[&"weapon_equiped"] = _weapon_third_person && _weapon_third_person.visible
 	state[&"nav_agent_target"] = nav_agent.target_position
@@ -363,9 +366,6 @@ func load_state(state: Dictionary) -> void:
 	last_known_target_point = state.get(&"last_known_target_point", Vector3.ZERO)
 	_was_alerted = state.get(&"was_alerted", false)
 	_heard_suspicious_noise = state.get(&"heard_suspicious_noise", false)
-	_alerted = state.get(&"alerted", false)
-	_investigating = state.get(&"investigating", false)
-	_in_combat = state.get(&"in_combat", false)
 
 	if _weapon_third_person:
 		_weapon_third_person.visible = state.get(&"weapon_equiped", false)

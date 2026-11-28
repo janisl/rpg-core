@@ -9,15 +9,20 @@
 [ext_resource type="Script" uid="uid://cp6sqd1c2wb3i" path="res://ai/tasks/idle.gd" id="7_sraln"]
 
 [sub_resource type="BlackboardPlan" id="BlackboardPlan_lpdai"]
+var/awareness/name = &"awareness"
+var/awareness/type = 2
+var/awareness/value = 0
+var/awareness/hint = 0
+var/awareness/hint_string = ""
 
-[sub_resource type="BBVariant" id="BBVariant_2b0tu"]
-type = 1
-saved_value = true
-resource_name = "true"
+[sub_resource type="BBVariant" id="BBVariant_sraln"]
+type = 2
+saved_value = 3
+resource_name = "3"
 
-[sub_resource type="BTCheckAgentProperty" id="BTCheckAgentProperty_so0uu"]
-property = &"_in_combat"
-value = SubResource("BBVariant_2b0tu")
+[sub_resource type="BTCheckVar" id="BTCheckVar_khe27"]
+variable = &"awareness"
+value = SubResource("BBVariant_sraln")
 
 [sub_resource type="BTAction" id="BTAction_387kw"]
 script = ExtResource("1_so0uu")
@@ -36,39 +41,39 @@ children = [SubResource("BTSequence_387kw"), SubResource("BTAction_1l1bu")]
 
 [sub_resource type="BTDynamicSequence" id="BTDynamicSequence_khe27"]
 custom_name = "InCombat"
-children = [SubResource("BTCheckAgentProperty_so0uu"), SubResource("BTSelector_sraln")]
+children = [SubResource("BTCheckVar_khe27"), SubResource("BTSelector_sraln")]
 
-[sub_resource type="BBVariant" id="BBVariant_387kw"]
-type = 1
-saved_value = true
-resource_name = "true"
+[sub_resource type="BBVariant" id="BBVariant_nsq48"]
+type = 2
+saved_value = 2
+resource_name = "2"
 
-[sub_resource type="BTCheckAgentProperty" id="BTCheckAgentProperty_78wb1"]
-property = &"_investigating"
-value = SubResource("BBVariant_387kw")
+[sub_resource type="BTCheckVar" id="BTCheckVar_u5yni"]
+variable = &"awareness"
+value = SubResource("BBVariant_nsq48")
 
 [sub_resource type="BTAction" id="BTAction_ft6dg"]
 script = ExtResource("4_78wb1")
 
 [sub_resource type="BTDynamicSequence" id="BTDynamicSequence_nsq48"]
 custom_name = "Investigating"
-children = [SubResource("BTCheckAgentProperty_78wb1"), SubResource("BTAction_ft6dg")]
+children = [SubResource("BTCheckVar_u5yni"), SubResource("BTAction_ft6dg")]
 
-[sub_resource type="BBVariant" id="BBVariant_ft6dg"]
-type = 1
-saved_value = true
-resource_name = "true"
+[sub_resource type="BBVariant" id="BBVariant_8txrs"]
+type = 2
+saved_value = 1
+resource_name = "1"
 
-[sub_resource type="BTCheckAgentProperty" id="BTCheckAgentProperty_1l1bu"]
-property = &"_alerted"
-value = SubResource("BBVariant_ft6dg")
+[sub_resource type="BTCheckVar" id="BTCheckVar_mywps"]
+variable = &"awareness"
+value = SubResource("BBVariant_8txrs")
 
 [sub_resource type="BTAction" id="BTAction_sraln"]
 script = ExtResource("5_ft6dg")
 
 [sub_resource type="BTDynamicSequence" id="BTDynamicSequence_u5yni"]
 custom_name = "Alerted"
-children = [SubResource("BTCheckAgentProperty_1l1bu"), SubResource("BTAction_sraln")]
+children = [SubResource("BTCheckVar_mywps"), SubResource("BTAction_sraln")]
 
 [sub_resource type="BBVariant" id="BBVariant_1l1bu"]
 saved_value = null
