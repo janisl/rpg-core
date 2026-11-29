@@ -18,6 +18,7 @@ func _ready() -> void:
 	EventBus.quest_updated.connect(_on_quest_updated)
 	EventBus.quest_completed.connect(_on_quest_completed)
 	EventBus.quest_failed.connect(_on_quest_failed)
+	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
 
 
 func _input(event: InputEvent) -> void:
@@ -84,6 +85,11 @@ func show_game_over() -> void:
 	game_over_screen.show()
 
 
+func show_dialogue(dialogue: DialogueResource) -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	DialogueManager.show_dialogue_balloon(dialogue)
+
+
 func _on_player_spawned(player: Player) -> void:
 	player_hud.connect_to_player(player)
 	in_game_screen.connect_to_player(player)
@@ -107,3 +113,7 @@ func _on_quest_completed(quest: QuestData) -> void:
 func _on_quest_failed(quest: QuestData) -> void:
 	EventBus.show_notification.emit(tr("QUEST ACTION Failed") + ": " + tr(quest.title))
 	AudioManager.play_ui_sound(quest_updated_sound)
+
+
+func _on_dialogue_ended(_dialogue: DialogueResource) -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED

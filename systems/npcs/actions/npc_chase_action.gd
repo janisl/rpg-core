@@ -80,9 +80,6 @@ func physics_process(delta: float) -> ChaseStatus:
 			npc.broken_los_point = npc.chase_target.global_position
 			_los_broken_timer.start()
 
-	if npc.is_dead():
-		_current_chase_status = ChaseStatus.LOST
-
 	match _current_chase_status:
 		ChaseStatus.CHASING:
 			_running(delta, can_see_target)

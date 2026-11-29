@@ -5,13 +5,8 @@ Player
 Inventory
 - weight based inventory
 
-Enemies
-- wandering
-
 NPCs
 - wandering
-- dialog system
-- branching dialogs
 - shops
 - cutscenes
 

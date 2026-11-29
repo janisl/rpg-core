@@ -99,6 +99,7 @@ func _ready() -> void:
 	_find_health_attribute()
 	_create_attention_points()
 	nav_agent.velocity_computed.connect(_on_velocity_computed)
+	_enable_interactions(false)
 
 
 func _physics_process(delta: float) -> void:
@@ -314,10 +315,6 @@ func has_valid_chase_target() -> bool:
 	return true
 
 
-func is_dead() -> bool:
-	return _health and _health.value <= 0
-
-
 func save_state() -> Dictionary:
 	var state := super()
 	SaveUtils.save_behavior_tree(state, &"behavior", behavior)
@@ -480,3 +477,13 @@ func _set_ragdoll_state() -> void:
 	physical_bone_simulator.active = true
 	physical_bone_simulator.physical_bones_start_simulation()
 	velocity = Vector3.ZERO
+	_enable_interactions(true)
+
+
+func _enable_interactions(is_dead: bool) -> void:
+	var nodes := physical_bone_simulator.find_children("", "InteractionComponent", true)
+	for n in nodes:
+		n.is_disabled = not is_dead
+	for n in get_children():
+		if n is InteractionComponent:
+			n.is_disabled = is_dead

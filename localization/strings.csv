@@ -56,6 +56,7 @@ INTERACT Off,Off
 INTERACT Enter code,Enter code
 INTERACT Access granted,Access granted
 INTERACT Read,Read
+INTERACT Talk,Talk
 ATTRIBUTE Health,Health
 ATTRIBUTE Stamina,Stamina
 ATTRIBUTE Visibility,Visibility

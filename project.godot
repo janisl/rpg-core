@@ -53,6 +53,7 @@ folder_colors={
 "res://addons/": "red",
 "res://ai/": "blue",
 "res://assets/": "purple",
+"res://dialogues/": "blue",
 "res://effects/": "green",
 "res://items/": "blue",
 "res://levels/": "yellow",

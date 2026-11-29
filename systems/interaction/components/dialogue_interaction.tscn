@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cj07oyg80gkxk"]
+
+[ext_resource type="Script" uid="uid://dxb5w7rgx7x3j" path="res://systems/interaction/components/dialogue_interaction.gd" id="1_ndenu"]
+
+[node name="DialogueInteraction" type="Node3D" unique_id=625728794]
+script = ExtResource("1_ndenu")
+interaction_text = "INTERACT Talk"
