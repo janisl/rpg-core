@@ -90,7 +90,7 @@ func physics_process(delta: float) -> ChaseStatus:
 			if face_target_while_waiting:
 				npc.face_direction(npc.chase_target.global_position)
 
-			npc.nav_agent.target_position = npc.chase_target.global_position
+			npc.set_navigation_target(npc.chase_target.global_position, Npc.TargetType.CHASE)
 			if npc.nav_agent.is_target_reachable() or can_see_target:
 				_chase_wait_timer.stop()
 				_current_chase_status = ChaseStatus.CHASING
@@ -102,7 +102,7 @@ func physics_process(delta: float) -> ChaseStatus:
 
 
 func _running(delta: float, can_see_target: bool) -> void:
-	npc.nav_agent.target_position = npc.chase_target.global_position
+	npc.set_navigation_target(npc.chase_target.global_position, Npc.TargetType.CHASE)
 	var distance_to_target := npc.global_position.distance_to(npc.chase_target.global_position)
 
 	if can_see_target:

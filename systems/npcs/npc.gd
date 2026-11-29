@@ -8,6 +8,15 @@ enum Awareness {
 	IN_COMBAT,
 }
 
+enum TargetType {
+	IDLE,
+	ALERT,
+	INVESTIGATE,
+	SEARCH1,
+	SEARCH2,
+	CHASE,
+}
+
 const SIGHT_POINT = preload("uid://de4wqr4onwgie")
 const HEARING_POINT = preload("uid://b4r73momnv102")
 
@@ -37,6 +46,7 @@ const HEARING_POINT = preload("uid://b4r73momnv102")
 @export var wiggle_on_walking_speed := 8.0
 @export var wiggle_on_sprinting_speed := 12.0
 
+var attention_point: AttentionPoint
 var sight_attention_point: AttentionPoint
 var hearing_attention_point: AttentionPoint
 var chase_target: Actor
@@ -204,6 +214,23 @@ func set_running_speed() -> void:
 	state_chart.send_event("body_run")
 
 
+func set_navigation_target(pos: Vector3, target_type: TargetType) -> void:
+	nav_agent.target_position = pos
+	match target_type:
+		TargetType.IDLE:
+			attention_point.activate(pos, Color.GREEN)
+		TargetType.ALERT:
+			attention_point.activate(pos, Color.BLUE)
+		TargetType.INVESTIGATE:
+			attention_point.activate(pos, Color.YELLOW)
+		TargetType.SEARCH1:
+			attention_point.activate(pos, Color.ORANGE)
+		TargetType.SEARCH2:
+			attention_point.activate(pos, Color.ORANGE)
+		TargetType.CHASE:
+			attention_point.activate(pos, Color.RED)
+
+
 func move_npc_to_next_position(_delta: float) -> void:
 	var next_position := nav_agent.get_next_path_position()
 	if nav_agent.is_target_reachable():
@@ -226,6 +253,7 @@ func stop_moving(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, 0, delta * deceleration)
 	velocity.z = move_toward(velocity.z, 0, delta * deceleration)
 	nav_agent.velocity = Vector3.ZERO
+	attention_point.deactivate()
 	move_and_slide()
 
 
@@ -340,6 +368,7 @@ func save_state() -> Dictionary:
 	state[&"attack_action"] = attack_action.save_state()
 	state[&"search_action"] = search_action.save_state()
 	state[&"alerted_action"] = alerted_action.save_state()
+	state[&"attention_point"] = attention_point.save_state()
 	state[&"sight_attention_point"] = sight_attention_point.save_state()
 	state[&"hearing_attention_point"] = hearing_attention_point.save_state()
 
@@ -377,6 +406,7 @@ func load_state(state: Dictionary) -> void:
 	attack_action.load_state(state.get(&"attack_action", Dictionary()))
 	search_action.load_state(state.get(&"search_action", Dictionary()))
 	alerted_action.load_state(state.get(&"alerted_action", Dictionary()))
+	attention_point.load_state(state.get(&"attention_point", Dictionary()))
 	sight_attention_point.load_state(state.get(&"sight_attention_point", Dictionary()))
 	hearing_attention_point.load_state(state.get(&"hearing_attention_point", Dictionary()))
 
@@ -447,6 +477,9 @@ func _npc_footsteps(delta: float) -> void:
 
 
 func _create_attention_points() -> void:
+	attention_point = SIGHT_POINT.instantiate()
+	get_tree().current_scene.add_child.call_deferred(attention_point)
+
 	sight_attention_point = SIGHT_POINT.instantiate()
 	get_tree().current_scene.add_child.call_deferred(sight_attention_point)
 
@@ -478,6 +511,7 @@ func _set_ragdoll_state() -> void:
 	physical_bone_simulator.physical_bones_start_simulation()
 	velocity = Vector3.ZERO
 	_enable_interactions(true)
+	attention_point.deactivate()
 
 
 func _enable_interactions(is_dead: bool) -> void:

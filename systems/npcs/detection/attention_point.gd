@@ -23,3 +23,13 @@ func save_state() -> Dictionary:
 func load_state(state: Dictionary) -> void:
 	position = state.get(&"position", position)
 	is_active = state.get(&"is_active", false)
+
+
+func activate(pos: Vector3, color: Color) -> void:
+	global_position = pos
+	sprite.modulate = color
+	is_active = true
+
+
+func deactivate() -> void:
+	is_active = false

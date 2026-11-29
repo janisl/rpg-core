@@ -84,7 +84,7 @@ func start() -> void:
 	target_reacquired = false
 	given_up = false
 
-	npc.nav_agent.target_position = npc.broken_los_point
+	npc.set_navigation_target(npc.broken_los_point, Npc.TargetType.SEARCH1)
 
 	npc.play_sound(npc.sounds.searching_sound)
 	npc.set_walking_speed()
@@ -160,7 +160,7 @@ func _on_reached_target() -> void:
 
 
 func _search_next_point() -> void:
-	npc.nav_agent.target_position = npc.last_known_target_point
+	npc.set_navigation_target(npc.last_known_target_point, Npc.TargetType.SEARCH2)
 
 
 func _turn_head(delta: float) -> void:

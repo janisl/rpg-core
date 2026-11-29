@@ -79,7 +79,7 @@ func check_for_bumping_into_hostile() -> Actor:
 
 func _running(delta: float) -> void:
 	if not npc.nav_agent.is_target_reachable():
-		npc.nav_agent.target_position = npc.patrol_path.starting_patrol_point.global_position
+		npc.set_navigation_target(npc.patrol_path.starting_patrol_point.global_position, Npc.TargetType.IDLE)
 
 	if npc.nav_agent.is_navigation_finished():
 		_wait_at_patrol_point()
@@ -94,5 +94,5 @@ func _wait_at_patrol_point() -> void:
 
 
 func _resume_patrolling() -> void:
-	npc.nav_agent.target_position = npc.patrol_path.target_next_patrol_point().global_position
+	npc.set_navigation_target(npc.patrol_path.target_next_patrol_point().global_position, Npc.TargetType.IDLE)
 	_current_travel_status = TravelStatus.RUNNING

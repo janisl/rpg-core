@@ -28,10 +28,9 @@ func start() -> void:
 	npc.set_upper_body_raised_weapon()
 	if npc.sight_attention_point.is_active:
 		_attention_spot = npc.sight_attention_point.global_position
-		npc.nav_agent.target_position = _attention_spot
 	elif npc.hearing_attention_point.is_active:
 		_attention_spot = npc.hearing_attention_point.global_position
-		npc.nav_agent.target_position = _attention_spot
+	npc.set_navigation_target(_attention_spot, Npc.TargetType.INVESTIGATE)
 	npc.play_sound(npc.sounds.investigate_sound)
 
 

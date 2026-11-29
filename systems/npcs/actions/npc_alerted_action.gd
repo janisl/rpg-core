@@ -81,7 +81,7 @@ func physics_process(delta: float) -> void:
 
 
 func _start_moving() -> void:
-	npc.nav_agent.target_position = _target
+	npc.set_navigation_target(_target, Npc.TargetType.ALERT)
 
 
 func _give_up() -> void:
