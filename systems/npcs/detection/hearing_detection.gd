@@ -69,7 +69,6 @@ func load_state(state: Dictionary) -> void:
 func reset() -> void:
 	current_suspicion = 0
 	noise_suspicion_indicator.update(current_suspicion, suspicion_threshold_before_investigating)
-	npc.hearing_attention_point.is_active = false
 
 
 func _on_hearing_radius_area_entered(area: Area3D) -> void:

@@ -43,10 +43,7 @@ func start() -> void:
 	_started = true
 	has_given_up = false
 	_shock_timer.start()
-	if npc.sight_attention_point.is_active:
-		_target = npc.sight_attention_point.global_position
-	elif npc.hearing_attention_point.is_active:
-		_target = npc.hearing_attention_point.global_position
+	_target = npc.attention_spot
 	npc.play_sound(npc.sounds.alerted_sound)
 
 
@@ -57,11 +54,6 @@ func stop() -> void:
 
 
 func physics_process(delta: float) -> void:
-	if not npc.sight_attention_point.is_active and not npc.hearing_attention_point.is_active:
-		npc.end_alert()
-		has_given_up = true
-		return
-
 	npc.sight_detection.update_suspicion(delta, false)
 
 	if not _shock_timer.is_stopped() or not _give_up_timer.is_stopped():

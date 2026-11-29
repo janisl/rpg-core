@@ -26,10 +26,7 @@ func start() -> void:
 		return
 	_started = true
 	npc.set_upper_body_raised_weapon()
-	if npc.sight_attention_point.is_active:
-		_attention_spot = npc.sight_attention_point.global_position
-	elif npc.hearing_attention_point.is_active:
-		_attention_spot = npc.hearing_attention_point.global_position
+	_attention_spot = npc.attention_spot
 	npc.set_navigation_target(_attention_spot, Npc.TargetType.INVESTIGATE)
 	npc.play_sound(npc.sounds.investigate_sound)
 
@@ -48,8 +45,6 @@ func physics_process(delta: float) -> Result:
 		npc.start_chasing(npc.sight_detection.detected_target)
 		return Result.FOUND
 	elif npc.sight_detection.current_suspicion <= 0 and npc.hearing_detection.current_suspicion <= 0:
-		npc.sight_attention_point.is_active = false
-		npc.hearing_attention_point.is_active = false
 		npc.end_investigating()
 		return Result.NOTHING
 	else:

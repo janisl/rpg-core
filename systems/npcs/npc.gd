@@ -47,8 +47,7 @@ const HEARING_POINT = preload("uid://b4r73momnv102")
 @export var wiggle_on_sprinting_speed := 12.0
 
 var attention_point: AttentionPoint
-var sight_attention_point: AttentionPoint
-var hearing_attention_point: AttentionPoint
+var attention_spot: Vector3
 var chase_target: Actor
 
 var move_speed := 2.0
@@ -134,24 +133,20 @@ func _physics_process(delta: float) -> void:
 
 
 func _exit_tree() -> void:
-	if sight_attention_point:
-		sight_attention_point.queue_free()
-	if hearing_attention_point:
-		hearing_attention_point.queue_free()
+	if attention_point:
+		attention_point.queue_free()
 
 
 func set_sight_target(pos: Vector3) -> void:
 	if chase_target:
 		return
-	sight_attention_point.global_position = pos
-	sight_attention_point.is_active = true
+	attention_spot = pos
 
 
 func set_hearing_target(pos: Vector3) -> void:
 	if chase_target:
 		return
-	hearing_attention_point.global_position = pos
-	hearing_attention_point.is_active = true
+	attention_spot = pos
 
 
 func face_direction(target_position: Vector3) -> void:
@@ -355,6 +350,7 @@ func save_state() -> Dictionary:
 	state[&"last_known_target_point"] = last_known_target_point
 	state[&"was_alerted"] = _was_alerted
 	state[&"heard_suspicious_noise"] = _heard_suspicious_noise
+	state[&"attention_spot"] = attention_spot
 
 	state[&"weapon_equiped"] = _weapon_third_person && _weapon_third_person.visible
 	state[&"nav_agent_target"] = nav_agent.target_position
@@ -369,8 +365,6 @@ func save_state() -> Dictionary:
 	state[&"search_action"] = search_action.save_state()
 	state[&"alerted_action"] = alerted_action.save_state()
 	state[&"attention_point"] = attention_point.save_state()
-	state[&"sight_attention_point"] = sight_attention_point.save_state()
-	state[&"hearing_attention_point"] = hearing_attention_point.save_state()
 
 	state[&"is_ragdoll"] = physical_bone_simulator.active
 	if physical_bone_simulator.active:
@@ -392,6 +386,7 @@ func load_state(state: Dictionary) -> void:
 	last_known_target_point = state.get(&"last_known_target_point", Vector3.ZERO)
 	_was_alerted = state.get(&"was_alerted", false)
 	_heard_suspicious_noise = state.get(&"heard_suspicious_noise", false)
+	attention_spot = state.get(&"attention_spot", false)
 
 	if _weapon_third_person:
 		_weapon_third_person.visible = state.get(&"weapon_equiped", false)
@@ -407,8 +402,6 @@ func load_state(state: Dictionary) -> void:
 	search_action.load_state(state.get(&"search_action", Dictionary()))
 	alerted_action.load_state(state.get(&"alerted_action", Dictionary()))
 	attention_point.load_state(state.get(&"attention_point", Dictionary()))
-	sight_attention_point.load_state(state.get(&"sight_attention_point", Dictionary()))
-	hearing_attention_point.load_state(state.get(&"hearing_attention_point", Dictionary()))
 
 	var is_ragdoll: bool = state.get(&"is_ragdoll", false)
 	if is_ragdoll:
@@ -479,12 +472,6 @@ func _npc_footsteps(delta: float) -> void:
 func _create_attention_points() -> void:
 	attention_point = SIGHT_POINT.instantiate()
 	get_tree().current_scene.add_child.call_deferred(attention_point)
-
-	sight_attention_point = SIGHT_POINT.instantiate()
-	get_tree().current_scene.add_child.call_deferred(sight_attention_point)
-
-	hearing_attention_point = HEARING_POINT.instantiate()
-	get_tree().current_scene.add_child.call_deferred(hearing_attention_point)
 
 
 func _on_velocity_computed(safe_velocity: Vector3) -> void:

@@ -12,13 +12,8 @@ extends Node
 @export var end_search_after_second_point := 3.0
 @export var end_search_if_stuck_for := 10.0
 
-@export var show_search_points := false
-
 var target_reacquired: bool
 var given_up: bool
-
-var _search_point_one_label: Label3D
-var _search_point_two_label: Label3D
 
 var _started: bool
 var _los_point_reached := false
@@ -35,10 +30,6 @@ var _head: LookAtModifier3D
 
 
 func _enter_tree() -> void:
-	if show_search_points:
-		_search_point_one_label = _create_debug_label("1")
-		_search_point_two_label = _create_debug_label("2")
-
 	_first_wait_timer = _create_timer(wait_at_first_point, _search_next_point)
 	_second_wait_timer = _create_timer(end_search_after_second_point, _end_search)
 	_reacquire_timer = _create_timer(reacquire_time, _start_chasing)
@@ -72,10 +63,6 @@ func load_state(state: Dictionary) -> void:
 
 
 func start() -> void:
-	if show_search_points and not _search_point_one_label.is_inside_tree():
-			get_tree().current_scene.add_child(_search_point_one_label)
-			get_tree().current_scene.add_child(_search_point_two_label)
-
 	npc.nav_agent.target_reached.connect(_on_reached_target)
 
 	if _started:
@@ -106,9 +93,6 @@ func stop() -> void:
 	searching_look_ahead_pivot.rotation_degrees.y = 0
 	_head.target_node = NodePath("")
 
-	if show_search_points:
-		_search_point_one_label.visible = false
-		_search_point_two_label.visible = false
 	_started = false
 
 
@@ -119,12 +103,6 @@ func physics_process(delta: float) -> void:
 		return
 
 	npc.sight_detection.update_suspicion(delta, false)
-
-	if show_search_points:
-		_search_point_one_label.visible = true
-		_search_point_one_label.global_position = npc.broken_los_point
-		_search_point_two_label.visible = true
-		_search_point_two_label.global_position = npc.last_known_target_point
 
 	_sight_detection_check()
 	if npc.nav_agent.is_target_reached():

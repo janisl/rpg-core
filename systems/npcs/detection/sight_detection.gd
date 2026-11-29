@@ -102,7 +102,6 @@ func is_suspicious_of_target() -> bool:
 func reset() -> void:
 	current_suspicion = 0
 	sight_suspicion_indicator.visible = false
-	npc.sight_attention_point.is_active = false
 
 
 static func _linear_curve() -> Curve:
