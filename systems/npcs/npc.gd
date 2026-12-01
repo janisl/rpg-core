@@ -106,7 +106,7 @@ func _ready() -> void:
 	add_to_group("persist")
 	_spawn_weapon()
 	_find_health_attribute()
-	_create_attention_points()
+	_create_attention_points.call_deferred()
 	nav_agent.velocity_computed.connect(_on_velocity_computed)
 	_enable_interactions(false)
 
@@ -211,6 +211,9 @@ func set_running_speed() -> void:
 
 func set_navigation_target(pos: Vector3, target_type: TargetType) -> void:
 	nav_agent.target_position = pos
+	if not attention_point:
+		return
+
 	match target_type:
 		TargetType.IDLE:
 			attention_point.activate(pos, Color.GREEN)
@@ -248,7 +251,8 @@ func stop_moving(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, 0, delta * deceleration)
 	velocity.z = move_toward(velocity.z, 0, delta * deceleration)
 	nav_agent.velocity = Vector3.ZERO
-	attention_point.deactivate()
+	if attention_point:
+		attention_point.deactivate()
 	move_and_slide()
 
 
@@ -364,7 +368,8 @@ func save_state() -> Dictionary:
 	state[&"attack_action"] = attack_action.save_state()
 	state[&"search_action"] = search_action.save_state()
 	state[&"alerted_action"] = alerted_action.save_state()
-	state[&"attention_point"] = attention_point.save_state()
+	if attention_point:
+		state[&"attention_point"] = attention_point.save_state()
 
 	state[&"is_ragdoll"] = physical_bone_simulator.active
 	if physical_bone_simulator.active:
@@ -401,7 +406,8 @@ func load_state(state: Dictionary) -> void:
 	attack_action.load_state(state.get(&"attack_action", Dictionary()))
 	search_action.load_state(state.get(&"search_action", Dictionary()))
 	alerted_action.load_state(state.get(&"alerted_action", Dictionary()))
-	attention_point.load_state(state.get(&"attention_point", Dictionary()))
+	if attention_point:
+		attention_point.load_state(state.get(&"attention_point", Dictionary()))
 
 	var is_ragdoll: bool = state.get(&"is_ragdoll", false)
 	if is_ragdoll:
@@ -471,7 +477,7 @@ func _npc_footsteps(delta: float) -> void:
 
 func _create_attention_points() -> void:
 	attention_point = SIGHT_POINT.instantiate()
-	get_tree().current_scene.add_child.call_deferred(attention_point)
+	get_tree().current_scene.add_child(attention_point)
 
 
 func _on_velocity_computed(safe_velocity: Vector3) -> void:
@@ -498,7 +504,8 @@ func _set_ragdoll_state() -> void:
 	physical_bone_simulator.physical_bones_start_simulation()
 	velocity = Vector3.ZERO
 	_enable_interactions(true)
-	attention_point.deactivate()
+	if attention_point:
+		attention_point.deactivate()
 
 
 func _enable_interactions(is_dead: bool) -> void:
