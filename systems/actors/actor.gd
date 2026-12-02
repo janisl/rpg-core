@@ -76,6 +76,14 @@ func push_away_rigid_bodies() -> void:
 			c.get_collider().apply_impulse(push_dir * diff * push_force, c.get_position() - c.get_collider().global_position)
 
 
+func get_body_vertical_bounds() -> Vector2:
+	for child in get_children():
+		if child is CollisionShape3D and not child.disabled:
+			var half_extent := _shape_vertical_half_extent(child.shape)
+			return Vector2(child.global_position.y - half_extent, child.global_position.y + half_extent)
+	return Vector2(global_position.y, global_position.y)
+
+
 func _update_liquid_level() -> void:
 	if not _touching_liquids.size():
 		liquid_level = LiquidLevel.NONE
@@ -93,19 +101,11 @@ func _update_liquid_level() -> void:
 		liquid_level = LiquidLevel.EYES
 		return
 
-	var body_bounds := _get_body_vertical_bounds()
+	var body_bounds := get_body_vertical_bounds()
 	var body_height := body_bounds.y - body_bounds.x
 	var submerge_ratio := clampf((surface_y - body_bounds.x) / body_height, 0.0, 1.0)
 
 	liquid_level = LiquidLevel.FEET if submerge_ratio < SWIM_SUBMERGED_RATIO else LiquidLevel.BODY
-
-
-func _get_body_vertical_bounds() -> Vector2:
-	for child in get_children():
-		if child is CollisionShape3D and not child.disabled:
-			var half_extent := _shape_vertical_half_extent(child.shape)
-			return Vector2(child.global_position.y - half_extent, child.global_position.y + half_extent)
-	return Vector2(global_position.y, global_position.y)
 
 
 func _get_area_top_y(area: Area3D) -> float:

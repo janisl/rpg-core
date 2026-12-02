@@ -2,6 +2,7 @@ class_name Level
 extends Node3D
 
 @export var connectors: Array[Node3D]
+@export var ambient_illumination: float
 
 
 func move_player_to_connector(player: Player, connector_name: String) -> void:
