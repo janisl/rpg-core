@@ -9,7 +9,6 @@ var has_given_up: bool
 var _started: bool
 var _shock_timer: Timer
 var _give_up_timer: Timer
-var _target: Vector3
 
 @onready var npc: Npc = $".."
 
@@ -24,7 +23,6 @@ func save_state() -> Dictionary:
 	state[&"started"] = _started
 	SaveUtils.save_timer(state, &"shock_timer", _shock_timer)
 	SaveUtils.save_timer(state, &"give_up_timer", _give_up_timer)
-	state[&"target"] = _target
 	state[&"has_given_up"] = has_given_up
 	return state
 
@@ -33,7 +31,6 @@ func load_state(state: Dictionary) -> void:
 	_started = state.get(&"started", false)
 	SaveUtils.load_timer(state, &"shock_timer", _shock_timer)
 	SaveUtils.load_timer(state, &"give_up_timer", _give_up_timer)
-	_target = state.get(&"target", _target)
 	has_given_up = state.get(&"has_given_up", false)
 
 
@@ -43,7 +40,6 @@ func start() -> void:
 	_started = true
 	has_given_up = false
 	_shock_timer.start()
-	_target = npc.attention_target
 	npc.play_sound(npc.sounds.alerted_sound)
 
 
@@ -55,7 +51,7 @@ func stop() -> void:
 
 func physics_process(delta: float) -> void:
 	if not _shock_timer.is_stopped() or not _give_up_timer.is_stopped():
-		npc.face_direction(_target)
+		npc.face_direction(npc.attention_target)
 
 	if not npc.nav_agent.is_target_reached():
 		npc.move_npc_to_next_position(delta)
@@ -71,7 +67,7 @@ func physics_process(delta: float) -> void:
 
 
 func _start_moving() -> void:
-	npc.set_navigation_target(_target, Npc.TargetType.ALERT)
+	npc.set_navigation_target(npc.attention_target, Npc.TargetType.ALERT)
 
 
 func _give_up() -> void:
