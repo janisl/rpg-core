@@ -50,8 +50,6 @@ func stop() -> void:
 
 
 func physics_process(delta: float) -> void:
-	npc.sight_detection.update_suspicion(delta, true)
-
 	var bumped_target := npc.patrol_action.check_for_bumping_into_hostile()
 	if bumped_target:
 		npc.start_chasing(bumped_target)

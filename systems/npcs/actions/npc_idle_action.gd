@@ -9,8 +9,6 @@ func start() -> void:
 
 
 func physics_process(delta: float) -> bool:
-	npc.sight_detection.update_suspicion(delta, true)
-
 	npc.stop_moving(delta)
 
 	if npc.sight_detection.is_suspicious_of_target():

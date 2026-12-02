@@ -102,8 +102,6 @@ func physics_process(delta: float) -> void:
 		given_up = true
 		return
 
-	npc.sight_detection.update_suspicion(delta, false)
-
 	_sight_detection_check()
 	if npc.nav_agent.is_target_reached():
 		npc.stop_moving(delta)

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://443ic7ubkicy" path="res://ai/tasks/attacking.gd" id="1_2b0tu"]
 [ext_resource type="Script" uid="uid://k0g6ys2088b1" path="res://ai/tasks/chasing.gd" id="1_so0uu"]
 [ext_resource type="Script" uid="uid://b1whddyu2qo0n" path="res://ai/tasks/searching.gd" id="3_387kw"]
+[ext_resource type="Script" uid="uid://cal4miaf0sc67" path="res://ai/tasks/detection/update_sight_suspicion.gd" id="3_khe27"]
 [ext_resource type="Script" uid="uid://djqk1qptepkbp" path="res://ai/tasks/investigating.gd" id="4_78wb1"]
 [ext_resource type="Script" uid="uid://p135klyo47rk" path="res://ai/tasks/alerted.gd" id="5_ft6dg"]
 [ext_resource type="Script" uid="uid://uwhem0oe84ai" path="res://ai/tasks/patrolling.gd" id="6_1l1bu"]
@@ -33,15 +34,24 @@ script = ExtResource("1_2b0tu")
 [sub_resource type="BTSequence" id="BTSequence_387kw"]
 children = [SubResource("BTAction_387kw"), SubResource("BTAction_so0uu")]
 
+[sub_resource type="BTAction" id="BTAction_u5yni"]
+script = ExtResource("3_khe27")
+
 [sub_resource type="BTAction" id="BTAction_1l1bu"]
 script = ExtResource("3_387kw")
 
+[sub_resource type="BTParallel" id="BTParallel_8txrs"]
+children = [SubResource("BTAction_u5yni"), SubResource("BTAction_1l1bu")]
+
 [sub_resource type="BTSelector" id="BTSelector_sraln"]
-children = [SubResource("BTSequence_387kw"), SubResource("BTAction_1l1bu")]
+children = [SubResource("BTSequence_387kw"), SubResource("BTParallel_8txrs")]
 
 [sub_resource type="BTDynamicSequence" id="BTDynamicSequence_khe27"]
 custom_name = "InCombat"
 children = [SubResource("BTCheckVar_khe27"), SubResource("BTSelector_sraln")]
+
+[sub_resource type="BTAction" id="BTAction_mywps"]
+script = ExtResource("3_khe27")
 
 [sub_resource type="BBVariant" id="BBVariant_nsq48"]
 type = 2
@@ -93,9 +103,16 @@ children = [SubResource("BTCheckAgentProperty_sraln"), SubResource("BTAction_khe
 [sub_resource type="BTAction" id="BTAction_nsq48"]
 script = ExtResource("7_sraln")
 
+[sub_resource type="BTDynamicSelector" id="BTDynamicSelector_1pv20"]
+children = [SubResource("BTDynamicSequence_nsq48"), SubResource("BTDynamicSequence_u5yni"), SubResource("BTSequence_nsq48"), SubResource("BTAction_nsq48")]
+
+[sub_resource type="BTParallel" id="BTParallel_5a506"]
+custom_name = "Peacefull"
+children = [SubResource("BTAction_mywps"), SubResource("BTDynamicSelector_1pv20")]
+
 [sub_resource type="BTDynamicSelector" id="BTDynamicSelector_sraln"]
 custom_name = "Root"
-children = [SubResource("BTDynamicSequence_khe27"), SubResource("BTDynamicSequence_nsq48"), SubResource("BTDynamicSequence_u5yni"), SubResource("BTSequence_nsq48"), SubResource("BTAction_nsq48")]
+children = [SubResource("BTDynamicSequence_khe27"), SubResource("BTParallel_5a506")]
 
 [resource]
 blackboard_plan = SubResource("BlackboardPlan_lpdai")
