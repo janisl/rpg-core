@@ -51,11 +51,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 		if event.get_axis() == 2:
 			if abs(event.get_axis_value()) > joypad_deadzone:
-				input.x = -event.get_axis_value() * joypad_vertical_sensitivity
+				input.x = -event.get_axis_value() * joypad_horizontal_sensitivity
 
 		if event.get_axis() == 3:
 			if abs(event.get_axis_value()) > joypad_deadzone:
-				input.y = -event.get_axis_value() * joypad_horizontal_sensitivity
+				input.y = -event.get_axis_value() * joypad_vertical_sensitivity
 
 		if input:
 			_update_look_delta(input)
