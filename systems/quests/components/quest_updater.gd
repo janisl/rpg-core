@@ -67,3 +67,7 @@ func _on_body_entered(body: Node3D) -> void:
 
 func _on_pickup_interaction_was_interacted_with() -> void:
 	update_quest()
+
+
+func _on_health_attribute_died(_hit_info: HitInfo) -> void:
+	update_quest()

@@ -14,7 +14,7 @@ func _get_configuration_warnings() -> PackedStringArray:
 
 
 func _ready() -> void:
-	health_component_to_monitor.died.connect(_spawn_loot)
+	health_component_to_monitor.died.connect(_on_health_component_to_monitor_died)
 
 
 func _spawn_loot() -> void:
@@ -41,3 +41,7 @@ func _spawn_loot() -> void:
 
 		var impulse := Vector3(randf_range(0,3), 5, randf_range(0,3))
 		spawned_item.call_deferred("apply_central_impulse", impulse)
+
+
+func _on_health_component_to_monitor_died(_hit_info: HitInfo) -> void:
+	_spawn_loot()
