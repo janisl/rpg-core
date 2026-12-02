@@ -458,10 +458,10 @@ func _npc_footsteps(delta: float) -> void:
 	var volume: float
 	var widdle_speed: float
 	if round(velocity.length()) >= sprint_speed:
-		widdle_speed = wiggle_on_walking_speed
+		widdle_speed = wiggle_on_sprinting_speed
 		volume = sprint_volume_db
 	elif velocity.length() >= 0.2:
-		widdle_speed = wiggle_on_sprinting_speed
+		widdle_speed = wiggle_on_walking_speed
 		volume = walk_volume_db
 
 	_wiggle_vector.y = sin(_wiggle_index)
