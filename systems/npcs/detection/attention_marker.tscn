@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://de4wqr4onwgie"]
 
-[ext_resource type="Script" uid="uid://ceoukmjh0excu" path="res://systems/npcs/detection/attention_point.gd" id="1_p48kp"]
+[ext_resource type="Script" uid="uid://ceoukmjh0excu" path="res://systems/npcs/detection/attention_marker.gd" id="1_p48kp"]
 
 [sub_resource type="Gradient" id="Gradient_mq1g2"]
 offsets = PackedFloat32Array(0.48811412, 0.6244057, 0.8415214, 1)

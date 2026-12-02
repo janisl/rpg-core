@@ -17,8 +17,7 @@ enum TargetType {
 	CHASE,
 }
 
-const SIGHT_POINT = preload("uid://de4wqr4onwgie")
-const HEARING_POINT = preload("uid://b4r73momnv102")
+const ATTENTION_MARKER = preload("uid://de4wqr4onwgie")
 
 @export var display_name: String
 
@@ -46,7 +45,6 @@ const HEARING_POINT = preload("uid://b4r73momnv102")
 @export var wiggle_on_walking_speed := 8.0
 @export var wiggle_on_sprinting_speed := 12.0
 
-var attention_point: AttentionPoint
 var attention_spot: Vector3
 var chase_target: Actor:
 	get:
@@ -79,6 +77,8 @@ var _can_play_footstep := true
 var _wiggle_vector := Vector2.ZERO
 var _wiggle_index := 0.0
 
+var _attention_marker: AttentionMarker
+
 @onready var velocity_debug_shape: MeshInstance3D = $VelocityDebugShape
 @onready var sight_detection: SightDetection = $SightDetection
 @onready var hearing_detection: HearingDetection = $HearingDetection
@@ -110,7 +110,7 @@ func _ready() -> void:
 	add_to_group("persist")
 	_spawn_weapon()
 	_find_health_attribute()
-	_create_attention_points.call_deferred()
+	_create_attention_marker.call_deferred()
 	nav_agent.velocity_computed.connect(_on_velocity_computed)
 	_enable_interactions(false)
 
@@ -137,8 +137,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _exit_tree() -> void:
-	if attention_point:
-		attention_point.queue_free()
+	if _attention_marker:
+		_attention_marker.queue_free()
 
 
 func set_sight_target(pos: Vector3) -> void:
@@ -215,22 +215,22 @@ func set_running_speed() -> void:
 
 func set_navigation_target(pos: Vector3, target_type: TargetType) -> void:
 	nav_agent.target_position = pos
-	if not attention_point:
+	if not _attention_marker:
 		return
 
 	match target_type:
 		TargetType.IDLE:
-			attention_point.activate(pos, Color.GREEN)
+			_attention_marker.activate(pos, Color.GREEN)
 		TargetType.ALERT:
-			attention_point.activate(pos, Color.BLUE)
+			_attention_marker.activate(pos, Color.BLUE)
 		TargetType.INVESTIGATE:
-			attention_point.activate(pos, Color.YELLOW)
+			_attention_marker.activate(pos, Color.YELLOW)
 		TargetType.SEARCH1:
-			attention_point.activate(pos, Color.ORANGE)
+			_attention_marker.activate(pos, Color.ORANGE)
 		TargetType.SEARCH2:
-			attention_point.activate(pos, Color.ORANGE)
+			_attention_marker.activate(pos, Color.ORANGE)
 		TargetType.CHASE:
-			attention_point.activate(pos, Color.RED)
+			_attention_marker.activate(pos, Color.RED)
 
 
 func move_npc_to_next_position(_delta: float) -> void:
@@ -255,8 +255,8 @@ func stop_moving(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, 0, delta * deceleration)
 	velocity.z = move_toward(velocity.z, 0, delta * deceleration)
 	nav_agent.velocity = Vector3.ZERO
-	if attention_point:
-		attention_point.deactivate()
+	if _attention_marker:
+		_attention_marker.deactivate()
 	move_and_slide()
 
 
@@ -371,8 +371,6 @@ func save_state() -> Dictionary:
 	state[&"attack_action"] = attack_action.save_state()
 	state[&"search_action"] = search_action.save_state()
 	state[&"alerted_action"] = alerted_action.save_state()
-	if attention_point:
-		state[&"attention_point"] = attention_point.save_state()
 
 	state[&"is_ragdoll"] = physical_bone_simulator.active
 	if physical_bone_simulator.active:
@@ -408,8 +406,6 @@ func load_state(state: Dictionary) -> void:
 	attack_action.load_state(state.get(&"attack_action", Dictionary()))
 	search_action.load_state(state.get(&"search_action", Dictionary()))
 	alerted_action.load_state(state.get(&"alerted_action", Dictionary()))
-	if attention_point:
-		attention_point.load_state(state.get(&"attention_point", Dictionary()))
 
 	var is_ragdoll: bool = state.get(&"is_ragdoll", false)
 	if is_ragdoll:
@@ -477,9 +473,9 @@ func _npc_footsteps(delta: float) -> void:
 		_can_play_footstep = true
 
 
-func _create_attention_points() -> void:
-	attention_point = SIGHT_POINT.instantiate()
-	get_tree().current_scene.add_child(attention_point)
+func _create_attention_marker() -> void:
+	_attention_marker = ATTENTION_MARKER.instantiate()
+	get_tree().current_scene.add_child(_attention_marker)
 
 
 func _on_velocity_computed(safe_velocity: Vector3) -> void:
@@ -506,8 +502,8 @@ func _set_ragdoll_state() -> void:
 	physical_bone_simulator.physical_bones_start_simulation()
 	velocity = Vector3.ZERO
 	_enable_interactions(true)
-	if attention_point:
-		attention_point.deactivate()
+	if _attention_marker:
+		_attention_marker.deactivate()
 
 
 func _enable_interactions(is_dead: bool) -> void:

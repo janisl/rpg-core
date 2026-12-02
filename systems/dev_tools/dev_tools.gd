@@ -4,7 +4,7 @@ extends Node
 @onready var developer_overlay: CanvasLayer = $DeveloperOverlay
 @onready var developer_console: CanvasLayer = $DeveloperConsole
 
-var show_attention_points := false
+var show_attention_markers := false
 
 
 func _ready() -> void:

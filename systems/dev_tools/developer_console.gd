@@ -45,4 +45,4 @@ func _on_overlay_check_button_toggled(value: bool) -> void:
 
 
 func _on_show_attention_points_check_button_toggled(value: bool) -> void:
-	DevTools.show_attention_points = value
+	DevTools.show_attention_markers = value
