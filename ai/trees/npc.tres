@@ -15,6 +15,10 @@ var/awareness/type = 2
 var/awareness/value = 0
 var/awareness/hint = 0
 var/awareness/hint_string = ""
+var/chase_target/name = &"chase_target"
+var/chase_target/type = 24
+var/chase_target/hint = 0
+var/chase_target/hint_string = ""
 
 [sub_resource type="BBVariant" id="BBVariant_sraln"]
 type = 2

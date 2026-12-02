@@ -48,7 +48,11 @@ const HEARING_POINT = preload("uid://b4r73momnv102")
 
 var attention_point: AttentionPoint
 var attention_spot: Vector3
-var chase_target: Actor
+var chase_target: Actor:
+	get:
+		return behavior.blackboard.get_var(&"chase_target")
+	set(value):
+		behavior.blackboard.set_var(&"chase_target", value)
 
 var move_speed := 2.0
 var last_reachable_path: Vector3
@@ -346,7 +350,6 @@ func save_state() -> Dictionary:
 	var state := super()
 	SaveUtils.save_behavior_tree(state, &"behavior", behavior)
 	SaveUtils.save_state_chart(state, &"state_chart", state_chart)
-	SaveUtils.save_ref(state, &"chase_target", chase_target)
 
 	state[&"move_speed"] = move_speed
 	state[&"last_reachable_path"] = last_reachable_path
@@ -383,7 +386,6 @@ func load_state(state: Dictionary) -> void:
 	super(state)
 	SaveUtils.load_behavior_tree(state, &"behavior", behavior)
 	SaveUtils.load_state_chart(state, &"state_chart", state_chart)
-	chase_target = SaveUtils.load_ref(state, &"chase_target")
 
 	move_speed = state.get(&"move_speed", move_speed)
 	last_reachable_path = state.get(&"last_reachable_path", Vector3.ZERO)
