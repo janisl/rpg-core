@@ -11,6 +11,9 @@
 [sub_resource type="Environment" id="Environment_bsiym"]
 background_mode = 1
 background_color = Color(7.70092e-07, 0.68970317, 0.8517272, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.1
 volumetric_fog_enabled = true
 volumetric_fog_density = 0.0
 

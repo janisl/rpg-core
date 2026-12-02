@@ -10,8 +10,41 @@
 [sub_resource type="Environment" id="Environment_hkt8g"]
 background_mode = 1
 background_color = Color(7.70092e-07, 0.68970317, 0.8517272, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.1
 volumetric_fog_enabled = true
 volumetric_fog_density = 0.0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_0gdhd"]
+resource_local_to_scene = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_m0x41"]
+resource_local_to_scene = true
+noise = SubResource("FastNoiseLite_0gdhd")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_v2h5b"]
+resource_local_to_scene = true
+noise = SubResource("FastNoiseLite_0gdhd")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_px0vi"]
+resource_local_to_scene = true
+transparency = 1
+cull_mode = 2
+depth_draw_mode = 1
+albedo_color = Color(0.30980393, 0.5411765, 0.8666667, 0.3882353)
+roughness = 0.0
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_m0x41")
+refraction_enabled = true
+refraction_texture = SubResource("NoiseTexture2D_v2h5b")
+uv1_scale = Vector3(0.04, 0.04, 0.04)
+uv1_triplanar = true
+uv1_world_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bsiym"]
 transparency = 1
@@ -85,6 +118,7 @@ transform = Transform3D(1, 0, 0, 0, 0.7819276, 0.6233693, 0, -0.6233693, 0.78192
 [node name="SwimmableArea" parent="." unique_id=788056043 instance=ExtResource("5_hkt8g")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.1, 9)
 size = Vector3(10, 6, 10)
+material = SubResource("StandardMaterial3D_px0vi")
 
 [node name="LevelTransitions" type="Node3D" parent="." unique_id=2076655567]
 
