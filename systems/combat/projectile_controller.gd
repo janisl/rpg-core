@@ -13,12 +13,12 @@ var _rigid_body: RigidBody3D
 var _source: CharacterBody3D
 var _damage: float
 var _spawn_position: Vector3
-
-@onready var lifespan: Timer = $Lifespan
+var _lifespan: Timer
 
 
 func _ready() -> void:
 	add_to_group("persist_component")
+	_lifespan = get_node_or_null("Lifespan")
 
 
 func setup(src: CharacterBody3D, vel: Vector3, dmg: float) -> void:
@@ -36,7 +36,7 @@ func save_state() -> Dictionary:
 	SaveUtils.save_ref(state, &"source", _source)
 	state[&"damage"] = _damage
 	state[&"was_fired"] = _rigid_body != null
-	SaveUtils.save_timer(state, &"lifespan", lifespan)
+	SaveUtils.save_timer(state, &"lifespan", _lifespan)
 	return state
 
 
@@ -45,7 +45,7 @@ func load_state(state: Dictionary) -> void:
 	_damage = state.get(&"damage", 0)
 	if state.get(&"was_fired", false):
 		_set_up_rigid_body()
-	SaveUtils.load_timer(state, &"lifespan", lifespan)
+	SaveUtils.load_timer(state, &"lifespan", _lifespan)
 
 
 func _set_up_rigid_body() -> void:
@@ -57,9 +57,9 @@ func _set_up_rigid_body() -> void:
 
 	_rigid_body.body_entered.connect(_on_body_entered)
 
-	if lifespan:
-		lifespan.timeout.connect(_on_lifespan_timeout)
-		lifespan.start()
+	if _lifespan:
+		_lifespan.timeout.connect(_on_lifespan_timeout)
+		_lifespan.start()
 
 
 func _on_body_entered(body: Node3D) -> void:
