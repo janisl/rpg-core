@@ -10,7 +10,7 @@ func spawn_decal(decal_scene: PackedScene, position: Vector3, normal: Vector3, p
 		return
 
 	if decal_pool.size() >= MAX_DECALS:
-		var to_free: Node = decal_pool.pop_front()
+		var to_free: Variant = decal_pool.pop_front()
 		if to_free:
 			to_free.queue_free()
 
@@ -27,13 +27,13 @@ func spawn_light_flash(position: Vector3, color: Color, energy: float, duration:
 	if not duration:
 		return
 
-	var light = OmniLight3D.new()
+	var light := OmniLight3D.new()
 	get_tree().current_scene.add_child(light)
 	light.global_position = position
 	light.light_color = color
 	light.light_energy = energy
 
-	var tween = create_tween()
+	var tween := create_tween()
 	tween.tween_property(light, "light_energy", 0.0, duration)
 
 	await tween.finished
