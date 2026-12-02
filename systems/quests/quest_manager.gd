@@ -23,6 +23,10 @@ const TASK_COUNTER_KEY = &"counter"
 var quests: Dictionary[QuestData, Dictionary]
 
 
+func _ready() -> void:
+	EventBus.new_game_started.connect(_on_new_game_started)
+
+
 func start_quest(quest: QuestData) -> void:
 	var quest_state := get_quest_state(quest)
 	if quest_state.get(QUEST_STATUS_KEY, QuestStatus.NONE) >= QuestStatus.ACTIVE:
@@ -176,3 +180,7 @@ func _get_task(quest: QuestData, task_id: StringName) -> QuestTaskData:
 			return task
 	assert(false, "Task " + task_id + " not found")
 	return null
+
+
+func _on_new_game_started() -> void:
+	quests.clear()
