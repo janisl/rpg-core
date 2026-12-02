@@ -38,7 +38,7 @@ func _apply_mesh_layer(mesh_layer: int) -> void:
 
 func _connect_signals() -> void:
 	_wieldable.idle_started.connect(_on_idle_started)
-	_wieldable.primary_action_started.connect(_on_primary_action_prepare_started)
+	_wieldable.primary_action_prepare_started.connect(_on_primary_action_prepare_started)
 	_wieldable.primary_action_started.connect(_on_primary_action_started)
 	_wieldable.reload_started.connect(_on_reload_started)
 
