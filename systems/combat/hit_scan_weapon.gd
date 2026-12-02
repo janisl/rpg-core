@@ -42,6 +42,8 @@ func _cast_ray(from: Vector3, direction: Vector3) -> void:
 
 	if result.collider is RigidBody3D:
 		result.collider.apply_impulse(-result.normal * 5.0 / result.collider.mass, result.position - result.collider.global_position)
+	elif result.collider is PhysicalBone3D:
+		result.collider.apply_impulse(-result.normal * 50.0 / result.collider.mass, result.position - result.collider.global_position)
 
 
 func _apply_damage_to_target(result: Dictionary, direction: Vector3) -> void:
