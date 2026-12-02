@@ -45,7 +45,11 @@ const ATTENTION_MARKER = preload("uid://de4wqr4onwgie")
 @export var wiggle_on_walking_speed := 8.0
 @export var wiggle_on_sprinting_speed := 12.0
 
-var attention_spot: Vector3
+var attention_target: Vector3:
+	get:
+		return behavior.blackboard.get_var(&"attention_target")
+	set(value):
+		behavior.blackboard.set_var(&"attention_target", value)
 var chase_target: Actor:
 	get:
 		return behavior.blackboard.get_var(&"chase_target")
@@ -144,13 +148,13 @@ func _exit_tree() -> void:
 func set_sight_target(pos: Vector3) -> void:
 	if chase_target:
 		return
-	attention_spot = pos
+	attention_target = pos
 
 
 func set_hearing_target(pos: Vector3) -> void:
 	if chase_target:
 		return
-	attention_spot = pos
+	attention_target = pos
 
 
 func face_direction(target_position: Vector3) -> void:
@@ -357,7 +361,6 @@ func save_state() -> Dictionary:
 	state[&"last_known_target_point"] = last_known_target_point
 	state[&"was_alerted"] = _was_alerted
 	state[&"heard_suspicious_noise"] = _heard_suspicious_noise
-	state[&"attention_spot"] = attention_spot
 
 	state[&"weapon_equiped"] = _weapon_third_person && _weapon_third_person.visible
 	state[&"nav_agent_target"] = nav_agent.target_position
@@ -391,7 +394,6 @@ func load_state(state: Dictionary) -> void:
 	last_known_target_point = state.get(&"last_known_target_point", Vector3.ZERO)
 	_was_alerted = state.get(&"was_alerted", false)
 	_heard_suspicious_noise = state.get(&"heard_suspicious_noise", false)
-	attention_spot = state.get(&"attention_spot", false)
 
 	if _weapon_third_person:
 		_weapon_third_person.visible = state.get(&"weapon_equiped", false)

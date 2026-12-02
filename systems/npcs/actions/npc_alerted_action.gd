@@ -43,7 +43,7 @@ func start() -> void:
 	_started = true
 	has_given_up = false
 	_shock_timer.start()
-	_target = npc.attention_spot
+	_target = npc.attention_target
 	npc.play_sound(npc.sounds.alerted_sound)
 
 
