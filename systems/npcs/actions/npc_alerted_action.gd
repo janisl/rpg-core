@@ -57,7 +57,7 @@ func physics_process(delta: float) -> void:
 	if not _shock_timer.is_stopped() or not _give_up_timer.is_stopped():
 		npc.face_direction(_target)
 
-	if npc.nav_agent.target_position == _target and not npc.nav_agent.is_target_reached():
+	if not npc.nav_agent.is_target_reached():
 		npc.move_npc_to_next_position(delta)
 	else:
 		npc.stop_moving(delta)
