@@ -267,7 +267,7 @@ func _update_rotating(delta: float) -> void:
 				_is_moving = false
 
 		ForcedRotationAxis.AxisZ:
-			rotation.x = lerp_angle(deg_to_rad(rotation_degrees.z), deg_to_rad(_target_rotation_vector.z), clampf(delta * door_speed, 0.0, 1.0))
+			rotation.z = lerp_angle(deg_to_rad(rotation_degrees.z), deg_to_rad(_target_rotation_vector.z), clampf(delta * door_speed, 0.0, 1.0))
 			if rotation_degrees.z == _target_rotation_vector.z:
 				_is_moving = false
 
