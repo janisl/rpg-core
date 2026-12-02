@@ -21,6 +21,7 @@ var _lockpick_ui: LockpickUI
 
 
 func _ready() -> void:
+	super()
 	_spawned_lockpick_game = lockpick_minigame.instantiate()
 
 	if doors_to_unlock:
