@@ -210,7 +210,7 @@ func handle_landing(current_fall_velocity: float) -> void:
 		var velocity_ratio := clampf((current_fall_velocity - min_landing_velocity) / (max_landing_velocity - min_landing_velocity), 0.0, 1.0)
 		var volume := lerpf(min_volume_db, max_volume_db, velocity_ratio)
 		var pitch := lerpf(max_pitch, min_pitch, velocity_ratio)
-		footstep_player.play_landing(volume, pitch, current_fall_velocity)
+		footstep_player.play_landing(volume, pitch, -current_fall_velocity)
 
 	if current_fall_velocity <= fall_damage_threshold:
 		var hit_info := HitInfo.new((-current_fall_velocity + fall_damage_threshold) * fall_damage_scale)
