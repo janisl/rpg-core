@@ -19,6 +19,10 @@ var _wieldable: Wieldable
 var _damage_flash: float
 
 
+func _ready() -> void:
+	EventBus.show_notification.connect(_on_show_notification)
+
+
 func _process(delta: float) -> void:
 	var a := 0.0
 	if _damage_flash:
@@ -38,7 +42,6 @@ func connect_to_player(player: Player) -> void:
 	_player.carry_controller.started_carrying.connect(_set_drop_prompt)
 	_player.liquid_level_changed.connect(_on_liquid_level_changed)
 	_player.health_attribute.damage_taken.connect(_on_damage_taken)
-	EventBus.show_notification.connect(_on_show_notification)
 
 	interaction_container.visible = false
 
