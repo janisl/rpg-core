@@ -30,6 +30,7 @@ aim_accuracy = 90
 fire_offset = Vector3(0.15, -0.02, -0.15)
 aim_fire_offset = Vector3(0, -0.02, -0.15)
 is_automatic = true
+fire_noise_magnitude = 5.0
 ammo_types = Array[ExtResource("1_da8ks")]([ExtResource("1_bjold")])
 magazine_size = 20
 attack_sound = ExtResource("3_t3ufx")

@@ -34,6 +34,7 @@ weapon_range = 1.5
 damage = 2.0
 fire_offset = Vector3(0.1, -0.02, -0.1)
 is_automatic = true
+fire_noise_magnitude = 4.0
 attack_sound = SubResource("AudioStreamRandomizer_s7cmg")
 light_energy = 0.0
 light_duration = 0.0

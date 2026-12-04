@@ -31,6 +31,7 @@ damage = 5.0
 fire_offset = Vector3(0.1, -0.02, -0.1)
 aim_fire_offset = Vector3(0, -0.02, -0.1)
 is_automatic = true
+fire_noise_magnitude = 10.0
 ammo_types = Array[ExtResource("1_spaxh")]([ExtResource("1_cxtko")])
 magazine_size = 12
 attack_sound = ExtResource("3_j14d8")

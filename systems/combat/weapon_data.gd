@@ -11,6 +11,7 @@ extends WieldableData
 @export var prepare_attack_time := 0.0
 @export var fire_rate := 2.0
 @export var is_automatic := false
+@export var fire_noise_magnitude := 0.0
 
 @export_group("Ammo & reload")
 @export var ammo_types: Array[AmmoData]

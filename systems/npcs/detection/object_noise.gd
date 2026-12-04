@@ -3,6 +3,7 @@ extends Area3D
 
 enum NoiseType {
 	Impact,
+	WeaponFire,
 	Footstep,
 }
 

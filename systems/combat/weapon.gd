@@ -294,3 +294,14 @@ func _play_attack_sound(pos: Vector3) -> void:
 	audio.pitch_scale = randf_range(0.9, 1.1)
 	audio.volume_db = randf_range(-2.0, 0.0)
 	audio.play()
+
+
+func _spawn_noise() -> void:
+	if not _weapon_data.fire_noise_magnitude:
+		return
+	if _item_owner is not Player:
+		return
+	var noise := ObjectNoise.new()
+	noise.set_parameters(ObjectNoise.NoiseType.WeaponFire, _weapon_data.fire_noise_magnitude, 0.5)
+	get_tree().current_scene.add_child(noise)
+	noise.global_position = _from_position

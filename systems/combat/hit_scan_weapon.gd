@@ -9,6 +9,7 @@ const BULLET_TRACER = preload("uid://lbvs8vldbgts")
 func _perform_attack(from: Vector3, fire_direction: Vector3) -> void:
 	EffectsManager.spawn_light_flash(from, _weapon_data.light_color, _weapon_data.light_energy, _weapon_data.light_duration)
 	_play_attack_sound(from)
+	_spawn_noise()
 
 	var accuracy_spread := _get_accuracy_spread()
 	var pellet_count := _get_pellet_count()
@@ -22,7 +23,7 @@ func _perform_attack(from: Vector3, fire_direction: Vector3) -> void:
 		_cast_ray(from, direction)
 
 
-func _cast_ray(from: Vector3, direction: Vector3) -> void:
+func _cast_ray(from: Vector3, direction: Vector3) -> bool:
 	var space_state := get_world_3d().direct_space_state
 
 	var to := from + direction * _weapon_data.weapon_range
@@ -35,7 +36,7 @@ func _cast_ray(from: Vector3, direction: Vector3) -> void:
 	if randf() < _weapon_data.bullet_tracer_chance:
 		_spawn_tracer(from, result.position if result else to)
 	if not result:
-		return
+		return false
 
 	_spawn_impact_effects(result)
 	_apply_damage_to_target(result, direction)
@@ -44,6 +45,8 @@ func _cast_ray(from: Vector3, direction: Vector3) -> void:
 		result.collider.apply_impulse(-result.normal * 5.0 / result.collider.mass, result.position - result.collider.global_position)
 	elif result.collider is PhysicalBone3D:
 		result.collider.apply_impulse(-result.normal * 50.0 / result.collider.mass, result.position - result.collider.global_position)
+
+	return true
 
 
 func _apply_damage_to_target(result: Dictionary, direction: Vector3) -> void:
