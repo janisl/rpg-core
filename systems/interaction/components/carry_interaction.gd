@@ -86,6 +86,9 @@ func throw(power: float) -> void:
 	var impulse := carried_by.carry_controller.get_look_direction() * power
 	_stop_carrying()
 	_play_sound(drop_sound)
+	if _parent_object is DynamicObject:
+		_parent_object.was_thrown = true
+		_parent_object.throw_point = _parent_object.global_position
 	_parent_object.apply_central_impulse(impulse)
 	thrown.emit(impulse)
 

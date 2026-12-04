@@ -66,6 +66,13 @@ func _on_body_entered(body: Node3D) -> void:
 	if body == _source:
 		return
 
+	var parent_object := get_parent() as DynamicObject
+	if parent_object and parent_object.noise_magnitude_when_impacting and _source is Player:
+		var noise := ObjectNoise.new()
+		noise.set_parameters(ObjectNoise.NoiseType.Impact, parent_object.noise_magnitude_when_impacting, 0.5)
+		get_tree().current_scene.add_child(noise)
+		noise.global_position = _rigid_body.global_position
+
 	_deal_damage(body, _rigid_body.linear_velocity.normalized(), _rigid_body.global_position)
 
 	if stick_on_impact:

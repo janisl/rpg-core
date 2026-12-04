@@ -29,6 +29,7 @@ collision_layer = 34
 collision_mask = 45
 mass = 0.5
 script = ExtResource("1_gexkg")
+base_impact_damage = 0.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=925246588]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
