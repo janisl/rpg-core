@@ -281,12 +281,10 @@ func notify_alerted(pos: Vector3) -> void:
 func start_chasing(target: Actor) -> void:
 	chase_target = target
 	play_sound(sounds.start_chase_sound)
-	awareness = Awareness.IN_COMBAT
 
 
 func end_combat() -> void:
 	chase_target = null
-	awareness = Awareness.IDLE
 
 
 func remember_lost_target() -> void:

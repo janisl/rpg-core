@@ -43,14 +43,23 @@ var/investigate_target/value = Vector3(0, 0, 0)
 var/investigate_target/hint = 0
 var/investigate_target/hint_string = ""
 
-[sub_resource type="BBVariant" id="BBVariant_sraln"]
+[sub_resource type="BBVariant" id="BBVariant_o78uj"]
+saved_value = null
+resource_name = "<null>"
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_khe27"]
+variable = &"chase_target"
+check_type = 5
+value = SubResource("BBVariant_o78uj")
+
+[sub_resource type="BBVariant" id="BBVariant_un25s"]
 type = 2
 saved_value = 3
 resource_name = "3"
 
-[sub_resource type="BTCheckVar" id="BTCheckVar_khe27"]
+[sub_resource type="BTSetVar" id="BTSetVar_rbxii"]
 variable = &"awareness"
-value = SubResource("BBVariant_sraln")
+value = SubResource("BBVariant_un25s")
 
 [sub_resource type="BTAction" id="BTAction_387kw"]
 script = ExtResource("1_so0uu")
@@ -70,12 +79,24 @@ script = ExtResource("3_387kw")
 [sub_resource type="BTParallel" id="BTParallel_8txrs"]
 children = [SubResource("BTAction_u5yni"), SubResource("BTAction_1l1bu")]
 
+[sub_resource type="BBVariant" id="BBVariant_67ndc"]
+type = 2
+saved_value = 0
+resource_name = "<null>"
+
+[sub_resource type="BTSetVar" id="BTSetVar_qmw1r"]
+variable = &"awareness"
+value = SubResource("BBVariant_67ndc")
+
+[sub_resource type="BTAlwaysFail" id="BTAlwaysFail_10nmm"]
+children = [SubResource("BTSetVar_qmw1r")]
+
 [sub_resource type="BTSelector" id="BTSelector_sraln"]
-children = [SubResource("BTSequence_387kw"), SubResource("BTParallel_8txrs")]
+children = [SubResource("BTSequence_387kw"), SubResource("BTParallel_8txrs"), SubResource("BTAlwaysFail_10nmm")]
 
 [sub_resource type="BTDynamicSequence" id="BTDynamicSequence_khe27"]
 custom_name = "InCombat"
-children = [SubResource("BTCheckVar_khe27"), SubResource("BTSelector_sraln")]
+children = [SubResource("BTCheckVar_khe27"), SubResource("BTSetVar_rbxii"), SubResource("BTSelector_sraln")]
 
 [sub_resource type="BTAction" id="BTAction_mywps"]
 script = ExtResource("3_khe27")
