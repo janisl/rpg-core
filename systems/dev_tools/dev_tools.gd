@@ -1,10 +1,11 @@
 extends Node
 
+var show_attention_markers := false
+var show_noise_objects := false
+
 @onready var debug_line: Node = $DebugLine
 @onready var developer_overlay: CanvasLayer = $DeveloperOverlay
 @onready var developer_console: CanvasLayer = $DeveloperConsole
-
-var show_attention_markers := false
 
 
 func _ready() -> void:

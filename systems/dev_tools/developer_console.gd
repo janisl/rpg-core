@@ -4,6 +4,7 @@ signal developer_overlay_visibility_changed(is_visible: bool)
 
 @onready var overlay_check_button: CheckButton = $InputBlocker/CenterContainer/PanelContainer/VBoxContainer/OverlayCheckButton
 @onready var show_attention_points_check_button: CheckButton = $InputBlocker/CenterContainer/PanelContainer/VBoxContainer/ShowAttentionPointsCheckButton
+@onready var show_noise_objects_check_button: CheckButton = $InputBlocker/CenterContainer/PanelContainer/VBoxContainer/ShowNoiseObjectsCheckButton
 
 var _previous_mouse_mode: Input.MouseMode
 var _was_paused_before_open := false
@@ -12,6 +13,7 @@ var _was_paused_before_open := false
 func _ready() -> void:
 	overlay_check_button.toggled.connect(_on_overlay_check_button_toggled)
 	show_attention_points_check_button.toggled.connect(_on_show_attention_points_check_button_toggled)
+	show_noise_objects_check_button.toggled.connect(_on_show_noise_objects_check_button_toggled)
 
 
 func _input(event: InputEvent) -> void:
@@ -46,3 +48,7 @@ func _on_overlay_check_button_toggled(value: bool) -> void:
 
 func _on_show_attention_points_check_button_toggled(value: bool) -> void:
 	DevTools.show_attention_markers = value
+
+
+func _on_show_noise_objects_check_button_toggled(value: bool) -> void:
+	DevTools.show_noise_objects = value

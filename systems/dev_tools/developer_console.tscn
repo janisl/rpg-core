@@ -21,7 +21,6 @@ corner_radius_bottom_left = 6
 [node name="DeveloperConsole" type="CanvasLayer" unique_id=1362881022]
 process_mode = 3
 layer = 11
-visible = false
 script = ExtResource("1_console")
 
 [node name="InputBlocker" type="Control" parent="." unique_id=255775415]
@@ -78,8 +77,12 @@ text = "Show FPS overlay"
 [node name="ShowAttentionPointsCheckButton" type="CheckButton" parent="InputBlocker/CenterContainer/PanelContainer/VBoxContainer" unique_id=684203185]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
-button_pressed = true
 text = "Show attention points"
+
+[node name="ShowNoiseObjectsCheckButton" type="CheckButton" parent="InputBlocker/CenterContainer/PanelContainer/VBoxContainer" unique_id=1778023565]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Show noise objects"
 
 [node name="CloseHint" type="Label" parent="InputBlocker/CenterContainer/PanelContainer/VBoxContainer" unique_id=380236524]
 layout_mode = 2

@@ -6,10 +6,8 @@ extends AudioStreamPlayer3D
 
 @export_group("Object noise generation")
 @export var is_npc := false
-@export var use_debug_shape_noise := false
 @export var sound_reduction_divisor := 2.0
 @export var footstep_noise_duration := 0.5
-@export_flags_3d_physics var footstep_noise_layer := PhysicsLayers.NOISE_DETECTION_MASK
 
 
 func play_footstep(volume: float, speed: float) -> void:
@@ -32,7 +30,7 @@ func _play_sound(profile: AudioStreamRandomizer, volume: float, pitch: float) ->
 func _spawn_footstep_noise(noise_size: float) -> void:
 	if is_npc:
 		return
-	var noise: ObjectNoise = ObjectNoise.new(use_debug_shape_noise)
-	noise.set_parameters(ObjectNoise.NoiseType.Footstep, noise_size / sound_reduction_divisor, footstep_noise_duration, footstep_noise_layer)
+	var noise: ObjectNoise = ObjectNoise.new()
+	noise.set_parameters(ObjectNoise.NoiseType.Footstep, noise_size / sound_reduction_divisor, footstep_noise_duration)
 	get_tree().current_scene.add_child(noise)
 	noise.global_position = global_position
