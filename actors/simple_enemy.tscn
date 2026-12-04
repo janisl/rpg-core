@@ -4108,6 +4108,7 @@ metadata/_custom_type_script = "uid://bqvbcpj5ekq7c"
 [connection signal="state_physics_processing" from="StateChart/Root/Posture/LowerBody/Walking" to="StateChart/Root/Posture/Processor" method="_on_walking_state_physics_processing"]
 [connection signal="state_physics_processing" from="StateChart/Root/Posture/LowerBody/Running" to="StateChart/Root/Posture/Processor" method="_on_running_state_physics_processing"]
 [connection signal="area_entered" from="HearingDetection/HearingRadius" to="HearingDetection" method="_on_hearing_radius_area_entered"]
+[connection signal="area_exited" from="HearingDetection/HearingRadius" to="HearingDetection" method="_on_hearing_radius_area_exited"]
 [connection signal="damage_taken" from="HealthAttribute" to="." method="_on_health_attribute_damage_taken"]
 [connection signal="damage_taken" from="HealthAttribute" to="StateChart/Root/Posture/Processor" method="_on_health_attribute_damage_taken"]
 [connection signal="died" from="HealthAttribute" to="." method="_on_health_attribute_died"]

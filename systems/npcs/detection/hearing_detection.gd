@@ -27,6 +27,7 @@ class_name HearingDetection
 
 var current_suspicion := 0.0
 var suspicious_noise_position: Vector3
+var impact_noise: ObjectNoise
 
 var _decay_timer: Timer
 var _is_decaying := false
@@ -81,12 +82,17 @@ func _on_hearing_radius_area_entered(area: Area3D) -> void:
 		return
 	var noise := area as ObjectNoise
 	if noise.noise_type == ObjectNoise.NoiseType.Impact:
-		npc.notify_alerted(noise.global_position)
+		impact_noise = noise
 	elif noise.magnitude > ignore_sounds_under_x_magnitude and current_suspicion < suspicion_threshold_before_investigating + 0.5:
 		_decay_timer.stop()
 		_is_decaying = false
 		current_suspicion += noise_suspicion_curve.sample(noise.magnitude)
 		suspicious_noise_position = noise.global_position
+
+
+func _on_hearing_radius_area_exited(area: Area3D) -> void:
+	if area == impact_noise:
+		impact_noise = null
 
 
 func _create_decay_timer() -> void:

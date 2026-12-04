@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://3hle1rja3d1" path="res://ai/tasks/detection/check_for_suspicious_sight_target.gd" id="6_nsq48"]
 [ext_resource type="Script" uid="uid://cp6sqd1c2wb3i" path="res://ai/tasks/idle.gd" id="7_sraln"]
 [ext_resource type="Script" uid="uid://86a7ivjc1t0" path="res://ai/tasks/detection/check_for_suspicious_noise.gd" id="7_u5yni"]
+[ext_resource type="Script" uid="uid://uqfxpll31hlv" path="res://ai/tasks/detection/check_for_impact_noise.gd" id="9_8txrs"]
 
 [sub_resource type="BlackboardPlan" id="BlackboardPlan_lpdai"]
 var/awareness/name = &"awareness"
@@ -175,6 +176,11 @@ value = SubResource("BBVariant_mywps")
 custom_name = "Alerted"
 children = [SubResource("BTCheckVar_mywps"), SubResource("BTSetVar_nsq48"), SubResource("BTAction_sraln"), SubResource("BTSetVar_8txrs"), SubResource("BTSetVar_1pv20")]
 
+[sub_resource type="BTAction" id="BTAction_5a506"]
+script = ExtResource("9_8txrs")
+target_var = "alert_target"
+need_to_check_var = "need_to_check_alert_target"
+
 [sub_resource type="BBVariant" id="BBVariant_1l1bu"]
 saved_value = null
 resource_name = "<null>"
@@ -194,7 +200,7 @@ children = [SubResource("BTCheckAgentProperty_sraln"), SubResource("BTAction_khe
 script = ExtResource("7_sraln")
 
 [sub_resource type="BTDynamicSelector" id="BTDynamicSelector_1pv20"]
-children = [SubResource("BTDynamicSequence_nsq48"), SubResource("BTAction_8txrs"), SubResource("BTAction_1pv20"), SubResource("BTDynamicSequence_u5yni"), SubResource("BTSequence_nsq48"), SubResource("BTAction_nsq48")]
+children = [SubResource("BTDynamicSequence_nsq48"), SubResource("BTAction_8txrs"), SubResource("BTAction_1pv20"), SubResource("BTDynamicSequence_u5yni"), SubResource("BTAction_5a506"), SubResource("BTSequence_nsq48"), SubResource("BTAction_nsq48")]
 
 [sub_resource type="BTParallel" id="BTParallel_5a506"]
 custom_name = "Peacefull"
