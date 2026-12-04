@@ -23,7 +23,7 @@ func start() -> void:
 		return
 	_started = true
 	npc.set_upper_body_raised_weapon()
-	npc.set_navigation_target(npc.attention_target, Npc.TargetType.INVESTIGATE)
+	npc.set_navigation_target(npc.investigate_target, Npc.TargetType.INVESTIGATE)
 	npc.play_sound(npc.sounds.investigate_sound)
 
 

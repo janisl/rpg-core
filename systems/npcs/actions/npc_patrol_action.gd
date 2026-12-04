@@ -56,8 +56,7 @@ func physics_process(delta: float) -> void:
 		return
 
 	if npc.sight_detection.is_suspicious_of_target():
-		npc.set_sight_target(npc.sight_detection.detected_target.global_position)
-		npc.start_investigating()
+		npc.start_investigating(npc.sight_detection.detected_target.global_position)
 		return
 
 	match _current_travel_status:

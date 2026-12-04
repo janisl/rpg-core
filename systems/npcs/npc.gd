@@ -45,11 +45,16 @@ const ATTENTION_MARKER = preload("uid://de4wqr4onwgie")
 @export var wiggle_on_walking_speed := 8.0
 @export var wiggle_on_sprinting_speed := 12.0
 
-var attention_target: Vector3:
+var alert_target: Vector3:
 	get:
-		return behavior.blackboard.get_var(&"attention_target")
+		return behavior.blackboard.get_var(&"alert_target")
 	set(value):
-		behavior.blackboard.set_var(&"attention_target", value)
+		behavior.blackboard.set_var(&"alert_target", value)
+var investigate_target: Vector3:
+	get:
+		return behavior.blackboard.get_var(&"investigate_target")
+	set(value):
+		behavior.blackboard.set_var(&"investigate_target", value)
 var chase_target: Actor:
 	get:
 		return behavior.blackboard.get_var(&"chase_target")
@@ -137,24 +142,12 @@ func _physics_process(delta: float) -> void:
 	if _heard_suspicious_noise:
 		_heard_suspicious_noise = false
 		if awareness < Awareness.INVESTIGATING:
-			start_investigating()
+			start_investigating(investigate_target)
 
 
 func _exit_tree() -> void:
 	if _attention_marker:
 		_attention_marker.queue_free()
-
-
-func set_sight_target(pos: Vector3) -> void:
-	if chase_target:
-		return
-	attention_target = pos
-
-
-func set_hearing_target(pos: Vector3) -> void:
-	if chase_target:
-		return
-	attention_target = pos
 
 
 func face_direction(target_position: Vector3) -> void:
@@ -280,7 +273,8 @@ func has_patrol_path() -> bool:
 	return patrol_path != null
 
 
-func notify_alerted() -> void:
+func notify_alerted(pos: Vector3) -> void:
+	alert_target = pos
 	_was_alerted = true
 
 
@@ -288,28 +282,17 @@ func notify_suspicious_noise() -> void:
 	_heard_suspicious_noise = true
 
 
-func is_alerted() -> bool:
-	return awareness == Awareness.ALERT
-
-
 func end_alert() -> void:
 	awareness = Awareness.IDLE
 
 
-func is_investigating() -> bool:
-	return awareness == Awareness.INVESTIGATING
-
-
-func start_investigating() -> void:
+func start_investigating(pos: Vector3) -> void:
+	investigate_target = pos
 	awareness = Awareness.INVESTIGATING
 
 
 func end_investigating() -> void:
 	awareness = Awareness.IDLE
-
-
-func is_in_combat() -> bool:
-	return awareness == Awareness.IN_COMBAT
 
 
 func start_chasing(target: Actor) -> void:
@@ -450,8 +433,7 @@ func _on_health_attribute_damage_taken(hit_info: HitInfo) -> void:
 	if sight_detection.check_los_to(hit_info.source):
 		start_chasing(hit_info.source)
 	elif not hit_info.direction.is_zero_approx():
-		set_sight_target(hit_info.source_position)
-		notify_alerted()
+		notify_alerted(hit_info.source_position)
 
 
 func _npc_footsteps(delta: float) -> void:

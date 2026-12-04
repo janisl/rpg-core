@@ -12,7 +12,6 @@ func physics_process(delta: float) -> bool:
 	npc.stop_moving(delta)
 
 	if npc.sight_detection.is_suspicious_of_target():
-		npc.set_sight_target(npc.sight_detection.detected_target.global_position)
-		npc.start_investigating()
+		npc.start_investigating(npc.sight_detection.detected_target.global_position)
 		return true
 	return false

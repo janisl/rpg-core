@@ -19,11 +19,16 @@ var/chase_target/name = &"chase_target"
 var/chase_target/type = 24
 var/chase_target/hint = 0
 var/chase_target/hint_string = ""
-var/attention_target/name = &"attention_target"
-var/attention_target/type = 9
-var/attention_target/value = Vector3(0, 0, 0)
-var/attention_target/hint = 0
-var/attention_target/hint_string = ""
+var/alert_target/name = &"alert_target"
+var/alert_target/type = 9
+var/alert_target/value = Vector3(0, 0, 0)
+var/alert_target/hint = 0
+var/alert_target/hint_string = ""
+var/investigate_target/name = &"investigate_target"
+var/investigate_target/type = 9
+var/investigate_target/value = Vector3(0, 0, 0)
+var/investigate_target/hint = 0
+var/investigate_target/hint_string = ""
 
 [sub_resource type="BBVariant" id="BBVariant_sraln"]
 type = 2

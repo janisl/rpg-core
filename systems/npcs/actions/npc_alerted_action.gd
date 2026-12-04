@@ -51,7 +51,7 @@ func stop() -> void:
 
 func physics_process(delta: float) -> void:
 	if not _shock_timer.is_stopped() or not _give_up_timer.is_stopped():
-		npc.face_direction(npc.attention_target)
+		npc.face_direction(npc.alert_target)
 
 	if not npc.nav_agent.is_target_reached():
 		npc.move_npc_to_next_position(delta)
@@ -62,12 +62,11 @@ func physics_process(delta: float) -> void:
 		_give_up_timer.start()
 
 	if npc.sight_detection.is_suspicious_of_target():
-		npc.set_sight_target(npc.sight_detection.detected_target.global_position)
-		npc.start_investigating()
+		npc.start_investigating(npc.sight_detection.detected_target.global_position)
 
 
 func _start_moving() -> void:
-	npc.set_navigation_target(npc.attention_target, Npc.TargetType.ALERT)
+	npc.set_navigation_target(npc.alert_target, Npc.TargetType.ALERT)
 
 
 func _give_up() -> void:
