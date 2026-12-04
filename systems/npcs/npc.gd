@@ -78,7 +78,6 @@ var broken_los_point: Vector3
 var last_known_target_point: Vector3
 
 var _was_alerted := false
-var _heard_suspicious_noise := false
 
 var awareness: Awareness:
 	get:
@@ -148,11 +147,6 @@ func _physics_process(delta: float) -> void:
 		_was_alerted = false
 		if awareness < Awareness.ALERT:
 			need_to_check_alert_target = true
-
-	if _heard_suspicious_noise:
-		_heard_suspicious_noise = false
-		if awareness < Awareness.INVESTIGATING:
-			start_investigating(hearing_detection.suspicious_noise_position)
 
 
 func _exit_tree() -> void:
@@ -284,15 +278,6 @@ func notify_alerted(pos: Vector3) -> void:
 	_was_alerted = true
 
 
-func notify_suspicious_noise() -> void:
-	_heard_suspicious_noise = true
-
-
-func start_investigating(pos: Vector3) -> void:
-	investigate_target = pos
-	need_to_check_investigate_target = true
-
-
 func start_chasing(target: Actor) -> void:
 	chase_target = target
 	play_sound(sounds.start_chase_sound)
@@ -341,7 +326,6 @@ func save_state() -> Dictionary:
 	state[&"broken_los_point"] = broken_los_point
 	state[&"last_known_target_point"] = last_known_target_point
 	state[&"was_alerted"] = _was_alerted
-	state[&"heard_suspicious_noise"] = _heard_suspicious_noise
 
 	state[&"weapon_equiped"] = _weapon_third_person && _weapon_third_person.visible
 	state[&"nav_agent_target"] = nav_agent.target_position
@@ -374,7 +358,6 @@ func load_state(state: Dictionary) -> void:
 	broken_los_point = state.get(&"broken_los_point", Vector3.ZERO)
 	last_known_target_point = state.get(&"last_known_target_point", Vector3.ZERO)
 	_was_alerted = state.get(&"was_alerted", false)
-	_heard_suspicious_noise = state.get(&"heard_suspicious_noise", false)
 
 	if _weapon_third_person:
 		_weapon_third_person.visible = state.get(&"weapon_equiped", false)

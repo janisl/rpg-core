@@ -86,9 +86,7 @@ func _on_hearing_radius_area_entered(area: Area3D) -> void:
 		_decay_timer.stop()
 		_is_decaying = false
 		current_suspicion += noise_suspicion_curve.sample(noise.magnitude)
-		if is_suspicious():
-			suspicious_noise_position = noise.global_position
-			npc.notify_suspicious_noise()
+		suspicious_noise_position = noise.global_position
 
 
 func _create_decay_timer() -> void:
