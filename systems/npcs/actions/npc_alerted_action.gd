@@ -61,9 +61,6 @@ func physics_process(delta: float) -> void:
 	if _shock_timer.is_stopped() and (npc.nav_agent.is_target_reached() or not npc.nav_agent.is_target_reachable()) and _give_up_timer.is_stopped():
 		_give_up_timer.start()
 
-	if npc.sight_detection.is_suspicious_of_target():
-		npc.start_investigating(npc.sight_detection.detected_target.global_position)
-
 
 func _start_moving() -> void:
 	npc.set_navigation_target(npc.alert_target, Npc.TargetType.ALERT)

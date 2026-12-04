@@ -55,10 +55,6 @@ func physics_process(delta: float) -> void:
 		npc.start_chasing(bumped_target)
 		return
 
-	if npc.sight_detection.is_suspicious_of_target():
-		npc.start_investigating(npc.sight_detection.detected_target.global_position)
-		return
-
 	match _current_travel_status:
 		TravelStatus.WAITING:
 			npc.stop_moving(delta)

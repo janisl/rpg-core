@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://djqk1qptepkbp" path="res://ai/tasks/investigating.gd" id="4_78wb1"]
 [ext_resource type="Script" uid="uid://p135klyo47rk" path="res://ai/tasks/alerted.gd" id="5_ft6dg"]
 [ext_resource type="Script" uid="uid://uwhem0oe84ai" path="res://ai/tasks/patrolling.gd" id="6_1l1bu"]
+[ext_resource type="Script" uid="uid://3hle1rja3d1" path="res://ai/tasks/detection/check_for_suspicious_sight_target.gd" id="6_nsq48"]
 [ext_resource type="Script" uid="uid://cp6sqd1c2wb3i" path="res://ai/tasks/idle.gd" id="7_sraln"]
 
 [sub_resource type="BlackboardPlan" id="BlackboardPlan_lpdai"]
@@ -120,6 +121,11 @@ value = SubResource("BBVariant_5a506")
 custom_name = "Investigating"
 children = [SubResource("BTCheckVar_u5yni"), SubResource("BTSetVar_5a506"), SubResource("BTAction_ft6dg"), SubResource("BTSetVar_o78uj"), SubResource("BTSetVar_llaco")]
 
+[sub_resource type="BTAction" id="BTAction_8txrs"]
+script = ExtResource("6_nsq48")
+target_var = "investigate_target"
+need_to_check_var = "need_to_check_investigate_target"
+
 [sub_resource type="BBVariant" id="BBVariant_8txrs"]
 type = 1
 saved_value = true
@@ -182,7 +188,7 @@ children = [SubResource("BTCheckAgentProperty_sraln"), SubResource("BTAction_khe
 script = ExtResource("7_sraln")
 
 [sub_resource type="BTDynamicSelector" id="BTDynamicSelector_1pv20"]
-children = [SubResource("BTDynamicSequence_nsq48"), SubResource("BTDynamicSequence_u5yni"), SubResource("BTSequence_nsq48"), SubResource("BTAction_nsq48")]
+children = [SubResource("BTDynamicSequence_nsq48"), SubResource("BTAction_8txrs"), SubResource("BTDynamicSequence_u5yni"), SubResource("BTSequence_nsq48"), SubResource("BTAction_nsq48")]
 
 [sub_resource type="BTParallel" id="BTParallel_5a506"]
 custom_name = "Peacefull"

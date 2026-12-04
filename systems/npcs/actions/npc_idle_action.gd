@@ -8,10 +8,5 @@ func start() -> void:
 	npc.set_upper_body_neutral()
 
 
-func physics_process(delta: float) -> bool:
+func physics_process(delta: float) -> void:
 	npc.stop_moving(delta)
-
-	if npc.sight_detection.is_suspicious_of_target():
-		npc.start_investigating(npc.sight_detection.detected_target.global_position)
-		return true
-	return false
