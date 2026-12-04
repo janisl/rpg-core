@@ -83,9 +83,9 @@ func add_recoil(pitch: float, yaw: float, roll: float) -> void:
 func add_damage_kick(pitch: float, roll: float, source: Vector3) -> void:
 	var forward := global_transform.basis.z
 	var right := global_transform.basis.x
-	var direction = global_position.direction_to(source)
-	var forward_dot = direction.dot(forward)
-	var right_dot = direction.dot(right)
+	var direction := global_position.direction_to(source)
+	var forward_dot := direction.dot(forward)
+	var right_dot := direction.dot(right)
 	_damage_pitch = deg_to_rad(pitch) * forward_dot
 	_damage_roll = deg_to_rad(roll) * right_dot
 	_damage_timer = damage_time
@@ -112,13 +112,13 @@ func _calcuate_view_offset(delta: float) -> void:
 
 	var velocity := player.velocity
 
-	var speed = Vector2(velocity.x, velocity.z).length()
+	var speed := Vector2(velocity.x, velocity.z).length()
 	if speed > 0.1 and player.is_on_floor():
 		step_timer += delta * (speed / bob_frequency)
 		step_timer = fmod(step_timer, 1.0)
 	else:
 		step_timer = 0.0
-	var bob_sin = sin(step_timer * 2.0 * PI) * 0.5
+	var bob_sin := sin(step_timer * 2.0 * PI) * 0.5
 
 	var angles := Vector3.ZERO
 	var offset := Vector3.ZERO
@@ -137,20 +137,20 @@ func _calcuate_view_offset(delta: float) -> void:
 		angles.z += side_tilt
 
 	if enable_fall_kick:
-		var fall_ratio = max(0.0, _fall_timer / fall_time)
-		var fall_kick_amount = fall_ratio * _fall_value
+		var fall_ratio := maxf(0.0, _fall_timer / fall_time)
+		var fall_kick_amount := fall_ratio * _fall_value
 		angles.x -= fall_kick_amount
 		offset.y -= fall_kick_amount
 
 	if enable_damage_kick:
-		var damage_ratio = max(0.0, _damage_timer / damage_time)
+		var damage_ratio := maxf(0.0, _damage_timer / damage_time)
 		angles.x -= damage_ratio * _damage_pitch
 		angles.z -= damage_ratio * _damage_roll
 
 	if enable_recoil:
-		var d = min(delta, 0.05)
+		var d := minf(delta, 0.05)
 		for axis in 3:
-			var result = SpringUtil.apply(
+			var result := SpringUtil.apply(
 					_recoil_angles[axis],
 					_recoil_velocity[axis],
 					0.0,
@@ -163,13 +163,13 @@ func _calcuate_view_offset(delta: float) -> void:
 		angles += _recoil_angles
 
 	if enable_headbob:
-		var pitch_delta = bob_sin * deg_to_rad(bob_pitch) * speed
+		var pitch_delta := bob_sin * deg_to_rad(bob_pitch) * speed
 		angles.x -= pitch_delta
 
-		var roll_delta = bob_sin * deg_to_rad(bob_roll) * speed
+		var roll_delta := bob_sin * deg_to_rad(bob_roll) * speed
 		angles.z -= roll_delta
 
-		var bob_height = bob_sin * speed * bob_up
+		var bob_height := bob_sin * speed * bob_up
 		offset.y += bob_height
 
 	if enable_slide_tilt:
@@ -188,6 +188,6 @@ func _calcuate_view_offset(delta: float) -> void:
 
 func _update_screen_shake(alpha: float, amount: float) -> void:
 	amount = remap(amount, 0.0, 1.1, min_screen_shake, max_screen_shake)
-	var current_shake_amount = amount * (1.0 - alpha)
+	var current_shake_amount := amount * (1.0 - alpha)
 	h_offset = randf_range(-current_shake_amount, current_shake_amount)
 	v_offset = randf_range(-current_shake_amount, current_shake_amount)

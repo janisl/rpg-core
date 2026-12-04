@@ -17,8 +17,8 @@ func _gui_input(event: InputEvent) -> void:
 			clicked.emit(_stack)
 
 
-func init(stack: ItemStack) -> void:
-	_stack = stack
+func init(new_stack: ItemStack) -> void:
+	_stack = new_stack
 	_update_slot()
 	_stack.changed.connect(_on_slot_changed)
 

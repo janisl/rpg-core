@@ -46,13 +46,13 @@ func _apply_mesh_layer(mesh_layer: int) -> void:
 
 func _apply_clip_and_fov_shader_to_view_model(fov_or_negative_for_unchanged := -1.0) -> void:
 	var all_mesh_instances := find_children("*", "MeshInstance3D")
-	for mesh_instance in all_mesh_instances:
-		var mesh = mesh_instance.mesh
+	for mesh_instance: MeshInstance3D in all_mesh_instances:
+		var mesh := mesh_instance.mesh
 
 		mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 		for surface_idx in mesh.get_surface_count():
-			var base_mat = mesh.surface_get_material(surface_idx)
+			var base_mat := mesh.surface_get_material(surface_idx)
 			if not base_mat is BaseMaterial3D:
 				continue
 
@@ -67,7 +67,7 @@ func _apply_clip_and_fov_shader_to_view_model(fov_or_negative_for_unchanged := -
 			weapon_shader_material.set_shader_parameter("specular", base_mat.metallic_specular)
 			weapon_shader_material.set_shader_parameter("roughness", base_mat.roughness)
 			weapon_shader_material.set_shader_parameter("viewmodel_fov", fov_or_negative_for_unchanged)
-			var tex_channels = { 0: Vector4(1., 0., 0., 0.), 1: Vector4(0., 1., 0., 0.), 2: Vector4(0., 0., 1., 0.), 3: Vector4(1., 0., 0., 1.), 4: Vector4() }
+			var tex_channels := { 0: Vector4(1., 0., 0., 0.), 1: Vector4(0., 1., 0., 0.), 2: Vector4(0., 0., 1., 0.), 3: Vector4(1., 0., 0., 1.), 4: Vector4() }
 			weapon_shader_material.set_shader_parameter("metallic_texture_channel", tex_channels[base_mat.metallic_texture_channel])
 			mesh.surface_set_material(surface_idx, weapon_shader_material)
 

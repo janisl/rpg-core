@@ -39,7 +39,7 @@ func _on_raised_weapon_state_entered() -> void:
 
 
 func _upper_body_travel(state: String) -> void:
-	var upper_body_state = animation_tree.get("parameters/UpperBody/playback")
+	var upper_body_state: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/UpperBody/playback")
 	if upper_body_state.get_current_node() != state:
 		upper_body_state.travel(state)
 
@@ -49,7 +49,7 @@ func _on_attack_state_entered() -> void:
 
 
 func _on_attack_state_physics_processing(_delta: float) -> void:
-	var is_attack_active = animation_tree.get("parameters/UpperBody/RaisedFists/attack/active")
+	var is_attack_active: bool = animation_tree.get("parameters/UpperBody/RaisedFists/attack/active")
 	if !is_attack_active:
 		state_chart.send_event("ubody_raise_weapon")
 

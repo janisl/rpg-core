@@ -163,11 +163,11 @@ func _perform_attack(from: Vector3, fire_direction: Vector3) -> void:
 
 
 func _get_camera_collision() -> Vector3:
-	var ray_end = _from_position + _forward_direction * _item_stack.item.weapon_range
+	var ray_end := _from_position + _forward_direction * _weapon_data.weapon_range
 
-	var query = PhysicsRayQueryParameters3D.create(_from_position, ray_end)
+	var query := PhysicsRayQueryParameters3D.create(_from_position, ray_end)
 	query.exclude = [ _item_owner.get_rid() ]
-	var result = get_world_3d().direct_space_state.intersect_ray(query)
+	var result := get_world_3d().direct_space_state.intersect_ray(query)
 
 	if result:
 		return result.position

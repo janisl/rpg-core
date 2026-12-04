@@ -101,14 +101,14 @@ func _apply_offsets(delta: float) -> void:
 	if not model:
 		return
 
-	var base_offset = _update_base_offset(delta)
+	var base_offset := _update_base_offset(delta)
 	var idle_offset := _update_idle_sway(delta)
 	var look_offset := _update_look_sway(delta)
 	var bob_offset := _update_bob(delta)
 	var recoil_offset := _update_recoil(delta)
 	var vlag_offset := _update_vertical_lag(delta)
 
-	var strafe_tilt = _update_strafe_tilt(delta)
+	var strafe_tilt := _update_strafe_tilt(delta)
 
 	position = base_offset + idle_offset + look_offset + bob_offset + recoil_offset + vlag_offset
 	rotation = Vector3(_recoil_pitch, 0.0, strafe_tilt)
@@ -201,13 +201,13 @@ func _update_strafe_tilt(delta: float) -> float:
 
 	var lateral_fraction: float = abs(xz.x) / xz_speed if xz_speed > 0.1 else 0.0
 
-	var tilt_target = clampf(
+	var tilt_target := clampf(
 			-local_velocity.x * lateral_fraction * strafe_tilt_scale,
 			-strafe_tilt_max,
 			strafe_tilt_max
 	)
 
-	var result = SpringUtil.apply(
+	var result := SpringUtil.apply(
 			_strafe_tilt,
 			_strafe_tilt_vel,
 			tilt_target,
@@ -254,7 +254,7 @@ func _update_recoil(delta: float) -> Vector3:
 		_recoil_pitch = 0.0
 		return Vector3.ZERO
 
-	var result_z = SpringUtil.apply(
+	var result_z := SpringUtil.apply(
 			_recoil_z,
 			_recoil_z_vel,
 			0.0,
@@ -265,7 +265,7 @@ func _update_recoil(delta: float) -> Vector3:
 	_recoil_z = clampf(result_z.x, -recoil_model_max, recoil_model_max)
 	_recoil_z_vel = result_z.y
 
-	var result_pitch = SpringUtil.apply(
+	var result_pitch := SpringUtil.apply(
 			_recoil_pitch,
 			_recoil_pitch_vel,
 			0.0,
@@ -298,7 +298,7 @@ func _update_vertical_lag(delta: float) -> Vector3:
 		cam_vel_y = 0.0
 
 	var target_y := -cam_vel_y * player.wield_controller.wieldable_data.vertical_lag_amount
-	var result = SpringUtil.apply(
+	var result := SpringUtil.apply(
 			_vertical_lag_y,
 			_vertical_lag_y_vel,
 			target_y,

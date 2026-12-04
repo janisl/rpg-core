@@ -47,9 +47,9 @@ func _draw_circle_crosshair() -> void:
 	if not segments:
 		return
 
-	var gap_rad = deg_to_rad(gap_angle)
+	var gap_rad := deg_to_rad(gap_angle)
 
-	var arc_segments = [
+	var arc_segments := [
 		# Bottom-right quadrant
 		[ gap_rad / 2, PI / 2 - gap_rad / 2],
 		# Bottom-left quadrant
@@ -60,16 +60,16 @@ func _draw_circle_crosshair() -> void:
 		[ 3 * PI / 2 + gap_rad / 2, 2 * PI - gap_rad / 2],
 	]
 
-	for arc in arc_segments:
-		var start_angle = arc[0]
-		var end_angle = arc[1]
+	for arc: Array in arc_segments:
+		var start_angle: float = arc[0]
+		var end_angle: float = arc[1]
 
-		var points = []
-		var angle_step = (end_angle - start_angle) / segments
+		var points: Array[Vector2]
+		var angle_step := (end_angle - start_angle) / segments
 
 		for i in range(segments + 1):
-			var angle = start_angle + i * angle_step
-			var point = Vector2(radius * cos(angle), radius * sin(angle))
+			var angle := start_angle + i * angle_step
+			var point := Vector2(radius * cos(angle), radius * sin(angle))
 			points.append(point)
 
 		if points.size() > 1:
