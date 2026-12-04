@@ -74,8 +74,26 @@ var chase_target: Actor:
 var move_speed := 2.0
 var last_reachable_path: Vector3
 
-var broken_los_point: Vector3
-var last_known_target_point: Vector3
+var need_to_check_broken_los_point: bool:
+	get:
+		return behavior.blackboard.get_var(&"need_to_check_broken_los_point", false)
+	set(value):
+		behavior.blackboard.set_var(&"need_to_check_broken_los_point", value)
+var broken_los_point: Vector3:
+	get:
+		return behavior.blackboard.get_var(&"broken_los_point", Vector3.ZERO)
+	set(value):
+		behavior.blackboard.set_var(&"broken_los_point", value)
+var need_to_check_last_known_target_point: bool:
+	get:
+		return behavior.blackboard.get_var(&"need_to_check_last_known_target_point", false)
+	set(value):
+		behavior.blackboard.set_var(&"need_to_check_last_known_target_point", value)
+var last_known_target_point: Vector3:
+	get:
+		return behavior.blackboard.get_var(&"last_known_target_point", Vector3.ZERO)
+	set(value):
+		behavior.blackboard.set_var(&"last_known_target_point", value)
 
 var _was_alerted := false
 
@@ -289,6 +307,7 @@ func end_combat() -> void:
 
 func remember_lost_target() -> void:
 	last_known_target_point = last_reachable_path
+	need_to_check_last_known_target_point = true
 	sight_detection.current_suspicion -= sight_detection.aggro_threshold / 4
 
 
@@ -321,8 +340,6 @@ func save_state() -> Dictionary:
 
 	state[&"move_speed"] = move_speed
 	state[&"last_reachable_path"] = last_reachable_path
-	state[&"broken_los_point"] = broken_los_point
-	state[&"last_known_target_point"] = last_known_target_point
 	state[&"was_alerted"] = _was_alerted
 
 	state[&"weapon_equiped"] = _weapon_third_person && _weapon_third_person.visible
@@ -353,8 +370,6 @@ func load_state(state: Dictionary) -> void:
 
 	move_speed = state.get(&"move_speed", move_speed)
 	last_reachable_path = state.get(&"last_reachable_path", Vector3.ZERO)
-	broken_los_point = state.get(&"broken_los_point", Vector3.ZERO)
-	last_known_target_point = state.get(&"last_known_target_point", Vector3.ZERO)
 	_was_alerted = state.get(&"was_alerted", false)
 
 	if _weapon_third_person:

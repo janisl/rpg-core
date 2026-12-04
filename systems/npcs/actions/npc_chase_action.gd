@@ -78,6 +78,7 @@ func physics_process(delta: float) -> ChaseStatus:
 		npc.head_turner.active = false
 		if _los_broken_timer.is_stopped() and _chase_wait_timer.is_stopped():
 			npc.broken_los_point = npc.chase_target.global_position
+			npc.need_to_check_broken_los_point = true
 			_los_broken_timer.start()
 
 	match _current_chase_status:

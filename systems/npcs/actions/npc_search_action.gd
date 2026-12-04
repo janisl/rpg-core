@@ -16,8 +16,6 @@ var target_reacquired: bool
 var given_up: bool
 
 var _started: bool
-var _los_point_reached := false
-var _last_known_point_reached := false
 
 var _reacquire_timer: Timer
 var _first_wait_timer: Timer
@@ -39,8 +37,6 @@ func _enter_tree() -> void:
 func save_state() -> Dictionary:
 	var state := Dictionary()
 	state[&"started"] = _started
-	state[&"los_point_reached"] = _los_point_reached
-	state[&"last_known_point_reached"] = _last_known_point_reached
 	state[&"target_reacquired"] = target_reacquired
 	state[&"given_up"] = given_up
 	SaveUtils.save_timer(state, &"reacquire_timer", _reacquire_timer)
@@ -52,8 +48,6 @@ func save_state() -> Dictionary:
 
 func load_state(state: Dictionary) -> void:
 	_started = state.get(&"started", false)
-	_los_point_reached = state.get(&"los_point_reached", false)
-	_last_known_point_reached = state.get(&"last_known_point_reached", false)
 	target_reacquired = state.get(&"target_reacquired", false)
 	given_up = state.get(&"given_up", false)
 	SaveUtils.load_timer(state, &"reacquire_timer", _reacquire_timer)
@@ -75,8 +69,6 @@ func start() -> void:
 
 	npc.play_sound(npc.sounds.searching_sound)
 	npc.set_walking_speed()
-	_los_point_reached = false
-	_last_known_point_reached = false
 	_head = npc.head_turner
 	_head.active = true
 	_head.target_node = searching_look_ahead.get_path()
@@ -127,11 +119,11 @@ func _sight_detection_check() -> void:
 
 
 func _on_reached_target() -> void:
-	if not _los_point_reached:
-		_los_point_reached = true
+	if npc.need_to_check_broken_los_point:
+		npc.need_to_check_broken_los_point = false
 		_first_wait_timer.start()
-	elif not _last_known_point_reached:
-		_last_known_point_reached = true
+	elif npc.need_to_check_last_known_target_point:
+		npc.need_to_check_last_known_target_point = false
 		_second_wait_timer.start()
 
 

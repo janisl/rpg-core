@@ -42,6 +42,26 @@ var/investigate_target/type = 9
 var/investigate_target/value = Vector3(0, 0, 0)
 var/investigate_target/hint = 0
 var/investigate_target/hint_string = ""
+var/need_to_check_broken_los_point/name = &"need_to_check_broken_los_point"
+var/need_to_check_broken_los_point/type = 1
+var/need_to_check_broken_los_point/value = false
+var/need_to_check_broken_los_point/hint = 0
+var/need_to_check_broken_los_point/hint_string = ""
+var/broken_los_point/name = &"broken_los_point"
+var/broken_los_point/type = 9
+var/broken_los_point/value = Vector3(0, 0, 0)
+var/broken_los_point/hint = 0
+var/broken_los_point/hint_string = ""
+var/need_to_check_last_known_target_point/name = &"need_to_check_last_known_target_point"
+var/need_to_check_last_known_target_point/type = 1
+var/need_to_check_last_known_target_point/value = false
+var/need_to_check_last_known_target_point/hint = 0
+var/need_to_check_last_known_target_point/hint_string = ""
+var/last_known_target_point/name = &"last_known_target_point"
+var/last_known_target_point/type = 9
+var/last_known_target_point/value = Vector3(0, 0, 0)
+var/last_known_target_point/hint = 0
+var/last_known_target_point/hint_string = ""
 
 [sub_resource type="BBVariant" id="BBVariant_o78uj"]
 saved_value = null
