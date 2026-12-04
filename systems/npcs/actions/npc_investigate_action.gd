@@ -40,7 +40,6 @@ func physics_process(delta: float) -> Result:
 		npc.start_chasing(npc.sight_detection.detected_target)
 		return Result.FOUND
 	elif npc.sight_detection.current_suspicion <= 0 and npc.hearing_detection.current_suspicion <= 0:
-		npc.end_investigating()
 		return Result.NOTHING
 	else:
 		return Result.RUNNING

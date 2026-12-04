@@ -279,10 +279,6 @@ func set_upper_body_attack() -> void:
 	state_chart.send_event("ubody_attack")
 
 
-func has_patrol_path() -> bool:
-	return patrol_path != null
-
-
 func notify_alerted(pos: Vector3) -> void:
 	alert_target = pos
 	_was_alerted = true
@@ -292,17 +288,9 @@ func notify_suspicious_noise() -> void:
 	_heard_suspicious_noise = true
 
 
-func end_alert() -> void:
-	awareness = Awareness.IDLE
-
-
 func start_investigating(pos: Vector3) -> void:
 	investigate_target = pos
 	need_to_check_investigate_target = true
-
-
-func end_investigating() -> void:
-	awareness = Awareness.IDLE
 
 
 func start_chasing(target: Actor) -> void:
