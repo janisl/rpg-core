@@ -26,6 +26,7 @@ class_name HearingDetection
 @export var noise_suspicion_curve := _linear_curve()
 
 var current_suspicion := 0.0
+var suspicious_noise_position: Vector3
 
 var _decay_timer: Timer
 var _is_decaying := false
@@ -66,6 +67,10 @@ func load_state(state: Dictionary) -> void:
 	_is_decaying = state.get(&"is_decaying", false)
 
 
+func is_suspicious() -> bool:
+	return current_suspicion > suspicion_threshold_before_investigating
+
+
 func reset() -> void:
 	current_suspicion = 0
 	noise_suspicion_indicator.update(current_suspicion, suspicion_threshold_before_investigating)
@@ -81,9 +86,9 @@ func _on_hearing_radius_area_entered(area: Area3D) -> void:
 		_decay_timer.stop()
 		_is_decaying = false
 		current_suspicion += noise_suspicion_curve.sample(noise.magnitude)
-	if current_suspicion > suspicion_threshold_before_investigating:
-		npc.investigate_target = noise.global_position
-		npc.notify_suspicious_noise()
+		if is_suspicious():
+			suspicious_noise_position = noise.global_position
+			npc.notify_suspicious_noise()
 
 
 func _create_decay_timer() -> void:

@@ -152,7 +152,7 @@ func _physics_process(delta: float) -> void:
 	if _heard_suspicious_noise:
 		_heard_suspicious_noise = false
 		if awareness < Awareness.INVESTIGATING:
-			start_investigating(investigate_target)
+			start_investigating(hearing_detection.suspicious_noise_position)
 
 
 func _exit_tree() -> void:
