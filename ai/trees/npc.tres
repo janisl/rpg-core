@@ -19,11 +19,21 @@ var/chase_target/name = &"chase_target"
 var/chase_target/type = 24
 var/chase_target/hint = 0
 var/chase_target/hint_string = ""
+var/need_to_check_alert_target/name = &"need_to_check_alert_target"
+var/need_to_check_alert_target/type = 1
+var/need_to_check_alert_target/value = false
+var/need_to_check_alert_target/hint = 0
+var/need_to_check_alert_target/hint_string = ""
 var/alert_target/name = &"alert_target"
 var/alert_target/type = 9
 var/alert_target/value = Vector3(0, 0, 0)
 var/alert_target/hint = 0
 var/alert_target/hint_string = ""
+var/need_to_check_investigate_target/name = &"need_to_check_investigate_target"
+var/need_to_check_investigate_target/type = 1
+var/need_to_check_investigate_target/value = false
+var/need_to_check_investigate_target/hint = 0
+var/need_to_check_investigate_target/hint_string = ""
 var/investigate_target/name = &"investigate_target"
 var/investigate_target/type = 9
 var/investigate_target/value = Vector3(0, 0, 0)
@@ -68,36 +78,90 @@ children = [SubResource("BTCheckVar_khe27"), SubResource("BTSelector_sraln")]
 script = ExtResource("3_khe27")
 
 [sub_resource type="BBVariant" id="BBVariant_nsq48"]
+type = 1
+saved_value = true
+resource_name = "true"
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_u5yni"]
+variable = &"need_to_check_investigate_target"
+value = SubResource("BBVariant_nsq48")
+
+[sub_resource type="BBVariant" id="BBVariant_1pv20"]
 type = 2
 saved_value = 2
 resource_name = "2"
 
-[sub_resource type="BTCheckVar" id="BTCheckVar_u5yni"]
+[sub_resource type="BTSetVar" id="BTSetVar_5a506"]
 variable = &"awareness"
-value = SubResource("BBVariant_nsq48")
+value = SubResource("BBVariant_1pv20")
 
 [sub_resource type="BTAction" id="BTAction_ft6dg"]
 script = ExtResource("4_78wb1")
 
+[sub_resource type="BBVariant" id="BBVariant_llaco"]
+type = 1
+saved_value = false
+resource_name = "<null>"
+
+[sub_resource type="BTSetVar" id="BTSetVar_o78uj"]
+variable = &"need_to_check_investigate_target"
+value = SubResource("BBVariant_llaco")
+
+[sub_resource type="BBVariant" id="BBVariant_5a506"]
+type = 2
+saved_value = 0
+resource_name = "<null>"
+
+[sub_resource type="BTSetVar" id="BTSetVar_llaco"]
+variable = &"awareness"
+value = SubResource("BBVariant_5a506")
+
 [sub_resource type="BTDynamicSequence" id="BTDynamicSequence_nsq48"]
 custom_name = "Investigating"
-children = [SubResource("BTCheckVar_u5yni"), SubResource("BTAction_ft6dg")]
+children = [SubResource("BTCheckVar_u5yni"), SubResource("BTSetVar_5a506"), SubResource("BTAction_ft6dg"), SubResource("BTSetVar_o78uj"), SubResource("BTSetVar_llaco")]
 
 [sub_resource type="BBVariant" id="BBVariant_8txrs"]
+type = 1
+saved_value = true
+resource_name = "true"
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_mywps"]
+variable = &"need_to_check_alert_target"
+value = SubResource("BBVariant_8txrs")
+
+[sub_resource type="BBVariant" id="BBVariant_khe27"]
 type = 2
 saved_value = 1
 resource_name = "1"
 
-[sub_resource type="BTCheckVar" id="BTCheckVar_mywps"]
+[sub_resource type="BTSetVar" id="BTSetVar_nsq48"]
 variable = &"awareness"
-value = SubResource("BBVariant_8txrs")
+value = SubResource("BBVariant_khe27")
 
 [sub_resource type="BTAction" id="BTAction_sraln"]
 script = ExtResource("5_ft6dg")
 
+[sub_resource type="BBVariant" id="BBVariant_u5yni"]
+type = 1
+saved_value = false
+resource_name = "<null>"
+
+[sub_resource type="BTSetVar" id="BTSetVar_8txrs"]
+variable = &"need_to_check_alert_target"
+value = SubResource("BBVariant_u5yni")
+
+[sub_resource type="BBVariant" id="BBVariant_mywps"]
+type = 2
+saved_value = 0
+resource_name = "<null>"
+
+[sub_resource type="BTSetVar" id="BTSetVar_1pv20"]
+variable = &"awareness"
+value = SubResource("BBVariant_mywps")
+
 [sub_resource type="BTDynamicSequence" id="BTDynamicSequence_u5yni"]
 custom_name = "Alerted"
-children = [SubResource("BTCheckVar_mywps"), SubResource("BTAction_sraln")]
+children = [SubResource("BTCheckVar_mywps"), SubResource("BTSetVar_nsq48"), SubResource("BTAction_sraln"), SubResource("BTSetVar_8txrs"), SubResource("BTSetVar_1pv20")]
 
 [sub_resource type="BBVariant" id="BBVariant_1l1bu"]
 saved_value = null

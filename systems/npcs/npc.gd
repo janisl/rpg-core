@@ -45,14 +45,24 @@ const ATTENTION_MARKER = preload("uid://de4wqr4onwgie")
 @export var wiggle_on_walking_speed := 8.0
 @export var wiggle_on_sprinting_speed := 12.0
 
+var need_to_check_alert_target: bool:
+	get:
+		return behavior.blackboard.get_var(&"need_to_check_alert_target", false)
+	set(value):
+		behavior.blackboard.set_var(&"need_to_check_alert_target", value)
 var alert_target: Vector3:
 	get:
-		return behavior.blackboard.get_var(&"alert_target")
+		return behavior.blackboard.get_var(&"alert_target", Vector3.ZERO)
 	set(value):
 		behavior.blackboard.set_var(&"alert_target", value)
+var need_to_check_investigate_target: bool:
+	get:
+		return behavior.blackboard.get_var(&"need_to_check_investigate_target", false)
+	set(value):
+		behavior.blackboard.set_var(&"need_to_check_investigate_target", value)
 var investigate_target: Vector3:
 	get:
-		return behavior.blackboard.get_var(&"investigate_target")
+		return behavior.blackboard.get_var(&"investigate_target", Vector3.ZERO)
 	set(value):
 		behavior.blackboard.set_var(&"investigate_target", value)
 var chase_target: Actor:
@@ -137,7 +147,7 @@ func _physics_process(delta: float) -> void:
 	if _was_alerted:
 		_was_alerted = false
 		if awareness < Awareness.ALERT:
-			awareness = Awareness.ALERT
+			need_to_check_alert_target = true
 
 	if _heard_suspicious_noise:
 		_heard_suspicious_noise = false
@@ -288,7 +298,7 @@ func end_alert() -> void:
 
 func start_investigating(pos: Vector3) -> void:
 	investigate_target = pos
-	awareness = Awareness.INVESTIGATING
+	need_to_check_investigate_target = true
 
 
 func end_investigating() -> void:

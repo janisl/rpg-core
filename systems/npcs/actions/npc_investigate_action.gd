@@ -35,6 +35,7 @@ func physics_process(delta: float) -> Result:
 	npc.move_npc_to_next_position(delta)
 
 	if npc.sight_detection.is_aggro_to_target():
+		npc.need_to_check_investigate_target = false
 		npc.sight_detection.current_suspicion = npc.sight_detection.investigation_threshold
 		npc.start_chasing(npc.sight_detection.detected_target)
 		return Result.FOUND
