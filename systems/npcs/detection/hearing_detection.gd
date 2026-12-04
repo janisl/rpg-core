@@ -57,6 +57,7 @@ func _physics_process(delta: float) -> void:
 func save_state() -> Dictionary:
 	var state := Dictionary()
 	state[&"current_suspicion"] = current_suspicion
+	state[&"suspicious_noise_position"] = suspicious_noise_position
 	SaveUtils.save_timer(state, &"decay_timer", _decay_timer)
 	state[&"is_decaying"] = _is_decaying
 	return state
@@ -64,6 +65,7 @@ func save_state() -> Dictionary:
 
 func load_state(state: Dictionary) -> void:
 	current_suspicion = state.get(&"current_suspicion", 0)
+	suspicious_noise_position = state.get(&"suspicious_noise_position", Vector3.ZERO)
 	SaveUtils.load_timer(state, &"decay_timer", _decay_timer)
 	_is_decaying = state.get(&"is_decaying", false)
 
