@@ -95,14 +95,6 @@ var last_known_target_point: Vector3:
 	set(value):
 		behavior.blackboard.set_var(&"last_known_target_point", value)
 
-var _was_alerted := false
-
-var awareness: Awareness:
-	get:
-		return behavior.blackboard.get_var(&"awareness", Awareness.IDLE)
-	set(value):
-		behavior.blackboard.set_var(&"awareness", value)
-
 var _health: HealthAttribute
 
 var _weapon_data: WeaponData
@@ -159,11 +151,6 @@ func _physics_process(delta: float) -> void:
 
 	if footsteps_enabled:
 		_npc_footsteps(delta)
-
-	if _was_alerted:
-		_was_alerted = false
-		if awareness < Awareness.ALERT:
-			need_to_check_alert_target = true
 
 
 func _exit_tree() -> void:
@@ -292,7 +279,7 @@ func set_upper_body_attack() -> void:
 
 func notify_alerted(pos: Vector3) -> void:
 	alert_target = pos
-	_was_alerted = true
+	need_to_check_alert_target = true
 
 
 func start_chasing(target: Actor) -> void:
@@ -339,7 +326,6 @@ func save_state() -> Dictionary:
 
 	state[&"move_speed"] = move_speed
 	state[&"last_reachable_path"] = last_reachable_path
-	state[&"was_alerted"] = _was_alerted
 
 	state[&"weapon_equiped"] = _weapon_third_person && _weapon_third_person.visible
 	state[&"nav_agent_target"] = nav_agent.target_position
@@ -368,7 +354,6 @@ func load_state(state: Dictionary) -> void:
 
 	move_speed = state.get(&"move_speed", move_speed)
 	last_reachable_path = state.get(&"last_reachable_path", Vector3.ZERO)
-	_was_alerted = state.get(&"was_alerted", false)
 
 	if _weapon_third_person:
 		_weapon_third_person.visible = state.get(&"weapon_equiped", false)
