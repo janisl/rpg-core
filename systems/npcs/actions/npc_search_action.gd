@@ -57,6 +57,7 @@ func load_state(state: Dictionary) -> void:
 
 func start() -> void:
 	npc.nav_agent.target_reached.connect(_on_reached_target)
+	_head = npc.head_turner
 
 	if _started:
 		return
@@ -68,7 +69,6 @@ func start() -> void:
 
 	npc.play_sound(npc.sounds.searching_sound)
 	npc.set_walking_speed()
-	_head = npc.head_turner
 	_head.active = true
 	_head.target_node = searching_look_ahead.get_path()
 
@@ -83,14 +83,14 @@ func stop() -> void:
 
 	searching_look_ahead_pivot.rotation_degrees.y = 0
 	_head.target_node = NodePath("")
+	_head.active = false
 
 	_started = false
 
 
 func physics_process(delta: float) -> void:
 	if not npc.has_valid_chase_target():
-		npc.end_combat()
-		given_up = true
+		_end_search()
 		return
 
 	_sight_detection_check()
