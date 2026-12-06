@@ -1,8 +1,6 @@
 class_name NpcInvestigateAction
 extends Node
 
-enum Result { RUNNING, FOUND, NOTHING }
-
 var _started: bool
 
 @onready var npc: Npc = $".."
@@ -30,10 +28,5 @@ func stop() -> void:
 	_started = false
 
 
-func physics_process(delta: float) -> Result:
+func physics_process(delta: float) -> void:
 	npc.move_npc_to_next_position(delta)
-
-	if npc.sight_detection.current_suspicion <= 0 and npc.hearing_detection.current_suspicion <= 0:
-		return Result.NOTHING
-	else:
-		return Result.RUNNING

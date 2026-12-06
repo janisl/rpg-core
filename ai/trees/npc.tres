@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://0cschx3wu4aj" path="res://ai/tasks/presentation/play_npc_sound.gd" id="7_1pv20"]
 [ext_resource type="Script" uid="uid://cp6sqd1c2wb3i" path="res://ai/tasks/idle.gd" id="7_sraln"]
 [ext_resource type="Script" uid="uid://86a7ivjc1t0" path="res://ai/tasks/detection/check_for_suspicious_noise.gd" id="7_u5yni"]
+[ext_resource type="Script" uid="uid://d3uta0jiu1qr3" path="res://ai/tasks/detection/check_for_no_suspicion.gd" id="8_5a506"]
 [ext_resource type="Script" uid="uid://uqfxpll31hlv" path="res://ai/tasks/detection/check_for_impact_noise.gd" id="9_8txrs"]
 
 [sub_resource type="BlackboardPlan" id="BlackboardPlan_lpdai"]
@@ -171,8 +172,8 @@ children = [SubResource("BTAction_llaco"), SubResource("BTSetVar_67ndc"), SubRes
 [sub_resource type="BTRepeatUntilSuccess" id="BTRepeatUntilSuccess_un25s"]
 children = [SubResource("BTSequence_o78uj")]
 
-[sub_resource type="BTParallel" id="BTParallel_rbxii"]
-children = [SubResource("BTAction_ft6dg"), SubResource("BTRepeatUntilSuccess_un25s")]
+[sub_resource type="BTAction" id="BTAction_qmw1r"]
+script = ExtResource("8_5a506")
 
 [sub_resource type="BBVariant" id="BBVariant_llaco"]
 type = 1
@@ -192,9 +193,18 @@ resource_name = "<null>"
 variable = &"awareness"
 value = SubResource("BBVariant_5a506")
 
+[sub_resource type="BTSequence" id="BTSequence_10nmm"]
+children = [SubResource("BTAction_qmw1r"), SubResource("BTSetVar_o78uj"), SubResource("BTSetVar_llaco")]
+
+[sub_resource type="BTRepeatUntilSuccess" id="BTRepeatUntilSuccess_wktu6"]
+children = [SubResource("BTSequence_10nmm")]
+
+[sub_resource type="BTParallel" id="BTParallel_rbxii"]
+children = [SubResource("BTAction_ft6dg"), SubResource("BTRepeatUntilSuccess_un25s"), SubResource("BTRepeatUntilSuccess_wktu6")]
+
 [sub_resource type="BTSequence" id="BTSequence_1pv20"]
 custom_name = "Investigating"
-children = [SubResource("BTCheckVar_u5yni"), SubResource("BTSetVar_5a506"), SubResource("BTAction_un25s"), SubResource("BTParallel_rbxii"), SubResource("BTSetVar_o78uj"), SubResource("BTSetVar_llaco")]
+children = [SubResource("BTCheckVar_u5yni"), SubResource("BTSetVar_5a506"), SubResource("BTAction_un25s"), SubResource("BTParallel_rbxii")]
 
 [sub_resource type="BTAction" id="BTAction_8txrs"]
 script = ExtResource("6_nsq48")
