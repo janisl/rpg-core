@@ -3,8 +3,9 @@ extends BTAction
 @export var target_var: StringName
 
 
-func _tick(_delta: float) -> Status:
+func _tick(delta: float) -> Status:
 	var npc := agent as Npc
+	npc.sight_detection.update_suspicion(delta, false)
 	if not npc.sight_detection.is_aggro_to_target():
 		return FAILURE
 
