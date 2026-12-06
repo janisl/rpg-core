@@ -74,6 +74,13 @@ func physics_process(delta: float) -> ChaseStatus:
 	if can_see_target:
 		npc.head_turner.active = true
 		_los_broken_timer.stop()
+
+		var distance_to_target := npc.global_position.distance_to(npc.chase_target.global_position)
+		var ranged_distance := _get_wieldable_range()
+		if ranged_distance > 0 and distance_to_target <= ranged_distance - target_ranged_distance_offset:
+			_current_chase_status = ChaseStatus.CAUGHT
+		elif distance_to_target <= target_melee_distance:
+			_current_chase_status = ChaseStatus.CAUGHT
 	else:
 		npc.head_turner.active = false
 		if _los_broken_timer.is_stopped() and _chase_wait_timer.is_stopped():
@@ -83,7 +90,7 @@ func physics_process(delta: float) -> ChaseStatus:
 
 	match _current_chase_status:
 		ChaseStatus.CHASING:
-			_running(delta, can_see_target)
+			_running(delta)
 
 		ChaseStatus.WAITING:
 			npc.stop_moving(delta)
@@ -92,7 +99,7 @@ func physics_process(delta: float) -> ChaseStatus:
 				npc.face_direction(npc.chase_target.global_position)
 
 			npc.set_navigation_target(npc.chase_target.global_position, Npc.TargetType.CHASE)
-			if npc.nav_agent.is_target_reachable() or can_see_target:
+			if npc.nav_agent.is_target_reachable():
 				_chase_wait_timer.stop()
 				_current_chase_status = ChaseStatus.CHASING
 
@@ -102,16 +109,8 @@ func physics_process(delta: float) -> ChaseStatus:
 	return _current_chase_status
 
 
-func _running(delta: float, can_see_target: bool) -> void:
+func _running(delta: float) -> void:
 	npc.set_navigation_target(npc.chase_target.global_position, Npc.TargetType.CHASE)
-	var distance_to_target := npc.global_position.distance_to(npc.chase_target.global_position)
-
-	if can_see_target:
-		var ranged_distance := _get_wieldable_range()
-		if ranged_distance > 0 and distance_to_target <= ranged_distance - target_ranged_distance_offset:
-			_current_chase_status = ChaseStatus.CAUGHT
-		elif distance_to_target <= target_melee_distance:
-			_current_chase_status = ChaseStatus.CAUGHT
 
 	if not npc.nav_agent.is_target_reachable():
 		_start_waiting()
