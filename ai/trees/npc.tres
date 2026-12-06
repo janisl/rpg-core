@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://djqk1qptepkbp" path="res://ai/tasks/investigating.gd" id="4_78wb1"]
 [ext_resource type="Script" uid="uid://p135klyo47rk" path="res://ai/tasks/alerted.gd" id="5_ft6dg"]
 [ext_resource type="Script" uid="uid://uwhem0oe84ai" path="res://ai/tasks/patrolling.gd" id="6_1l1bu"]
+[ext_resource type="Script" uid="uid://b6v7eoxuarjo2" path="res://ai/tasks/presentation/set_upper_body.gd" id="6_llaco"]
 [ext_resource type="Script" uid="uid://t78cpmydttxu" path="res://ai/tasks/detection/check_for_agro_target.gd" id="6_mywps"]
 [ext_resource type="Script" uid="uid://3hle1rja3d1" path="res://ai/tasks/detection/check_for_suspicious_sight_target.gd" id="6_nsq48"]
 [ext_resource type="Script" uid="uid://0cschx3wu4aj" path="res://ai/tasks/presentation/play_npc_sound.gd" id="7_1pv20"]
@@ -146,6 +147,10 @@ value = SubResource("BBVariant_1pv20")
 script = ExtResource("7_1pv20")
 sound = 3
 
+[sub_resource type="BTAction" id="BTAction_10nmm"]
+script = ExtResource("6_llaco")
+posture = 1
+
 [sub_resource type="BTAction" id="BTAction_ft6dg"]
 script = ExtResource("4_78wb1")
 
@@ -204,7 +209,7 @@ children = [SubResource("BTAction_ft6dg"), SubResource("BTRepeatUntilSuccess_un2
 
 [sub_resource type="BTSequence" id="BTSequence_1pv20"]
 custom_name = "Investigating"
-children = [SubResource("BTCheckVar_u5yni"), SubResource("BTSetVar_5a506"), SubResource("BTAction_un25s"), SubResource("BTParallel_rbxii")]
+children = [SubResource("BTCheckVar_u5yni"), SubResource("BTSetVar_5a506"), SubResource("BTAction_un25s"), SubResource("BTAction_10nmm"), SubResource("BTParallel_rbxii")]
 
 [sub_resource type="BTAction" id="BTAction_8txrs"]
 script = ExtResource("6_nsq48")
