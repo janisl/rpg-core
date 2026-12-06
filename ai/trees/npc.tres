@@ -7,7 +7,9 @@
 [ext_resource type="Script" uid="uid://djqk1qptepkbp" path="res://ai/tasks/investigating.gd" id="4_78wb1"]
 [ext_resource type="Script" uid="uid://p135klyo47rk" path="res://ai/tasks/alerted.gd" id="5_ft6dg"]
 [ext_resource type="Script" uid="uid://uwhem0oe84ai" path="res://ai/tasks/patrolling.gd" id="6_1l1bu"]
+[ext_resource type="Script" uid="uid://t78cpmydttxu" path="res://ai/tasks/detection/check_for_agro_target.gd" id="6_mywps"]
 [ext_resource type="Script" uid="uid://3hle1rja3d1" path="res://ai/tasks/detection/check_for_suspicious_sight_target.gd" id="6_nsq48"]
+[ext_resource type="Script" uid="uid://0cschx3wu4aj" path="res://ai/tasks/presentation/play_npc_sound.gd" id="7_1pv20"]
 [ext_resource type="Script" uid="uid://cp6sqd1c2wb3i" path="res://ai/tasks/idle.gd" id="7_sraln"]
 [ext_resource type="Script" uid="uid://86a7ivjc1t0" path="res://ai/tasks/detection/check_for_suspicious_noise.gd" id="7_u5yni"]
 [ext_resource type="Script" uid="uid://uqfxpll31hlv" path="res://ai/tasks/detection/check_for_impact_noise.gd" id="9_8txrs"]
@@ -139,8 +141,38 @@ resource_name = "2"
 variable = &"awareness"
 value = SubResource("BBVariant_1pv20")
 
+[sub_resource type="BTAction" id="BTAction_un25s"]
+script = ExtResource("7_1pv20")
+sound = 3
+
 [sub_resource type="BTAction" id="BTAction_ft6dg"]
 script = ExtResource("4_78wb1")
+
+[sub_resource type="BTAction" id="BTAction_llaco"]
+script = ExtResource("6_mywps")
+target_var = "chase_target"
+
+[sub_resource type="BBVariant" id="BBVariant_rbxii"]
+type = 1
+saved_value = false
+resource_name = "<null>"
+
+[sub_resource type="BTSetVar" id="BTSetVar_67ndc"]
+variable = &"need_to_check_investigate_target"
+value = SubResource("BBVariant_rbxii")
+
+[sub_resource type="BTAction" id="BTAction_o78uj"]
+script = ExtResource("7_1pv20")
+sound = 4
+
+[sub_resource type="BTSequence" id="BTSequence_o78uj"]
+children = [SubResource("BTAction_llaco"), SubResource("BTSetVar_67ndc"), SubResource("BTAction_o78uj")]
+
+[sub_resource type="BTRepeatUntilSuccess" id="BTRepeatUntilSuccess_un25s"]
+children = [SubResource("BTSequence_o78uj")]
+
+[sub_resource type="BTParallel" id="BTParallel_rbxii"]
+children = [SubResource("BTAction_ft6dg"), SubResource("BTRepeatUntilSuccess_un25s")]
 
 [sub_resource type="BBVariant" id="BBVariant_llaco"]
 type = 1
@@ -160,9 +192,9 @@ resource_name = "<null>"
 variable = &"awareness"
 value = SubResource("BBVariant_5a506")
 
-[sub_resource type="BTDynamicSequence" id="BTDynamicSequence_nsq48"]
+[sub_resource type="BTSequence" id="BTSequence_1pv20"]
 custom_name = "Investigating"
-children = [SubResource("BTCheckVar_u5yni"), SubResource("BTSetVar_5a506"), SubResource("BTAction_ft6dg"), SubResource("BTSetVar_o78uj"), SubResource("BTSetVar_llaco")]
+children = [SubResource("BTCheckVar_u5yni"), SubResource("BTSetVar_5a506"), SubResource("BTAction_un25s"), SubResource("BTParallel_rbxii"), SubResource("BTSetVar_o78uj"), SubResource("BTSetVar_llaco")]
 
 [sub_resource type="BTAction" id="BTAction_8txrs"]
 script = ExtResource("6_nsq48")
@@ -192,6 +224,10 @@ resource_name = "1"
 variable = &"awareness"
 value = SubResource("BBVariant_khe27")
 
+[sub_resource type="BTAction" id="BTAction_rbxii"]
+script = ExtResource("7_1pv20")
+sound = 1
+
 [sub_resource type="BTAction" id="BTAction_sraln"]
 script = ExtResource("5_ft6dg")
 
@@ -213,9 +249,13 @@ resource_name = "<null>"
 variable = &"awareness"
 value = SubResource("BBVariant_mywps")
 
-[sub_resource type="BTDynamicSequence" id="BTDynamicSequence_u5yni"]
+[sub_resource type="BTAction" id="BTAction_67ndc"]
+script = ExtResource("7_1pv20")
+sound = 2
+
+[sub_resource type="BTSequence" id="BTSequence_5a506"]
 custom_name = "Alerted"
-children = [SubResource("BTCheckVar_mywps"), SubResource("BTSetVar_nsq48"), SubResource("BTAction_sraln"), SubResource("BTSetVar_8txrs"), SubResource("BTSetVar_1pv20")]
+children = [SubResource("BTCheckVar_mywps"), SubResource("BTSetVar_nsq48"), SubResource("BTAction_rbxii"), SubResource("BTAction_sraln"), SubResource("BTSetVar_8txrs"), SubResource("BTSetVar_1pv20"), SubResource("BTAction_67ndc")]
 
 [sub_resource type="BTAction" id="BTAction_5a506"]
 script = ExtResource("9_8txrs")
@@ -241,7 +281,7 @@ children = [SubResource("BTCheckAgentProperty_sraln"), SubResource("BTAction_khe
 script = ExtResource("7_sraln")
 
 [sub_resource type="BTDynamicSelector" id="BTDynamicSelector_1pv20"]
-children = [SubResource("BTDynamicSequence_nsq48"), SubResource("BTAction_8txrs"), SubResource("BTAction_1pv20"), SubResource("BTDynamicSequence_u5yni"), SubResource("BTAction_5a506"), SubResource("BTSequence_nsq48"), SubResource("BTAction_nsq48")]
+children = [SubResource("BTSequence_1pv20"), SubResource("BTAction_8txrs"), SubResource("BTAction_1pv20"), SubResource("BTSequence_5a506"), SubResource("BTAction_5a506"), SubResource("BTSequence_nsq48"), SubResource("BTAction_nsq48")]
 
 [sub_resource type="BTParallel" id="BTParallel_5a506"]
 custom_name = "Peacefull"

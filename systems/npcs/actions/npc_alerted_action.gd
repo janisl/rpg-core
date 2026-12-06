@@ -40,7 +40,6 @@ func start() -> void:
 	_started = true
 	has_given_up = false
 	_shock_timer.start()
-	npc.play_sound(npc.sounds.alerted_sound)
 
 
 func stop() -> void:
@@ -68,7 +67,6 @@ func _start_moving() -> void:
 
 func _give_up() -> void:
 	has_given_up = true
-	npc.play_sound(npc.sounds.must_have_been_the_wind_sound)
 
 
 func _create_timer(wait_time: float, call_on_timeout: Callable) -> Timer:
