@@ -7,7 +7,6 @@ extends Node
 
 @export var reacquire_time := 0.5
 @export var head_target_rotation_angle := 60.0
-@export var reset_suspicion_when_search_ends := true
 @export var wait_at_first_point := 5.0
 @export var end_search_after_second_point := 3.0
 @export var end_search_if_stuck_for := 10.0
@@ -148,11 +147,8 @@ func _start_chasing() -> void:
 
 func _end_search() -> void:
 	npc.play_sound(npc.sounds.end_search_sound)
-	if reset_suspicion_when_search_ends:
-		if npc.hearing_detection:
-			npc.hearing_detection.reset()
-		if npc.sight_detection:
-			npc.sight_detection.reset()
+	npc.hearing_detection.reset()
+	npc.sight_detection.reset()
 	npc.end_combat()
 	given_up = true
 

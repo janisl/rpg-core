@@ -94,14 +94,11 @@ script = ExtResource("1_2b0tu")
 [sub_resource type="BTSequence" id="BTSequence_387kw"]
 children = [SubResource("BTAction_387kw"), SubResource("BTAction_so0uu")]
 
-[sub_resource type="BTAction" id="BTAction_u5yni"]
-script = ExtResource("3_khe27")
-
 [sub_resource type="BTAction" id="BTAction_1l1bu"]
 script = ExtResource("3_387kw")
 
 [sub_resource type="BTParallel" id="BTParallel_8txrs"]
-children = [SubResource("BTAction_u5yni"), SubResource("BTAction_1l1bu")]
+children = [SubResource("BTAction_1l1bu")]
 
 [sub_resource type="BBVariant" id="BBVariant_67ndc"]
 type = 2
