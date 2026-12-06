@@ -16,11 +16,6 @@
 [ext_resource type="Script" uid="uid://uqfxpll31hlv" path="res://ai/tasks/detection/check_for_impact_noise.gd" id="9_8txrs"]
 
 [sub_resource type="BlackboardPlan" id="BlackboardPlan_lpdai"]
-var/awareness/name = &"awareness"
-var/awareness/type = 2
-var/awareness/value = 0
-var/awareness/hint = 0
-var/awareness/hint_string = ""
 var/chase_target/name = &"chase_target"
 var/chase_target/type = 24
 var/chase_target/hint = 0
@@ -75,15 +70,6 @@ variable = &"chase_target"
 check_type = 5
 value = SubResource("BBVariant_o78uj")
 
-[sub_resource type="BBVariant" id="BBVariant_un25s"]
-type = 2
-saved_value = 3
-resource_name = "3"
-
-[sub_resource type="BTSetVar" id="BTSetVar_rbxii"]
-variable = &"awareness"
-value = SubResource("BBVariant_un25s")
-
 [sub_resource type="BTAction" id="BTAction_387kw"]
 script = ExtResource("1_so0uu")
 
@@ -99,24 +85,12 @@ script = ExtResource("3_387kw")
 [sub_resource type="BTParallel" id="BTParallel_8txrs"]
 children = [SubResource("BTAction_1l1bu")]
 
-[sub_resource type="BBVariant" id="BBVariant_67ndc"]
-type = 2
-saved_value = 0
-resource_name = "<null>"
-
-[sub_resource type="BTSetVar" id="BTSetVar_qmw1r"]
-variable = &"awareness"
-value = SubResource("BBVariant_67ndc")
-
-[sub_resource type="BTAlwaysFail" id="BTAlwaysFail_10nmm"]
-children = [SubResource("BTSetVar_qmw1r")]
-
 [sub_resource type="BTSelector" id="BTSelector_sraln"]
-children = [SubResource("BTSequence_387kw"), SubResource("BTParallel_8txrs"), SubResource("BTAlwaysFail_10nmm")]
+children = [SubResource("BTSequence_387kw"), SubResource("BTParallel_8txrs")]
 
 [sub_resource type="BTDynamicSequence" id="BTDynamicSequence_khe27"]
 custom_name = "InCombat"
-children = [SubResource("BTCheckVar_khe27"), SubResource("BTSetVar_rbxii"), SubResource("BTSelector_sraln")]
+children = [SubResource("BTCheckVar_khe27"), SubResource("BTSelector_sraln")]
 
 [sub_resource type="BBVariant" id="BBVariant_nsq48"]
 type = 1
@@ -126,15 +100,6 @@ resource_name = "true"
 [sub_resource type="BTCheckVar" id="BTCheckVar_u5yni"]
 variable = &"need_to_check_investigate_target"
 value = SubResource("BBVariant_nsq48")
-
-[sub_resource type="BBVariant" id="BBVariant_1pv20"]
-type = 2
-saved_value = 2
-resource_name = "2"
-
-[sub_resource type="BTSetVar" id="BTSetVar_5a506"]
-variable = &"awareness"
-value = SubResource("BBVariant_1pv20")
 
 [sub_resource type="BTAction" id="BTAction_un25s"]
 script = ExtResource("7_1pv20")
@@ -182,17 +147,8 @@ resource_name = "<null>"
 variable = &"need_to_check_investigate_target"
 value = SubResource("BBVariant_llaco")
 
-[sub_resource type="BBVariant" id="BBVariant_5a506"]
-type = 2
-saved_value = 0
-resource_name = "<null>"
-
-[sub_resource type="BTSetVar" id="BTSetVar_llaco"]
-variable = &"awareness"
-value = SubResource("BBVariant_5a506")
-
 [sub_resource type="BTSequence" id="BTSequence_10nmm"]
-children = [SubResource("BTAction_qmw1r"), SubResource("BTSetVar_o78uj"), SubResource("BTSetVar_llaco")]
+children = [SubResource("BTAction_qmw1r"), SubResource("BTSetVar_o78uj")]
 
 [sub_resource type="BTRepeatUntilSuccess" id="BTRepeatUntilSuccess_wktu6"]
 children = [SubResource("BTSequence_10nmm")]
@@ -202,7 +158,7 @@ children = [SubResource("BTAction_ft6dg"), SubResource("BTRepeatUntilSuccess_un2
 
 [sub_resource type="BTSequence" id="BTSequence_1pv20"]
 custom_name = "Investigating"
-children = [SubResource("BTCheckVar_u5yni"), SubResource("BTSetVar_5a506"), SubResource("BTAction_un25s"), SubResource("BTAction_10nmm"), SubResource("BTParallel_rbxii")]
+children = [SubResource("BTCheckVar_u5yni"), SubResource("BTAction_un25s"), SubResource("BTAction_10nmm"), SubResource("BTParallel_rbxii")]
 
 [sub_resource type="BTAction" id="BTAction_8txrs"]
 script = ExtResource("6_nsq48")
@@ -223,15 +179,6 @@ resource_name = "true"
 variable = &"need_to_check_alert_target"
 value = SubResource("BBVariant_8txrs")
 
-[sub_resource type="BBVariant" id="BBVariant_khe27"]
-type = 2
-saved_value = 1
-resource_name = "1"
-
-[sub_resource type="BTSetVar" id="BTSetVar_nsq48"]
-variable = &"awareness"
-value = SubResource("BBVariant_khe27")
-
 [sub_resource type="BTAction" id="BTAction_rbxii"]
 script = ExtResource("7_1pv20")
 sound = 1
@@ -248,22 +195,13 @@ resource_name = "<null>"
 variable = &"need_to_check_alert_target"
 value = SubResource("BBVariant_u5yni")
 
-[sub_resource type="BBVariant" id="BBVariant_mywps"]
-type = 2
-saved_value = 0
-resource_name = "<null>"
-
-[sub_resource type="BTSetVar" id="BTSetVar_1pv20"]
-variable = &"awareness"
-value = SubResource("BBVariant_mywps")
-
 [sub_resource type="BTAction" id="BTAction_67ndc"]
 script = ExtResource("7_1pv20")
 sound = 2
 
 [sub_resource type="BTSequence" id="BTSequence_5a506"]
 custom_name = "Alerted"
-children = [SubResource("BTCheckVar_mywps"), SubResource("BTSetVar_nsq48"), SubResource("BTAction_rbxii"), SubResource("BTAction_sraln"), SubResource("BTSetVar_8txrs"), SubResource("BTSetVar_1pv20"), SubResource("BTAction_67ndc")]
+children = [SubResource("BTCheckVar_mywps"), SubResource("BTAction_rbxii"), SubResource("BTAction_sraln"), SubResource("BTSetVar_8txrs"), SubResource("BTAction_67ndc")]
 
 [sub_resource type="BTAction" id="BTAction_5a506"]
 script = ExtResource("9_8txrs")
