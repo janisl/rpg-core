@@ -287,10 +287,6 @@ func start_chasing(target: Actor) -> void:
 	play_sound(sounds.start_chase_sound)
 
 
-func end_combat() -> void:
-	chase_target = null
-
-
 func remember_lost_target() -> void:
 	last_known_target_point = last_reachable_path
 	need_to_check_last_known_target_point = true

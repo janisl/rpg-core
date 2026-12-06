@@ -146,10 +146,6 @@ func _start_chasing() -> void:
 
 
 func _end_search() -> void:
-	npc.play_sound(npc.sounds.end_search_sound)
-	npc.hearing_detection.reset()
-	npc.sight_detection.reset()
-	npc.end_combat()
 	given_up = true
 
 
