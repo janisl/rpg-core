@@ -52,11 +52,13 @@ func _unhandled_input(event: InputEvent) -> void:
 func show_main_menu() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	main_menu.show()
+	player_hud.hide()
 
 
 func hide_main_menu() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	main_menu.hide()
+	player_hud.show()
 
 
 func show_in_game_screen(scene: PackedScene, needs_mouse: bool = true) -> Control:
