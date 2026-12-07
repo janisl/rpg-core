@@ -60,7 +60,7 @@ func update_quest() -> void:
 			has_been_triggered = true
 
 
-func _on_body_entered(body: Node3D) -> void:
+func _on_body_entered(body: Node) -> void:
 	if body.is_in_group("player"):
 		update_quest()
 
