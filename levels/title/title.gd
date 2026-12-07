@@ -1,7 +1,8 @@
-extends Node3D
+extends Level
 
 
 func _ready() -> void:
+	super()
 	UserInterface.show_main_menu()
 
 

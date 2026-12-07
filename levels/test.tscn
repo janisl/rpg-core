@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d1m2ngmuqlqgn"]
 
 [ext_resource type="Script" uid="uid://km8g6alxc0f1" path="res://systems/levels/level.gd" id="1_8a51t"]
+[ext_resource type="AudioStream" uid="uid://cdvfgce0yf224" path="res://assets/music/arctsound-cinematic-intro-645399.mp3" id="2_2grjb"]
 [ext_resource type="MeshLibrary" uid="uid://cno5c1t746t5n" path="res://assets/gridmaps/prototype/prototype.meshlib" id="2_8m07d"]
 [ext_resource type="PackedScene" uid="uid://dh5ri0p4xtaey" path="res://assets/interactables/lever.tscn" id="6_u45fp"]
 [ext_resource type="Script" uid="uid://bwlxff3xp451k" path="res://systems/levels/world_property_setter.gd" id="7_2grjb"]
@@ -27,6 +28,7 @@ size = Vector3(1, 2, 1)
 [node name="Test" type="Node3D" unique_id=867766289 node_paths=PackedStringArray("connectors")]
 script = ExtResource("1_8a51t")
 connectors = [NodePath("LevelTransitions/FromTest2"), NodePath("LevelTransitions/FromTestCombat"), NodePath("LevelTransitions/FromTestInteractables")]
+music = ExtResource("2_2grjb")
 
 [node name="GridMap" type="GridMap" parent="." unique_id=1836350915]
 mesh_library = ExtResource("2_8m07d")
