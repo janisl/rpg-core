@@ -61,6 +61,11 @@ var/last_known_target_point/type = 9
 var/last_known_target_point/value = Vector3(0, 0, 0)
 var/last_known_target_point/hint = 0
 var/last_known_target_point/hint_string = ""
+var/chase_started/name = &"chase_started"
+var/chase_started/type = 1
+var/chase_started/value = false
+var/chase_started/hint = 0
+var/chase_started/hint_string = ""
 
 [sub_resource type="BBVariant" id="BBVariant_o78uj"]
 saved_value = null
@@ -70,6 +75,38 @@ resource_name = "<null>"
 variable = &"chase_target"
 check_type = 5
 value = SubResource("BBVariant_o78uj")
+
+[sub_resource type="BBVariant" id="BBVariant_67ndc"]
+type = 1
+saved_value = false
+resource_name = "<null>"
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_qmw1r"]
+variable = &"chase_started"
+value = SubResource("BBVariant_67ndc")
+
+[sub_resource type="BBVariant" id="BBVariant_10nmm"]
+type = 1
+saved_value = true
+resource_name = "true"
+
+[sub_resource type="BTSetVar" id="BTSetVar_wktu6"]
+variable = &"chase_started"
+value = SubResource("BBVariant_10nmm")
+
+[sub_resource type="BTAction" id="BTAction_o78uj"]
+script = ExtResource("7_1pv20")
+sound = 4
+
+[sub_resource type="BTAction" id="BTAction_jkm0k"]
+script = ExtResource("6_llaco")
+posture = 1
+
+[sub_resource type="BTSequence" id="BTSequence_jkm0k"]
+children = [SubResource("BTCheckVar_qmw1r"), SubResource("BTSetVar_wktu6"), SubResource("BTAction_o78uj"), SubResource("BTAction_jkm0k")]
+
+[sub_resource type="BTAlwaysSucceed" id="BTAlwaysSucceed_yge1u"]
+children = [SubResource("BTSequence_jkm0k")]
 
 [sub_resource type="BTAction" id="BTAction_387kw"]
 script = ExtResource("1_so0uu")
@@ -92,22 +129,32 @@ sound = 8
 
 [sub_resource type="BBVariant" id="BBVariant_un25s"]
 saved_value = null
+resource_name = "<null>"
 
 [sub_resource type="BTSetVar" id="BTSetVar_rbxii"]
 variable = &"chase_target"
 value = SubResource("BBVariant_un25s")
 
+[sub_resource type="BBVariant" id="BBVariant_peovs"]
+type = 1
+saved_value = false
+resource_name = "<null>"
+
+[sub_resource type="BTSetVar" id="BTSetVar_sd5tc"]
+variable = &"chase_started"
+value = SubResource("BBVariant_peovs")
+
 [sub_resource type="BTFail" id="BTFail_llaco"]
 
 [sub_resource type="BTSequence" id="BTSequence_toeif"]
-children = [SubResource("BTAction_wktu6"), SubResource("BTAction_toeif"), SubResource("BTSetVar_rbxii"), SubResource("BTFail_llaco")]
+children = [SubResource("BTAction_wktu6"), SubResource("BTAction_toeif"), SubResource("BTSetVar_rbxii"), SubResource("BTSetVar_sd5tc"), SubResource("BTFail_llaco")]
 
 [sub_resource type="BTSelector" id="BTSelector_sraln"]
 children = [SubResource("BTSequence_387kw"), SubResource("BTAction_1l1bu"), SubResource("BTSequence_toeif")]
 
 [sub_resource type="BTSequence" id="BTSequence_llaco"]
 custom_name = "InCombat"
-children = [SubResource("BTCheckVar_khe27"), SubResource("BTSelector_sraln")]
+children = [SubResource("BTCheckVar_khe27"), SubResource("BTAlwaysSucceed_yge1u"), SubResource("BTSelector_sraln")]
 
 [sub_resource type="BBVariant" id="BBVariant_nsq48"]
 type = 1
@@ -142,12 +189,8 @@ resource_name = "<null>"
 variable = &"need_to_check_investigate_target"
 value = SubResource("BBVariant_rbxii")
 
-[sub_resource type="BTAction" id="BTAction_o78uj"]
-script = ExtResource("7_1pv20")
-sound = 4
-
 [sub_resource type="BTSequence" id="BTSequence_o78uj"]
-children = [SubResource("BTAction_llaco"), SubResource("BTSetVar_67ndc"), SubResource("BTAction_o78uj")]
+children = [SubResource("BTAction_llaco"), SubResource("BTSetVar_67ndc")]
 
 [sub_resource type="BTRepeatUntilSuccess" id="BTRepeatUntilSuccess_un25s"]
 children = [SubResource("BTSequence_o78uj")]

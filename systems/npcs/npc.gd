@@ -284,7 +284,6 @@ func notify_alerted(pos: Vector3) -> void:
 
 func start_chasing(target: Actor) -> void:
 	chase_target = target
-	play_sound(sounds.start_chase_sound)
 
 
 func remember_lost_target() -> void:

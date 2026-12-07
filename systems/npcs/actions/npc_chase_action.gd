@@ -55,7 +55,6 @@ func start() -> void:
 		return
 
 	npc.set_running_speed()
-	npc.set_upper_body_raised_weapon()
 	_current_chase_status = ChaseStatus.CHASING
 	npc.head_turner.target_node = npc.chase_target.get_path()
 
