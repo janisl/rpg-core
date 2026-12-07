@@ -23,7 +23,6 @@ var _offset_height : float
 
 func _ready() -> void:
 	_offset_height = player.standing_camera_height
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	add_to_group("persist_component")
 
 

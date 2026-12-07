@@ -13,6 +13,7 @@ var _current_screen_needs_mouse: bool
 
 
 func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	EventBus.player_spawned.connect(_on_player_spawned)
 	EventBus.quest_started.connect(_on_quest_started)
 	EventBus.quest_updated.connect(_on_quest_updated)
