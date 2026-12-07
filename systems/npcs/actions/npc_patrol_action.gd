@@ -40,7 +40,6 @@ func start() -> void:
 		return
 	_started = true
 	assert(npc.patrol_path, "Entered patrol state without patrol path")
-	npc.set_upper_body_neutral()
 	_resume_patrolling()
 
 
@@ -50,24 +49,11 @@ func stop() -> void:
 
 
 func physics_process(delta: float) -> void:
-	var bumped_target := npc.patrol_action.check_for_bumping_into_hostile()
-	if bumped_target:
-		npc.start_chasing(bumped_target)
-		return
-
 	match _current_travel_status:
 		TravelStatus.WAITING:
 			npc.stop_moving(delta)
 		TravelStatus.RUNNING:
 			_running(delta)
-
-
-func check_for_bumping_into_hostile() -> Actor:
-	for i in npc.get_slide_collision_count():
-		var collider := npc.get_slide_collision(i).get_collider()
-		if npc.is_hostile_towards(collider):
-			return collider
-	return null
 
 
 func _running(delta: float) -> void:

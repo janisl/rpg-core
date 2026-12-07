@@ -55,11 +55,6 @@ var alert_target: Vector3:
 		return behavior.blackboard.get_var(&"alert_target", Vector3.ZERO)
 	set(value):
 		behavior.blackboard.set_var(&"alert_target", value)
-var need_to_check_investigate_target: bool:
-	get:
-		return behavior.blackboard.get_var(&"need_to_check_investigate_target", false)
-	set(value):
-		behavior.blackboard.set_var(&"need_to_check_investigate_target", value)
 var investigate_target: Vector3:
 	get:
 		return behavior.blackboard.get_var(&"investigate_target", Vector3.ZERO)
@@ -117,7 +112,6 @@ var _attention_marker: AttentionMarker
 @onready var audio: AudioStreamPlayer3D = $Audio
 
 @onready var behavior: BTPlayer = $Behavior
-@onready var idle_action: NpcIdleAction = $IdleAction
 @onready var patrol_action: NpcPatrolAction = $PatrolAction
 @onready var chase_action: NpcChaseAction = $ChaseAction
 @onready var attack_action: NpcAttackAction = $AttackAction

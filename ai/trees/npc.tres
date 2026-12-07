@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://86a7ivjc1t0" path="res://ai/tasks/detection/check_for_suspicious_noise.gd" id="7_u5yni"]
 [ext_resource type="Script" uid="uid://d3uta0jiu1qr3" path="res://ai/tasks/detection/check_for_no_suspicion.gd" id="8_5a506"]
 [ext_resource type="Script" uid="uid://uqfxpll31hlv" path="res://ai/tasks/detection/check_for_impact_noise.gd" id="9_8txrs"]
+[ext_resource type="Script" uid="uid://dyeca47jwxg68" path="res://ai/tasks/detection/check_for_bumping_into_hostile.gd" id="14_o78uj"]
 
 [sub_resource type="BlackboardPlan" id="BlackboardPlan_lpdai"]
 var/chase_target/name = &"chase_target"
@@ -268,6 +269,9 @@ script = ExtResource("9_8txrs")
 target_var = "alert_target"
 need_to_check_var = "need_to_check_alert_target"
 
+[sub_resource type="BTAction" id="BTAction_yge1u"]
+script = ExtResource("6_llaco")
+
 [sub_resource type="BBVariant" id="BBVariant_1l1bu"]
 saved_value = null
 resource_name = "<null>"
@@ -277,19 +281,36 @@ property = &"patrol_path"
 check_type = 5
 value = SubResource("BBVariant_1l1bu")
 
+[sub_resource type="BTAction" id="BTAction_peovs"]
+script = ExtResource("14_o78uj")
+target_var = "chase_target"
+
+[sub_resource type="BTRepeatUntilSuccess" id="BTRepeatUntilSuccess_sd5tc"]
+children = [SubResource("BTAction_peovs")]
+
 [sub_resource type="BTAction" id="BTAction_khe27"]
 script = ExtResource("6_1l1bu")
 
+[sub_resource type="BTParallel" id="BTParallel_1n8sg"]
+children = [SubResource("BTRepeatUntilSuccess_sd5tc"), SubResource("BTAction_khe27")]
+
 [sub_resource type="BTSequence" id="BTSequence_nsq48"]
 custom_name = "Patrolling"
-children = [SubResource("BTCheckAgentProperty_sraln"), SubResource("BTAction_khe27")]
+children = [SubResource("BTCheckAgentProperty_sraln"), SubResource("BTParallel_1n8sg")]
 
 [sub_resource type="BTAction" id="BTAction_nsq48"]
 script = ExtResource("7_sraln")
 
+[sub_resource type="BTSelector" id="BTSelector_peovs"]
+children = [SubResource("BTSequence_nsq48"), SubResource("BTAction_nsq48")]
+
+[sub_resource type="BTSequence" id="BTSequence_sd5tc"]
+custom_name = "Idle"
+children = [SubResource("BTAction_yge1u"), SubResource("BTSelector_peovs")]
+
 [sub_resource type="BTDynamicSelector" id="BTDynamicSelector_sraln"]
 custom_name = "Root"
-children = [SubResource("BTSequence_llaco"), SubResource("BTSequence_1pv20"), SubResource("BTAction_8txrs"), SubResource("BTAction_1pv20"), SubResource("BTSequence_5a506"), SubResource("BTAction_5a506"), SubResource("BTSequence_nsq48"), SubResource("BTAction_nsq48")]
+children = [SubResource("BTSequence_llaco"), SubResource("BTSequence_1pv20"), SubResource("BTAction_8txrs"), SubResource("BTAction_1pv20"), SubResource("BTSequence_5a506"), SubResource("BTAction_5a506"), SubResource("BTSequence_sd5tc")]
 
 [resource]
 blackboard_plan = SubResource("BlackboardPlan_lpdai")
