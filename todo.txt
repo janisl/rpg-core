@@ -9,6 +9,10 @@ NPCs
 - wandering
 - shops
 - cutscenes
+- step climbing
+- air movement
+- silent takedowns
+- movement speed affects visibility
 
 Environment
 - hit boxes
@@ -21,3 +25,27 @@ Systems
 Weapons
 - knockback
 - no sprint while aiming
+
+ui/external_inventory/external_iventory.gd
+● 28 [inventory] The container transfer screen lets the currently wielded stack be moved into a container while it stays equipped, and Inventory.add_stack stores a deep copy, so the item is duplicated and the weapon keeps working from an orphaned stack.
+ui/user_interface.gd
+● 85 [save-load] show_game_over() calls game_over_screen.show() instead of show_screen(), so the tree is not paused and _unhandled_input does not block Esc; a save made while dead restores is_alive=false without re-running death handling.
+● 88 [dialogue] show_dialogue() does not disable player input or guard against an already-open balloon, and it bypasses the in-game-screen framework, so balloons stack and the player can keep moving and open other screens during dialogue.
+systems/objects/interactables/loot_container.gd
+● 36 [save-load] _handle_inventory/_handle_respawning are call_deferred from _ready, so they run after LevelManager's synchronous load_state pass; _handle_inventory() then calls inventory.clear() and re-rolls the loot, discarding the saved contents.
+systems/levels/level_manager.gd
+● 127 [save-load] _process_loading_level() only handles THREAD_LOAD_LOADED and otherwise just emits progress, so any load that fails or is invalidated leaves is_loading true forever with no error path and no load_level_finished.
+actors/player/player_sitting_handler.gd
+● 177 [movement] _move_to_nearby_location() uses is_navigation_finished() as a reachability test, but that only reports the agent is already within target_desired_distance (1.0 m) of the target, so no candidate can ever pass.
+systems/interaction/components/lock_interaction.gd
+● 25 [interaction] start_hold_check() calls _check_for_item(), which removes a discard_after_use key immediately; the hold-complete path then calls interact(), which re-checks the inventory, fails to find the key and leaves the door locked.
+systems/settings/settings_manager.gd
+● 23 [settings] _read_settings() unconditionally ResourceLoader.load()s user://setttings.tres, so a fresh profile without that file produces three engine errors before the defaults fallback applies.
+systems/inventory/inventory.gd
+● 88 [inventory] get_available_amount() returns on the first matching stack and remove_item() returns after processing only the first matching stack, which is wrong for the four non-stackable weapon items that legitimately occupy several stacks.
+project.godot
+● 14 [project-setup] run/main_scene still points at levels/test.tscn even though levels/title/title.tscn (added Nov 26 in 04f5090) is the scene that shows the main menu, and nothing else loads it at startup.
+
+Worth knowing, outside the findings
+- Pre-existing, not from November: player.gd:302 calls travel("Death") but the shared animation tree's state is named Dead, so the player death animation errors out. Left out of the findings since it predates the window.
+- Logs and the sandbox copy are under /tmp/rpg-review-out and /tmp/rpg-review-proj if you want the evidence; rm -rf both when done. The review subagent ran on GLM 5.4, and I made no changes to your code — say the word and I'll fix the top items, starting with the died signal arity, since that one silently breaks both loot and quest progression.
