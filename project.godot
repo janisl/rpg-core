@@ -28,6 +28,7 @@ QuestManager="*uid://ddn3y47vtmjpu"
 DialogueManager="*uid://c3rodes2l3gxb"
 EffectsManager="*uid://xaq71ee0rvh2"
 LevelManager="*uid://ero0l8bg86td"
+GameManager="*uid://evqkcb6vtw01"
 UserInterface="*uid://6ygkwtxr8bbo"
 DevTools="*uid://bf0htswuay7cy"
 

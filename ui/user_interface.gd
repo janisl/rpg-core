@@ -53,6 +53,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func show_main_menu() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	GameManager.game_state = GameManager.GameState.TITLE
 	main_menu.show()
 	player_hud.hide()
 
@@ -87,6 +88,7 @@ func close_in_game_screen() -> void:
 
 func show_game_over() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	GameManager.game_state = GameManager.GameState.DEAD
 	game_over_screen.show()
 
 

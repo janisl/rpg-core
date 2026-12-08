@@ -53,6 +53,9 @@ func load_game(slot: String) -> void:
 
 
 func save_game(slot: String, screenshot_image: Image) -> void:
+	if not GameManager.can_save():
+		return
+
 	_save_to_temp(screenshot_image)
 	_copy_slot(TEMP_SLOT, slot)
 

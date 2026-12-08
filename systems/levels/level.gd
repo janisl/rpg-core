@@ -11,6 +11,7 @@ func _ready() -> void:
 		EventBus.load_level_finished.connect(_on_load_level_finished)
 	else:
 		_on_load_level_finished()
+	GameManager.game_state = GameManager.GameState.LEVEL
 
 
 func move_player_to_connector(player: Player, connector_name: String) -> void:
