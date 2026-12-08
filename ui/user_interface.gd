@@ -45,6 +45,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			in_game_screen.hide_screen()
 		elif in_game_menu.visible:
 			in_game_menu.hide_screen()
+		elif game_over_screen.visible:
+			game_over_screen.esc_pressed()
 		else:
 			in_game_menu.show_screen()
 

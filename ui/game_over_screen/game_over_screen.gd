@@ -4,11 +4,8 @@ extends Control
 @onready var main_screen: Control = $MainScreen
 @onready var load_game_screen: LoadGameScreen = $LoadGameScreen
 
-var _screen_image: Image
-
 
 func show_screen() -> void:
-	_screen_image = get_viewport().get_texture().get_image()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	get_tree().paused = true
 	main_screen.show()
@@ -20,6 +17,11 @@ func hide_screen() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	get_tree().paused = false
 	hide()
+
+
+func esc_pressed() -> void:
+	if load_game_screen.visible:
+		_on_load_game_screen_back_pressed()
 
 
 func _on_load_game_button_pressed() -> void:
