@@ -11,14 +11,31 @@ extends AudioStreamPlayer3D
 @export var sound_reduction_divisor := 2.0
 @export var footstep_noise_duration := 0.5
 
+var _last_result: Dictionary
+var _parent_rid: RID
+
+
+func _ready() -> void:
+	_parent_rid = get_parent().get_rid()
+
 
 func play_footstep(volume: float, speed: float) -> void:
-	_play_sound(generic_footstep_profile, volume, 1.0)
-	_spawn_footstep_noise(speed)
+	_play_interaction(volume, 1.0, speed, footstep_material_library, generic_footstep_profile)
 
 
 func play_landing(volume: float, pitch: float, speed: float) -> void:
-	_play_sound(generic_landing_profile, volume, pitch)
+	_play_interaction(volume, pitch, speed, landing_material_library, generic_landing_profile)
+
+
+func _play_interaction(volume: float, pitch: float, speed: float, material_library: FootstepMaterialLibrary, fallback_profile: AudioStreamRandomizer) -> void:
+	var query := PhysicsRayQueryParameters3D.create(global_position, global_position + Vector3(0, -1, 0))
+	query.exclude = [ _parent_rid ]
+	var result := get_world_3d().direct_space_state.intersect_ray(query)
+	if not result:
+		return
+	_last_result = result
+
+	_play_sound(fallback_profile, volume, pitch)
 	_spawn_footstep_noise(speed)
 
 
