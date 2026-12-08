@@ -35,8 +35,101 @@ func _play_interaction(volume: float, pitch: float, speed: float, material_libra
 		return
 	_last_result = result
 
+	if _play_by_material(result.collider, material_library, volume, pitch, speed):
+		return
+
 	_play_sound(fallback_profile, volume, pitch)
 	_spawn_footstep_noise(speed)
+
+
+func _play_by_material(collider: Node3D, material_library: FootstepMaterialLibrary, volume: float, pitch: float, speed:float) -> bool:
+	if not material_library:
+		return false
+	var material: Material = _get_surface_material(collider)
+	if not material:
+		return false
+	var profile: AudioStreamRandomizer = material_library.get_footstep_profile_by_material(material)
+	var sound_multiplier: float = material_library.get_sound_multiplier_by_material(material)
+	if not profile:
+		return false
+	_play_sound(profile, volume, pitch)
+	_spawn_footstep_noise(speed * sound_multiplier)
+	return true
+
+
+func _get_surface_material(collider: Node3D) -> Material:
+	var mesh_instance: MeshInstance3D
+	var meshes: Array = []
+	if collider is CSGShape3D:
+		if collider is CSGCombiner3D:
+			if collider.material_override:
+				return collider.material_override
+			meshes = collider.get_meshes()
+		else:
+			return collider.material
+	elif collider is StaticBody3D or collider is RigidBody3D:
+		if collider.get_parent() is MeshInstance3D:
+			mesh_instance = collider.get_parent()
+		else:
+			meshes = collider.find_children("", "MeshInstance3D")
+
+	if meshes:
+		for m: MeshInstance3D in meshes:
+			var mat := _get_mesh_material(m)
+			if mat:
+				return mat
+
+	if mesh_instance:
+		return _get_mesh_material(mesh_instance)
+	return null
+
+
+func _get_mesh_material(mesh_instance: MeshInstance3D) -> Material:
+	var mesh := mesh_instance.mesh
+	if mesh.get_surface_count() == 0:
+		return null
+	if mesh.get_surface_count() == 1:
+		return mesh.surface_get_material(0)
+	var face: Variant = null
+
+	var ray: Vector3 = _last_result['position'] - global_position
+	var faces := mesh.get_faces()
+
+	var aabb := mesh.get_aabb() as AABB
+	var accuracy := roundf(4 * aabb.size.length_squared())
+	var snap := aabb.size / accuracy
+
+	var coord: Variant = null
+
+	@warning_ignore("integer_division")
+	for i in range(len(faces) / 3):
+		var face_idx := i * 3
+		var a := mesh_instance.to_global(faces[face_idx])
+		var b := mesh_instance.to_global(faces[face_idx+1])
+		var c := mesh_instance.to_global(faces[face_idx+2])
+		var ray_t: Variant = Geometry3D.ray_intersects_triangle(global_position, ray, a, b, c)
+		if ray_t:
+			face = faces.slice(face_idx, face_idx + 3)
+			coord = [round(faces[face_idx] / snap), round(faces[face_idx + 1] / snap),round(faces[face_idx + 2] / snap)]
+			break
+	var mat: Material = null
+	if face:
+		for surface in range(mesh.get_surface_count()):
+			var surf: Array = mesh.surface_get_arrays(surface)[0]
+			var has_vert_a := false
+			var has_vert_b := false
+			var has_vert_c := false
+			for vert: Vector3 in surf:
+				var vert_coord: Vector3 = round(vert / snap)
+				has_vert_a = has_vert_a or vert_coord == coord[0]
+				has_vert_b = has_vert_b or vert_coord == coord[1]
+				has_vert_c = has_vert_c or vert_coord == coord[2]
+				if has_vert_a and has_vert_b and has_vert_c:
+					mat = mesh.surface_get_material(surface)
+					break
+			if has_vert_a and has_vert_b and has_vert_c:
+				break
+	return mat
 
 
 func _play_sound(profile: AudioStreamRandomizer, volume: float, pitch: float) -> void:
