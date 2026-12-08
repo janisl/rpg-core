@@ -35,11 +35,31 @@ func _play_interaction(volume: float, pitch: float, speed: float, material_libra
 		return
 	_last_result = result
 
+	if _play_by_footstep_surface(result.collider, volume, pitch):
+		return
 	if _play_by_material(result.collider, material_library, volume, pitch, speed):
 		return
 
 	_play_sound(fallback_profile, volume, pitch)
 	_spawn_footstep_noise(speed)
+
+
+func _play_by_footstep_surface(collider : Node3D, volume: float, pitch: float) -> bool:
+	var footstep_surface_child: AudioStreamRandomizer = _get_footstep_surface_child(collider)
+	if footstep_surface_child:
+		_play_sound(footstep_surface_child, volume, pitch)
+		return true
+	if collider is FootstepSurface and collider.footstep_profile:
+		_play_sound(collider.footstep_profile, volume, pitch)
+		return true
+	return false
+
+
+func _get_footstep_surface_child(collider : Node3D) -> AudioStreamRandomizer:
+	var footstep_surfaces := collider.find_children("", "FootstepSurface")
+	if footstep_surfaces:
+		return footstep_surfaces[0].footstep_profile
+	return null
 
 
 func _play_by_material(collider: Node3D, material_library: FootstepMaterialLibrary, volume: float, pitch: float, speed:float) -> bool:
