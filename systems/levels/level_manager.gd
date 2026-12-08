@@ -70,12 +70,14 @@ func delete_save(slot: String) -> bool:
 
 func transition_to_level(level_path: String, connector_name: String) -> void:
 	get_tree().paused = true
+	await UserInterface.show_loading_screen(level_path)
 	_save_to_temp(null)
 
 	_current_connector_name = connector_name
 	_start_loading_level(level_path)
 	await EventBus.load_level_finished
 
+	await UserInterface.hide_loading_screen()
 	get_tree().paused = false
 
 

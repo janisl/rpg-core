@@ -95,6 +95,7 @@ MENU TITLE Load Game,LOAD GAME
 MENU TITLE Save Game,SAVE GAME
 MENU TITLE Settings,SETTINGS
 MENU TITLE Game over,GAME OVER
+MENU TITLE Loading,LOADING...
 MENU OPTION Mouse sensitivity,Mouse sensitivity
 MENU OPTION Invert y axis,Invert y axis
 MENU OPTION Toggle crouch,Toggle crouch

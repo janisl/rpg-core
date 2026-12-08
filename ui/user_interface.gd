@@ -7,6 +7,8 @@ extends CanvasLayer
 @onready var in_game_menu: InGameMenu = $InGameMenu
 @onready var main_menu: MainMenu = $MainMenu
 @onready var game_over_screen: GameOverScreen = $GameOverScreen
+@onready var loading_screen: LoadingScreen = $LoadingScreen
+@onready var screen_fade: ColorRect = $ScreenFade
 
 var _current_in_game_screen: Control
 var _current_screen_needs_mouse: bool
@@ -97,6 +99,19 @@ func show_dialogue(dialogue: DialogueResource) -> void:
 	DialogueManager.show_dialogue_balloon(dialogue)
 
 
+func show_loading_screen(level_path: String) -> void:
+	await _fade_out()
+	loading_screen.init_for_level(level_path)
+	loading_screen.show()
+	await _fade_in()
+
+
+func hide_loading_screen() -> void:
+	await _fade_out()
+	loading_screen.hide()
+	await _fade_in()
+
+
 func _on_player_spawned(player: Player) -> void:
 	player_hud.connect_to_player(player)
 	in_game_screen.connect_to_player(player)
@@ -124,3 +139,19 @@ func _on_quest_failed(quest: QuestData) -> void:
 
 func _on_dialogue_ended(_dialogue: DialogueResource) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _fade_out() -> void:
+	screen_fade.visible = true
+	screen_fade.modulate = Color.TRANSPARENT
+	var tween := create_tween()
+	tween.tween_property(screen_fade, "modulate", Color.WHITE, 0.3)
+	await tween.finished
+
+
+func _fade_in() -> void:
+	screen_fade.modulate = Color.WHITE
+	var tween := create_tween()
+	tween.tween_property(screen_fade, "modulate", Color.TRANSPARENT, 0.3)
+	await tween.finished
+	screen_fade.visible = false
