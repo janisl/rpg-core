@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dhxkd0gik58dm"]
+
+[ext_resource type="Texture2D" uid="uid://6q83gj5mk7pd" path="res://assets/textures/kenney_prototype_textures/orange/texture_08.png" id="1_7x6pw"]
+
+[resource]
+albedo_color = Color(0.75258213, 0.75258213, 0.7525821, 1)
+albedo_texture = ExtResource("1_7x6pw")

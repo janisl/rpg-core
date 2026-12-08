@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="FootstepMaterialLibrary" format=3 uid="uid://e1jfhictdb4n"]
+
+[ext_resource type="Script" uid="uid://dnlc5ss1iy2e7" path="res://systems/footsteps/footstep_material_profile.gd" id="1_ctpub"]
+[ext_resource type="Script" uid="uid://c37vmrysh4i7" path="res://systems/footsteps/footstep_material_library.gd" id="2_1lypw"]
+[ext_resource type="AudioStream" uid="uid://beeotx1h4hghh" path="res://assets/footsteps/carpet_footstep_profile.tres" id="2_bdyxt"]
+[ext_resource type="Material" uid="uid://cb2bt3wtkoh3j" path="res://assets/materials/carpet.tres" id="3_1wwl7"]
+[ext_resource type="AudioStream" uid="uid://5qnvjd03k018" path="res://assets/footsteps/concrete_footstep_profile.tres" id="4_s16pb"]
+[ext_resource type="Material" uid="uid://b7ju5t3g4ub3c" path="res://assets/materials/concrete.tres" id="5_fsarp"]
+[ext_resource type="AudioStream" uid="uid://6ysvdwvkb1ip" path="res://assets/footsteps/grass_footstep_profile.tres" id="6_l5a2l"]
+[ext_resource type="Material" uid="uid://bkui1cyqomn1b" path="res://assets/materials/grass.tres" id="7_pya1r"]
+[ext_resource type="AudioStream" uid="uid://duhsrqriqhj87" path="res://assets/footsteps/snow_footstep_profile.tres" id="8_atgdq"]
+[ext_resource type="Material" uid="uid://d2s8ayuvhl5gc" path="res://assets/materials/snow.tres" id="9_yhj87"]
+[ext_resource type="AudioStream" uid="uid://cyhdw52mh4pk1" path="res://assets/footsteps/wood_footstep_profile.tres" id="10_j3oaf"]
+[ext_resource type="Material" uid="uid://dhxkd0gik58dm" path="res://assets/materials/wood.tres" id="11_afjri"]
+
+[sub_resource type="Resource" id="Resource_hecn0"]
+script = ExtResource("1_ctpub")
+material = ExtResource("3_1wwl7")
+footstep_profile = ExtResource("2_bdyxt")
+metadata/_custom_type_script = "uid://dnlc5ss1iy2e7"
+
+[sub_resource type="Resource" id="Resource_qdquw"]
+script = ExtResource("1_ctpub")
+material = ExtResource("5_fsarp")
+footstep_profile = ExtResource("4_s16pb")
+metadata/_custom_type_script = "uid://dnlc5ss1iy2e7"
+
+[sub_resource type="Resource" id="Resource_ahxpv"]
+script = ExtResource("1_ctpub")
+material = ExtResource("7_pya1r")
+footstep_profile = ExtResource("6_l5a2l")
+metadata/_custom_type_script = "uid://dnlc5ss1iy2e7"
+
+[sub_resource type="Resource" id="Resource_7v51h"]
+script = ExtResource("1_ctpub")
+material = ExtResource("9_yhj87")
+footstep_profile = ExtResource("8_atgdq")
+metadata/_custom_type_script = "uid://dnlc5ss1iy2e7"
+
+[sub_resource type="Resource" id="Resource_r6wmt"]
+script = ExtResource("1_ctpub")
+material = ExtResource("11_afjri")
+footstep_profile = ExtResource("10_j3oaf")
+metadata/_custom_type_script = "uid://dnlc5ss1iy2e7"
+
+[resource]
+script = ExtResource("2_1lypw")
+footstep_material_library = Array[ExtResource("1_ctpub")]([SubResource("Resource_hecn0"), SubResource("Resource_qdquw"), SubResource("Resource_ahxpv"), SubResource("Resource_7v51h"), SubResource("Resource_r6wmt")])
+metadata/_custom_type_script = "uid://c37vmrysh4i7"

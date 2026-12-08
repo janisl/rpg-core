@@ -23,6 +23,7 @@
 [ext_resource type="PackedScene" uid="uid://cio4x05ipvslu" path="res://systems/interaction/components/carry_interaction.tscn" id="18_ol0oh"]
 [ext_resource type="AnimationNodeBlendTree" uid="uid://bbe1e835q82bc" path="res://systems/actors/humanoid_animation_tree.tres" id="19_thjgf"]
 [ext_resource type="Script" uid="uid://crvmh56qwb83k" path="res://systems/npcs/detection/sight_detection.gd" id="22_gbejp"]
+[ext_resource type="Resource" uid="uid://e1jfhictdb4n" path="res://assets/footsteps/footstep_library.tres" id="24_dqwjh"]
 [ext_resource type="Script" uid="uid://ccwu2fc84l1rx" path="res://systems/footsteps/footstep_player.gd" id="31_gxn4h"]
 [ext_resource type="AudioStream" uid="uid://c5etqcpobd0u" path="res://assets/footsteps/generic_footstep_profile.tres" id="32_dqwjh"]
 [ext_resource type="Script" uid="uid://4pdjmb8h2tpe" path="res://systems/npcs/actions/npc_patrol_action.gd" id="33_tgfp8"]
@@ -4020,6 +4021,8 @@ bus = &"SFX"
 script = ExtResource("31_gxn4h")
 generic_footstep_profile = ExtResource("32_dqwjh")
 generic_landing_profile = ExtResource("32_dqwjh")
+footstep_material_library = ExtResource("24_dqwjh")
+landing_material_library = ExtResource("24_dqwjh")
 is_npc = true
 metadata/_custom_type_script = "uid://ccwu2fc84l1rx"
 

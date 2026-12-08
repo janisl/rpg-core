@@ -1,8 +1,10 @@
 class_name FootstepPlayer
 extends AudioStreamPlayer3D
 
-@export var generic_footstep_profile : AudioStreamRandomizer
-@export var generic_landing_profile : AudioStreamRandomizer
+@export var generic_footstep_profile: AudioStreamRandomizer
+@export var generic_landing_profile: AudioStreamRandomizer
+@export var footstep_material_library: FootstepMaterialLibrary
+@export var landing_material_library: FootstepMaterialLibrary
 
 @export_group("Object noise generation")
 @export var is_npc := false
