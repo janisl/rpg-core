@@ -1,0 +1,15 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://cyhdw52mh4pk1"]
+
+[ext_resource type="AudioStream" uid="uid://gi8jkrn6je66" path="res://assets/sounds/kenney_impact-sounds/footstep_wood_000.ogg" id="1_io2eh"]
+[ext_resource type="AudioStream" uid="uid://cm0lemsiu36yk" path="res://assets/sounds/kenney_impact-sounds/footstep_wood_001.ogg" id="2_kdvwg"]
+[ext_resource type="AudioStream" uid="uid://djirv586p6ohv" path="res://assets/sounds/kenney_impact-sounds/footstep_wood_002.ogg" id="3_p42me"]
+[ext_resource type="AudioStream" uid="uid://ctxdxg58tdlau" path="res://assets/sounds/kenney_impact-sounds/footstep_wood_003.ogg" id="4_17343"]
+[ext_resource type="AudioStream" uid="uid://ciq7rocq1rbao" path="res://assets/sounds/kenney_impact-sounds/footstep_wood_004.ogg" id="5_55jut"]
+
+[resource]
+streams_count = 5
+stream_0/stream = ExtResource("1_io2eh")
+stream_1/stream = ExtResource("2_kdvwg")
+stream_2/stream = ExtResource("3_p42me")
+stream_3/stream = ExtResource("4_17343")
+stream_4/stream = ExtResource("5_55jut")

@@ -31,7 +31,7 @@
 [ext_resource type="PackedScene" uid="uid://b473k73oyrxdp" path="res://systems/attributes/strength_attribute.tscn" id="34_ivjma"]
 [ext_resource type="PackedScene" uid="uid://brg2prx3b1ap8" path="res://systems/attributes/health_attribute.tscn" id="35_qls60"]
 [ext_resource type="PackedScene" uid="uid://n1doui0jpn1v" path="res://systems/attributes/currency_attribute.tscn" id="39_52j8m"]
-[ext_resource type="AudioStream" uid="uid://c5etqcpobd0u" path="res://systems/footsteps/generic_footstep_profile.tres" id="40_ifggu"]
+[ext_resource type="AudioStream" uid="uid://c5etqcpobd0u" path="res://assets/footsteps/generic_footstep_profile.tres" id="40_ifggu"]
 [ext_resource type="PackedScene" uid="uid://ce7bjv28uakxl" path="res://systems/attributes/stamina_attribute.tscn" id="44_a13rm"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bsiym"]

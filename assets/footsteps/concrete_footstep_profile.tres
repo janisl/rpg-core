@@ -1,0 +1,15 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://5qnvjd03k018"]
+
+[ext_resource type="AudioStream" uid="uid://bxl70ty1m2asg" path="res://assets/sounds/kenney_impact-sounds/footstep_concrete_000.ogg" id="1_tmcjh"]
+[ext_resource type="AudioStream" uid="uid://bp0e41wgufd7t" path="res://assets/sounds/kenney_impact-sounds/footstep_concrete_001.ogg" id="2_mt7dq"]
+[ext_resource type="AudioStream" uid="uid://cadmfysp4ewqt" path="res://assets/sounds/kenney_impact-sounds/footstep_concrete_002.ogg" id="3_3hh6a"]
+[ext_resource type="AudioStream" uid="uid://cvt2kw0ddxhby" path="res://assets/sounds/kenney_impact-sounds/footstep_concrete_003.ogg" id="4_w5alf"]
+[ext_resource type="AudioStream" uid="uid://c3h431lcje11t" path="res://assets/sounds/kenney_impact-sounds/footstep_concrete_004.ogg" id="5_pjf6h"]
+
+[resource]
+streams_count = 5
+stream_0/stream = ExtResource("1_tmcjh")
+stream_1/stream = ExtResource("2_mt7dq")
+stream_2/stream = ExtResource("3_3hh6a")
+stream_3/stream = ExtResource("4_w5alf")
+stream_4/stream = ExtResource("5_pjf6h")
