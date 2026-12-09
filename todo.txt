@@ -32,7 +32,5 @@ systems/levels/level_manager.gd
 ● 127 [save-load] _process_loading_level() only handles THREAD_LOAD_LOADED and otherwise just emits progress, so any load that fails or is invalidated leaves is_loading true forever with no error path and no load_level_finished.
 actors/player/player_sitting_handler.gd
 ● 177 [movement] _move_to_nearby_location() uses is_navigation_finished() as a reachability test, but that only reports the agent is already within target_desired_distance (1.0 m) of the target, so no candidate can ever pass.
-systems/interaction/components/lock_interaction.gd
-● 25 [interaction] start_hold_check() calls _check_for_item(), which removes a discard_after_use key immediately; the hold-complete path then calls interact(), which re-checks the inventory, fails to find the key and leaves the door locked.
 project.godot
 ● 14 [project-setup] run/main_scene still points at levels/test.tscn even though levels/title/title.tscn (added Nov 26 in 04f5090) is the scene that shows the main menu, and nothing else loads it at startup.

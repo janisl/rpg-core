@@ -15,7 +15,7 @@ func interact(player: Player) -> void:
 		EventBus.show_notification.emit(tr("DOOR HINT Already open"))
 		return
 
-	if _check_for_item(player, door.key):
+	if _check_for_item(player, door.key, true):
 		door.lock_unlock_switch()
 		was_interacted_with.emit()
 	elif door.is_locked:
@@ -25,7 +25,7 @@ func interact(player: Player) -> void:
 func start_hold_check(player: Player) -> bool:
 	if door.is_open:
 		return false
-	return _check_for_item(player, door.key)
+	return _check_for_item(player, door.key, false)
 
 
 func _lock_state_updated(lock_interaction_text: String) -> void:
@@ -33,10 +33,10 @@ func _lock_state_updated(lock_interaction_text: String) -> void:
 	EventBus.interactable_changed.emit()
 
 
-func _check_for_item(player: Player, item: ItemData) -> bool:
+func _check_for_item(player: Player, item: ItemData, remove: bool) -> bool:
 	var inventory := player.inventory
 	if inventory.get_available_amount(item):
-		if item is KeyData:
+		if remove and item is KeyData:
 			if item.discard_after_use:
 				inventory.remove_item(item)
 		return true
