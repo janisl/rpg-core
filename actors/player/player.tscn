@@ -1331,6 +1331,7 @@ stream = ExtResource("29_ivjma")
 bus = &"SFX"
 
 [node name="NavigationAgent" type="NavigationAgent3D" parent="." unique_id=753962621]
+target_desired_distance = 1.5
 
 [node name="HealthAttribute" parent="." unique_id=213689897 instance=ExtResource("35_qls60")]
 
