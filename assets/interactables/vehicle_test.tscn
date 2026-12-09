@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://chetil2x5bmsx"]
+
+[ext_resource type="Script" uid="uid://dxascatu8nd2x" path="res://systems/objects/interactables/vehicle.gd" id="1_frmxs"]
+[ext_resource type="AudioStream" uid="uid://dvssv6a5urwqr" path="res://assets/sounds/kenney_rpg-audio/cloth3.ogg" id="2_v8hm5"]
+[ext_resource type="AudioStream" uid="uid://dlmesdth25wiy" path="res://assets/sounds/kenney_rpg-audio/cloth1.ogg" id="3_ax2el"]
+[ext_resource type="PackedScene" uid="uid://l61jtpfxu5x5" path="res://systems/interaction/components/basic_interaction.tscn" id="4_p34pl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rdqwp"]
+albedo_color = Color(0.88935584, 0.46224827, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bsiym"]
+material = SubResource("StandardMaterial3D_rdqwp")
+size = Vector3(0.6, 0.6, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vbuqk"]
+material = SubResource("StandardMaterial3D_rdqwp")
+size = Vector3(0.6, 0.8, 0.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m4w0d"]
+size = Vector3(0.6, 0.8, 0.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bsiym"]
+size = Vector3(0.6, 0.6, 0.6)
+
+[node name="Vehicle" type="Node3D" unique_id=1326040903]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1033924377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+mesh = SubResource("BoxMesh_bsiym")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1926244606]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.275)
+mesh = SubResource("BoxMesh_vbuqk")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="MeshInstance3D2" unique_id=422737505]
+collision_layer = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D2/StaticBody3D2" unique_id=1307229155]
+shape = SubResource("BoxShape3D_m4w0d")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1322540823 node_paths=PackedStringArray("vehicle_node", "audio_stream_player_3d")]
+script = ExtResource("1_frmxs")
+vehicle_node = NodePath("..")
+audio_stream_player_3d = NodePath("../AudioStreamPlayer3D")
+sit_sound = ExtResource("2_v8hm5")
+stand_sound = ExtResource("3_ax2el")
+sit_position_node_path = NodePath("SitPositionMarker")
+look_marker_node_path = NodePath("../LookMarker")
+leave_node_path = NodePath("../LeavePositionMarker")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1116977705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+shape = SubResource("BoxShape3D_bsiym")
+
+[node name="SitPositionMarker" type="Node3D" parent="StaticBody3D" unique_id=1720928553]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+
+[node name="BasicInteraction" parent="StaticBody3D" unique_id=14951234 instance=ExtResource("4_p34pl")]
+interaction_text = "INTERACT Sit"
+
+[node name="LeavePositionMarker" type="Node3D" parent="." unique_id=609962230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0.5)
+
+[node name="LookMarker" type="Node3D" parent="." unique_id=1927143059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0.687)
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=901787543]
+bus = &"SFX"

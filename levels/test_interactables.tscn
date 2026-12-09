@@ -31,6 +31,7 @@
 [ext_resource type="PackedScene" uid="uid://d7kuq0pgup2r" path="res://items/lockpick.tscn" id="22_grnd0"]
 [ext_resource type="Script" uid="uid://bw38ep6ean3wy" path="res://systems/loot/loot_table_entry.gd" id="24_grnd0"]
 [ext_resource type="Resource" uid="uid://8wv77e0i7ndt" path="res://items/ammo/pistol_ammo.tres" id="25_h56rt"]
+[ext_resource type="PackedScene" uid="uid://chetil2x5bmsx" path="res://assets/interactables/vehicle_test.tscn" id="25_jv78v"]
 [ext_resource type="Resource" uid="uid://bvm2idvb450ig" path="res://items/ammo/shotgun_ammo.tres" id="26_0aeba"]
 [ext_resource type="Resource" uid="uid://cd8l0g101jh5w" path="res://items/ammo/shotgun_ammo2.tres" id="27_e6nsv"]
 [ext_resource type="Resource" uid="uid://c8ff3twc0mra8" path="res://items/ammo/laser_ammo.tres" id="28_agba6"]
@@ -329,6 +330,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 7)
 
 [node name="IndicatorLamp" parent="SittablesAndCarryables" unique_id=1010763252 instance=ExtResource("33_e6nsv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5, 2.5, 6.2)
+
+[node name="Chair2" parent="SittablesAndCarryables" unique_id=1437110237 instance=ExtResource("25_jv78v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.024461, -2.4795532e-05, 13.095369)
 
 [node name="Pickups" type="Node3D" parent="." unique_id=1422692148]
 
