@@ -53,6 +53,7 @@ func add_stack(stack: ItemStack) -> ItemStack:
 func remove_item(item: ItemData, amount := 1, exact: bool = true) -> bool:
 	if not item or amount <= 0:
 		return true
+	assert(item.is_stacable or amount == 1, "Tried to remove more than 1 non stackable item")
 
 	for i in slots.size():
 		var stack := slots[i]
@@ -86,10 +87,11 @@ func remove_stack(item_stack: ItemStack) -> void:
 
 
 func get_available_amount(item: ItemData) -> int:
+	var total: int = 0
 	for i in slots.size():
 		if slots[i].item == item:
-			return slots[i].amount
-	return 0
+			total += slots[i].amount
+	return total
 
 
 func find_by_type(item: ItemData) -> ItemStack:
