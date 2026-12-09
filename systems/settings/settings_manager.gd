@@ -20,6 +20,8 @@ func save() -> void:
 
 
 func _read_settings() -> SettingsData:
+	if not FileAccess.file_exists(SETTINGS_FILE):
+		return null
 	return ResourceLoader.load(SETTINGS_FILE, "", ResourceLoader.CACHE_MODE_IGNORE)
 
 
