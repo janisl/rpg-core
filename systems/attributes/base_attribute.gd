@@ -49,11 +49,11 @@ func set_attribute(_value: float, _max_value: float) -> void:
 
 
 func add(amount: float) -> void:
-	value += amount
+	_internal_add(amount)
 
 
 func subtract(amount: float) ->void:
-	value -= amount
+	_internal_subtract(amount)
 
 
 func save_state() -> Dictionary:
@@ -66,3 +66,11 @@ func save_state() -> Dictionary:
 func load_state(state: Dictionary) -> void:
 	value = state.get(&"value", value)
 	max_value = state.get(&"max_value", max_value)
+
+
+func _internal_add(amount: float) -> void:
+	value += amount
+
+
+func _internal_subtract(amount: float) ->void:
+	value -= amount

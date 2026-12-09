@@ -17,7 +17,7 @@ func take_damage(hit_info: HitInfo) -> void:
 	if not is_alive:
 		return
 
-	subtract(hit_info.actual_damage)
+	_internal_subtract(hit_info.actual_damage)
 
 	AudioManager.play_sound_3d(impact_sound, get_parent().global_position)
 	if is_alive:
@@ -28,12 +28,16 @@ func take_damage(hit_info: HitInfo) -> void:
 		_handle_death(hit_info)
 
 
-func heal(amount: float) -> void:
+func add(amount: float) -> void:
 	if not is_alive:
 		return
 
 	var actual_heal := maxf(0.0, amount)
-	add(actual_heal)
+	_internal_add(actual_heal)
+
+
+func subtract(amount: float) ->void:
+	take_damage(HitInfo.new(amount))
 
 
 func _handle_death(hit_info: HitInfo) -> void:
