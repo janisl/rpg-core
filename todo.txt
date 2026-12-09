@@ -40,7 +40,3 @@ systems/inventory/inventory.gd
 ● 88 [inventory] get_available_amount() returns on the first matching stack and remove_item() returns after processing only the first matching stack, which is wrong for the four non-stackable weapon items that legitimately occupy several stacks.
 project.godot
 ● 14 [project-setup] run/main_scene still points at levels/test.tscn even though levels/title/title.tscn (added Nov 26 in 04f5090) is the scene that shows the main menu, and nothing else loads it at startup.
-
-Worth knowing, outside the findings
-- Pre-existing, not from November: player.gd:302 calls travel("Death") but the shared animation tree's state is named Dead, so the player death animation errors out. Left out of the findings since it predates the window.
-- Logs and the sandbox copy are under /tmp/rpg-review-out and /tmp/rpg-review-proj if you want the evidence; rm -rf both when done. The review subagent ran on GLM 5.4, and I made no changes to your code — say the word and I'll fix the top items, starting with the died signal arity, since that one silently breaks both loot and quest progression.
