@@ -28,8 +28,6 @@ Weapons
 ui/user_interface.gd
 ● 85 [save-load] show_game_over() calls game_over_screen.show() instead of show_screen(), so the tree is not paused and _unhandled_input does not block Esc; a save made while dead restores is_alive=false without re-running death handling.
 ● 88 [dialogue] show_dialogue() does not disable player input or guard against an already-open balloon, and it bypasses the in-game-screen framework, so balloons stack and the player can keep moving and open other screens during dialogue.
-systems/objects/interactables/loot_container.gd
-● 36 [save-load] _handle_inventory/_handle_respawning are call_deferred from _ready, so they run after LevelManager's synchronous load_state pass; _handle_inventory() then calls inventory.clear() and re-rolls the loot, discarding the saved contents.
 systems/levels/level_manager.gd
 ● 127 [save-load] _process_loading_level() only handles THREAD_LOAD_LOADED and otherwise just emits progress, so any load that fails or is invalidated leaves is_loading true forever with no error path and no load_level_finished.
 actors/player/player_sitting_handler.gd

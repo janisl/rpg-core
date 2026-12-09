@@ -133,6 +133,7 @@ func _process_loading_level() -> void:
 
 		get_tree().change_scene_to_packed(packed_scene)
 		await get_tree().scene_changed
+		await get_tree().process_frame
 
 		if not is_title:
 			_load_from_temp()
