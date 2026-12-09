@@ -25,8 +25,6 @@ Weapons
 - knockback
 - no sprint while aiming
 
-ui/external_inventory/external_iventory.gd
-● 28 [inventory] The container transfer screen lets the currently wielded stack be moved into a container while it stays equipped, and Inventory.add_stack stores a deep copy, so the item is duplicated and the weapon keeps working from an orphaned stack.
 ui/user_interface.gd
 ● 85 [save-load] show_game_over() calls game_over_screen.show() instead of show_screen(), so the tree is not paused and _unhandled_input does not block Esc; a save made while dead restores is_alive=false without re-running death handling.
 ● 88 [dialogue] show_dialogue() does not disable player input or guard against an already-open balloon, and it bypasses the in-game-screen framework, so balloons stack and the player can keep moving and open other screens during dialogue.

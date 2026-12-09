@@ -183,3 +183,12 @@ func _on_primary_action_started() -> void:
 
 func _on_unequipped() -> void:
 	_spawn_wieldable_scenes()
+
+
+func _on_inventory_stack_removed(stack: ItemStack) -> void:
+	if _selected_item_stack == stack:
+		_selected_item_stack = null
+	if _item_to_auto_equip == stack:
+		_item_to_auto_equip = null
+	if current_item_stack == stack:
+		switch_wieldable(null)
