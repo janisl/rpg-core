@@ -47,6 +47,8 @@
 [ext_resource type="PackedScene" uid="uid://cj1cbhi5vwsb5" path="res://assets/props/destructible_box.tscn" id="37_2kj4m"]
 [ext_resource type="PackedScene" uid="uid://dj0gncqer2421" path="res://assets/interactables/data_cube.tscn" id="38_clt0e"]
 [ext_resource type="Script" uid="uid://co3ihnup4mtgl" path="res://systems/levels/level_transition.gd" id="44_5m0nt"]
+[ext_resource type="Script" uid="uid://bbq3bdpyu0d4y" path="res://systems/objects/spawn_area.gd" id="45_hcfiw"]
+[ext_resource type="PackedScene" uid="uid://b16alro8fspcn" path="res://items/ammo/pistol_ammo.tscn" id="46_fbkvm"]
 [ext_resource type="PackedScene" uid="uid://dtaji4kxnotrq" path="res://actors/simple_enemy.tscn" id="46_orjpe"]
 [ext_resource type="PackedScene" uid="uid://cj07oyg80gkxk" path="res://systems/interaction/components/dialogue_interaction.tscn" id="47_c764w"]
 [ext_resource type="Resource" uid="uid://b6bt2j5snhvcd" path="res://dialogues/test.dialogue" id="48_jv78v"]
@@ -114,6 +116,9 @@ script = ExtResource("29_5meya")
 drops = Array[ExtResource("24_grnd0")]([SubResource("Resource_sgeon"), SubResource("Resource_4j5gu"), SubResource("Resource_207p0"), SubResource("Resource_m2d05")])
 amount_of_items_to_drop = 2
 metadata/_custom_type_script = "uid://dj1uuvia16dhm"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rghg7"]
+size = Vector3(0.1, 0.1, 0.1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xvgd4"]
 transparency = 1
@@ -488,9 +493,21 @@ update_type = 6
 counter_change = 1
 metadata/_custom_type_script = "uid://d2jjqadlnhp6x"
 
+[node name="BasicButton" parent="Lootables" unique_id=314984277 instance=ExtResource("34_agba6")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.9, 1, 12)
+
+[node name="Area3D2" type="Area3D" parent="Lootables" unique_id=1204449034 node_paths=PackedStringArray("spawn_area")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2, 12)
+script = ExtResource("45_hcfiw")
+spawn_area = NodePath("CollisionShape3D")
+object_to_spawn = ExtResource("46_fbkvm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Lootables/Area3D2" unique_id=298307553]
+shape = SubResource("BoxShape3D_rghg7")
+
 [node name="SwitchesAndButtons" type="Node3D" parent="." unique_id=1877373800]
 
-[node name="BasicButton" parent="SwitchesAndButtons" unique_id=314984277 instance=ExtResource("34_agba6")]
+[node name="BasicButton" parent="SwitchesAndButtons" unique_id=1775351681 instance=ExtResource("34_agba6")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.125, 1.5, -6.5)
 objects_call_interact = Array[NodePath]([NodePath("../IndicatorLamp")])
 
@@ -802,6 +819,7 @@ dialogue = ExtResource("48_jv78v")
 [connection signal="body_entered" from="Lootables/Area3D" to="Lootables/Area3D/QuestUpdater2" method="_on_body_entered"]
 [connection signal="died" from="Lootables/DestructibleBox/HealthAttribute" to="Lootables/DestructibleBox/QuestUpdater" method="_on_health_attribute_died"]
 [connection signal="died" from="Lootables/DestructibleBox2/HealthAttribute" to="Lootables/DestructibleBox2/QuestUpdater" method="_on_health_attribute_died"]
+[connection signal="pressed" from="Lootables/BasicButton" to="Lootables/Area3D2" method="_on_generic_button_pressed"]
 [connection signal="switched" from="SwitchesAndButtons/Lever" to="SwitchesAndButtons/LightzoneComponent/LightzoneSwitchComponent" method="_on_switched"]
 [connection signal="switched" from="SwitchesAndButtons/Lever2" to="SwitchesAndButtons/LightzoneComponent/LightzoneSwitchComponent" method="_on_switched"]
 [connection signal="switched" from="SwitchesAndButtons/Lever3" to="SwitchesAndButtons/LightzoneComponent/LightzoneSwitchComponent" method="_on_switched"]
