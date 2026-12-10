@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://dhv8k22mxdj5v"]
+
+[ext_resource type="Script" uid="uid://661d0lst55nw" path="res://systems/objects/security_camera.gd" id="1_hj0wd"]
+[ext_resource type="AudioStream" uid="uid://dffty6tcwnwe5" path="res://assets/sounds/misc/33732__jobro__1-alarm-short-e.wav" id="2_op8np"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rdqwp"]
+albedo_color = Color(0.20751238, 0.20751238, 0.20751238, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bsiym"]
+material = SubResource("StandardMaterial3D_rdqwp")
+size = Vector3(0.1, 0.1, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_op8np"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_fh5nf"]
+material = SubResource("StandardMaterial3D_op8np")
+size = Vector3(0.08, 0.02, 0.28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bsiym"]
+
+[node name="SecurityCamera" type="Node3D" unique_id=1360612572 node_paths=PackedStringArray("audio_stream_player_3d", "detection_ray_cast_3d", "indicator_light", "detection_area", "indicator_mesh")]
+script = ExtResource("1_hj0wd")
+audio_stream_player_3d = NodePath("AudioStreamPlayer")
+detection_ray_cast_3d = NodePath("DetectionRayCast")
+indicator_light = NodePath("IndicatorLight")
+detection_area = NodePath("DetectionArea")
+alarm_sound = ExtResource("2_op8np")
+indicator_mesh = NodePath("MeshInstance3D2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1687819180]
+mesh = SubResource("BoxMesh_bsiym")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1547533975]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0)
+mesh = SubResource("BoxMesh_fh5nf")
+
+[node name="DetectionArea" type="Area3D" parent="." unique_id=246148946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.7)
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionArea" unique_id=1536310520]
+shape = SubResource("BoxShape3D_bsiym")
+
+[node name="IndicatorLight" type="OmniLight3D" parent="." unique_id=1396909909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+light_color = Color(1, 0, 0, 1)
+light_energy = 0.1
+
+[node name="DetectionRayCast" type="RayCast3D" parent="." unique_id=1571765009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.15)
+exclude_parent = false
+target_position = Vector3(0, 0, 1)
+collision_mask = 13
+hit_back_faces = false
+debug_shape_custom_color = Color(1, 0, 1, 1)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer3D" parent="." unique_id=405156262]
