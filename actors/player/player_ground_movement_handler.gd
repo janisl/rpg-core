@@ -48,7 +48,7 @@ func _on_movement_state_physics_processing(_delta: float) -> void:
 		player.is_on_floor() or _snapped_to_stairs_last_frame)
 	player.state_chart.set_expression_property(
 		&"try_sprint",
-		player.input_controller.sprint_pressed and player.stamina_attribute.value > 0)
+		player.input_controller.sprint_pressed and _can_sprint())
 	player.state_chart.set_expression_property(
 		&"have_move_input",
 		player.input_controller.move_input.length() > 0)
@@ -200,3 +200,7 @@ func _run_body_test_motion(from: Transform3D, motion: Vector3, result: PhysicsTe
 	params.motion = motion
 
 	return PhysicsServer3D.body_test_motion(player.get_rid(), params, result)
+
+
+func _can_sprint() -> bool:
+	return player.stamina_attribute.value > 0 and (not player.wield_controller.wieldable or player.wield_controller.wieldable.aim_fraction == 0)

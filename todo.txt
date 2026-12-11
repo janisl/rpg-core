@@ -15,7 +15,6 @@ NPCs
 - movement speed affects visibility
 
 Environment
-- hit boxes
 - drowning
 
 Systems
@@ -23,7 +22,6 @@ Systems
 
 Weapons
 - knockback
-- no sprint while aiming
 
 ui/user_interface.gd
 ● 88 [dialogue] show_dialogue() does not disable player input or guard against an already-open balloon, and it bypasses the in-game-screen framework, so balloons stack and the player can keep moving and open other screens during dialogue.
