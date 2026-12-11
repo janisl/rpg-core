@@ -129,27 +129,35 @@ func _start_loading_level(level_path: String) -> void:
 
 func _process_loading_level() -> void:
 	var progress_array: Array[float]
-	if ResourceLoader.load_threaded_get_status(_current_loading_level, progress_array) == ResourceLoader.THREAD_LOAD_LOADED:
-		var packed_scene := ResourceLoader.load_threaded_get(_current_loading_level)
-		var connector_name := _current_connector_name
-		var is_title := _current_loading_level == TITLE_SCENE_PATH
-		_current_loading_level = ""
-		_current_connector_name = ""
-
-		get_tree().change_scene_to_packed(packed_scene)
-		await get_tree().scene_changed
-		await get_tree().process_frame
-
-		if not is_title:
-			_load_from_temp()
-			if connector_name:
-				get_tree().current_scene.move_player_to_connector(current_player, connector_name)
-
-		is_loading = false
-		EventBus.load_level_finished.emit()
-	else:
+	var status := ResourceLoader.load_threaded_get_status(_current_loading_level, progress_array)
+	if status == ResourceLoader.THREAD_LOAD_LOADED:
+		_handle_level_loaded()
+	elif status == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 		var progress_value := progress_array[0] if typeof(progress_array[0]) == TYPE_FLOAT else 0.0
 		EventBus.load_level_progress.emit(progress_value)
+	else:
+		assert(false, "Level load failed")
+		show_title()
+
+
+func _handle_level_loaded() -> void:
+	var packed_scene := ResourceLoader.load_threaded_get(_current_loading_level)
+	var connector_name := _current_connector_name
+	var is_title := _current_loading_level == TITLE_SCENE_PATH
+	_current_loading_level = ""
+	_current_connector_name = ""
+
+	get_tree().change_scene_to_packed(packed_scene)
+	await get_tree().scene_changed
+	await get_tree().process_frame
+
+	if not is_title:
+		_load_from_temp()
+		if connector_name:
+			get_tree().current_scene.move_player_to_connector(current_player, connector_name)
+
+	is_loading = false
+	EventBus.load_level_finished.emit()
 
 
 func _load_from_temp() -> void:
