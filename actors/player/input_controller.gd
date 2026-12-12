@@ -34,6 +34,8 @@ func _ready() -> void:
 	process_physics_priority = 1
 	EventBus.in_game_screen_shown.connect(_on_in_game_screen_shown)
 	EventBus.in_game_screen_closed.connect(_on_in_game_screen_closed)
+	EventBus.dialogue_started.connect(_on_dialogue_started)
+	EventBus.dialogue_stopped.connect(_on_dialogue_stopped)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -180,3 +182,12 @@ func _clear_just_pressed() -> void:
 	cycle_ammo_just_pressed = false
 	interact_just_pressed = false
 	interact2_just_pressed = false
+
+
+func _on_dialogue_started() -> void:
+	_is_disabled = true
+	_clear()
+
+
+func _on_dialogue_stopped() -> void:
+	_is_disabled = false

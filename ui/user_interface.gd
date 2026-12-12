@@ -97,6 +97,7 @@ func show_game_over() -> void:
 func show_dialogue(dialogue: DialogueResource) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	DialogueManager.show_dialogue_balloon(dialogue)
+	EventBus.dialogue_started.emit()
 
 
 func show_loading_screen(level_path: String) -> void:
@@ -139,6 +140,7 @@ func _on_quest_failed(quest: QuestData) -> void:
 
 func _on_dialogue_ended(_dialogue: DialogueResource) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	EventBus.dialogue_stopped.emit()
 
 
 func _fade_out() -> void:

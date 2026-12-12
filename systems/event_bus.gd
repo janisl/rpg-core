@@ -22,3 +22,6 @@ signal quest_completed(quest: QuestData)
 signal quest_failed(quest: QuestData)
 
 signal settings_changed
+
+signal dialogue_started
+signal dialogue_stopped
