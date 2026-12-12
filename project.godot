@@ -26,6 +26,7 @@ SettingsManager="*uid://cu1a6j0lc25y0"
 AudioManager="*uid://bw56nh3y503kv"
 QuestManager="*uid://ddn3y47vtmjpu"
 DialogueManager="*uid://c3rodes2l3gxb"
+DialogueIntegration="*uid://c023e7cakpcib"
 EffectsManager="*uid://xaq71ee0rvh2"
 LevelManager="*uid://ero0l8bg86td"
 GameManager="*uid://evqkcb6vtw01"
@@ -35,6 +36,10 @@ DevTools="*uid://bf0htswuay7cy"
 [debug]
 
 gdscript/warnings/untyped_declaration=1
+
+[dialogue_manager]
+
+runtime/state_autoload_shortcuts=["DialogueIntegration"]
 
 [display]
 

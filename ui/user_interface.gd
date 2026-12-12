@@ -94,9 +94,9 @@ func show_game_over() -> void:
 	game_over_screen.show()
 
 
-func show_dialogue(dialogue: DialogueResource) -> void:
+func show_dialogue(dialogue: DialogueResource, cue: String, extra_game_states: Array) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	DialogueManager.show_dialogue_balloon(dialogue)
+	DialogueManager.show_dialogue_balloon(dialogue, cue, extra_game_states)
 	EventBus.dialogue_started.emit()
 
 
