@@ -16,6 +16,7 @@ func _generate_name() -> String:
 
 func _tick(_delta: float) -> Status:
 	var npc := agent as Npc
+	assert(npc.patrol_path, "Entered patrol state without patrol path")
 	match point_type:
 		PointType.STARTING:
 			blackboard.set_var(patrol_point_var, npc.patrol_path.starting_patrol_point.global_position)

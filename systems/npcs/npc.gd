@@ -90,11 +90,6 @@ var last_known_target_point: Vector3:
 	set(value):
 		behavior.blackboard.set_var(&"last_known_target_point", value)
 
-var patrol_wait_timer: float:
-	get:
-		return behavior.blackboard.get_var(&"patrol_wait_timer", 0.0)
-	set(value):
-		behavior.blackboard.set_var(&"patrol_wait_timer", value)
 var alerted_shock_timer: float:
 	get:
 		return behavior.blackboard.get_var(&"alerted_shock_timer", 0.0)
@@ -167,11 +162,6 @@ var search_given_up: bool:
 	set(value):
 		behavior.blackboard.set_var(&"search_given_up", value)
 
-var patrol_current_travel_status: int:
-	get:
-		return behavior.blackboard.get_var(&"patrol_current_travel_status", 0)
-	set(value):
-		behavior.blackboard.set_var(&"patrol_current_travel_status", value)
 var current_chase_status: int:
 	get:
 		return behavior.blackboard.get_var(&"current_chase_status", 0)

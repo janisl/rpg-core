@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://uqfxpll31hlv" path="res://ai/tasks/detection/check_for_impact_noise.gd" id="9_8txrs"]
 [ext_resource type="Script" uid="uid://dyeca47jwxg68" path="res://ai/tasks/detection/check_for_bumping_into_hostile.gd" id="14_o78uj"]
 [ext_resource type="Script" uid="uid://ber80hgtk6jx3" path="res://ai/tasks/idling/get_patrol_point.gd" id="14_un25s"]
+[ext_resource type="Script" uid="uid://7cy0tc8r4nyp" path="res://ai/tasks/patrolling2.gd" id="17_rbxii"]
 
 [sub_resource type="BlackboardPlan" id="BlackboardPlan_lpdai"]
 var/chase_target/name = &"chase_target"
@@ -123,11 +124,6 @@ var/search_started/type = 1
 var/search_started/value = false
 var/search_started/hint = 0
 var/search_started/hint_string = ""
-var/patrol_current_travel_status/name = &"patrol_current_travel_status"
-var/patrol_current_travel_status/type = 2
-var/patrol_current_travel_status/value = 0
-var/patrol_current_travel_status/hint = 0
-var/patrol_current_travel_status/hint_string = ""
 var/current_chase_status/name = &"current_chase_status"
 var/current_chase_status/type = 2
 var/current_chase_status/value = 0
@@ -431,8 +427,15 @@ patrol_point_var = "patrol_point"
 [sub_resource type="BTSelector" id="BTSelector_j8v1u"]
 children = [SubResource("BTAction_khe27"), SubResource("BTAlwaysFail_k21yx"), SubResource("BTAction_xxhpe")]
 
+[sub_resource type="BTAction" id="BTAction_k21yx"]
+script = ExtResource("17_rbxii")
+timer_var = "patrol_wait_timer"
+
+[sub_resource type="BTSequence" id="BTSequence_rbxii"]
+children = [SubResource("BTSelector_j8v1u"), SubResource("BTAction_k21yx")]
+
 [sub_resource type="BTParallel" id="BTParallel_1n8sg"]
-children = [SubResource("BTRepeatUntilSuccess_sd5tc"), SubResource("BTSelector_j8v1u")]
+children = [SubResource("BTRepeatUntilSuccess_sd5tc"), SubResource("BTSequence_rbxii")]
 
 [sub_resource type="BBVariant" id="BBVariant_sd5tc"]
 type = 1
