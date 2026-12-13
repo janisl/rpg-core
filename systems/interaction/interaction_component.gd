@@ -45,8 +45,8 @@ func check_attribute(player: Player) -> bool:
 		return true
 
 	assert(attribute_to_check)
-	var fetched_attribute: BaseAttribute = player.player_attributes.get(attribute_to_check)
-	assert(fetched_attribute, "attribute (" + str(attribute_to_check) + ") was not found in player_attributes!")
+	var fetched_attribute: BaseAttribute = player.attributes.get(attribute_to_check)
+	assert(fetched_attribute, "attribute (" + str(attribute_to_check) + ") was not found in attributes!")
 
 	if fetched_attribute.value >= min_value_to_pass:
 		if message_on_pass and attribute_check == AttributeCheck.FAIL_MESSAGE:

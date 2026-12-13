@@ -77,7 +77,7 @@ func _physics_process(delta: float) -> void:
 
 
 func intialize(player: Player, difficulty: float) -> void:
-	var lockpick_attribute: BaseAttribute = player.player_attributes.get(BaseAttribute.AttributeType.LOCKPICKING)
+	var lockpick_attribute: BaseAttribute = player.attributes.get(BaseAttribute.AttributeType.LOCKPICKING)
 	_effective_difficulty = clampf(difficulty - lockpick_attribute.value, 0.0, 100.0) / 100.0
 	_sweet_spot_width = lerpf(max_sweet_spot_width, min_sweet_spot_width, _effective_difficulty)
 

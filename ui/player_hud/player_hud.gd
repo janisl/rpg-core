@@ -47,7 +47,7 @@ func connect_to_player(player: Player) -> void:
 
 	for c in attributes_container.get_children():
 		c.queue_free()
-	for attribute: BaseAttribute in _player.player_attributes.values():
+	for attribute: BaseAttribute in _player.attributes.values():
 		var control := ATTRIBUTE_CONTROL.instantiate() as AttributeControl
 		attributes_container.add_child(control)
 		control.initialize(attribute)

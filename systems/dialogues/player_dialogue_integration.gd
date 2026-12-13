@@ -24,30 +24,3 @@ func take_item(item_id: String, amount: int = 1) -> bool:
 		return false
 	EventBus.show_notification.emit(tr("DIALOGUE ACTION Item removed") + ": " + tr(item.display_name))
 	return true
-
-
-func get_attribute(attribute: BaseAttribute.AttributeType) -> float:
-	return player.player_attributes[attribute].value
-
-
-func check_attribute(attribute: BaseAttribute.AttributeType, required: float) -> bool:
-	return player.player_attributes[attribute].value >= required
-
-
-func get_money() -> float:
-	return player.player_attributes[BaseAttribute.AttributeType.CURRENCY].value
-
-
-func check_money(required: float) -> bool:
-	return player.player_attributes[BaseAttribute.AttributeType.CURRENCY].value >= required
-
-
-func add_money(amount: float) -> void:
-	player.increase_attribute(BaseAttribute.AttributeType.CURRENCY, amount, BaseAttribute.ValueType.CURRENT)
-
-
-func remove_money(amount: float) -> bool:
-	if not check_money(amount):
-		return false
-	player.decrease_attribute(BaseAttribute.AttributeType.CURRENCY, amount)
-	return true

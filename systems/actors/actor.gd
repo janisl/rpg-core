@@ -12,6 +12,9 @@ const SWIM_SUBMERGED_RATIO = 0.5
 
 @export var head: Node3D
 
+var attributes: Dictionary[BaseAttribute.AttributeType, BaseAttribute]
+var health_attribute: HealthAttribute
+
 var liquid_level := LiquidLevel.NONE :
 	set(value):
 		if liquid_level == value:
@@ -24,7 +27,10 @@ var touching_ladder_areas: Array[Area3D]
 
 
 func _ready() -> void:
-	pass
+	for attribute: BaseAttribute in find_children("", "BaseAttribute", false):
+		attributes[attribute.attribute_type] = attribute
+
+	health_attribute = attributes.get(BaseAttribute.AttributeType.HEALTH)
 
 
 func save_state() -> Dictionary:
@@ -39,6 +45,33 @@ func load_state(state: Dictionary) -> void:
 	position = state.get(&"position", position)
 	rotation = state.get(&"rotation", rotation)
 	velocity = state.get(&"velocity", Vector3.ZERO)
+
+
+func increase_attribute(attribute_type: BaseAttribute.AttributeType, value: float, value_type: BaseAttribute.ValueType) -> bool:
+	var attribute: BaseAttribute = attributes.get(attribute_type)
+	if not attribute:
+		print("Increase attribute: " + str(attribute_type) + " Attribute not found")
+		return false
+
+	if value_type == BaseAttribute.ValueType.CURRENT:
+		if not attribute.is_unlimited and attribute.value == attribute.max_value:
+			return false
+		attribute.add(value)
+		return true
+
+	if value_type == BaseAttribute.ValueType.MAX:
+		attribute.max_value += value
+		attribute.add(value)
+		return true
+	return false
+
+
+func decrease_attribute(attribute_type: BaseAttribute.AttributeType, value: float) -> void:
+	var attribute: BaseAttribute = attributes.get(attribute_type)
+	if not attribute:
+		print("Decrease attribute: " + str(attribute_type) + " - Attribute not found")
+		return
+	attribute.subtract(value)
 
 
 func on_liquid_entered(area: Area3D) -> void:

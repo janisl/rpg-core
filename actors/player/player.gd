@@ -68,8 +68,6 @@ var jumped_from_slide := false
 
 var anim_tree_state: AnimationNodeStateMachinePlayback
 
-var player_attributes: Dictionary[BaseAttribute.AttributeType, BaseAttribute]
-var health_attribute: HealthAttribute
 var stamina_attribute: StaminaAttribute
 var visibility_attribute: BaseAttribute
 
@@ -95,12 +93,8 @@ func _ready() -> void:
 	anim_tree_state = animation_tree["parameters/LowerBody/playback"]
 	animation_tree.process_mode = Node.PROCESS_MODE_INHERIT
 
-	for attribute: BaseAttribute in find_children("", "BaseAttribute", false):
-		player_attributes[attribute.attribute_type] = attribute
-
-	health_attribute = player_attributes.get(BaseAttribute.AttributeType.HEALTH)
-	stamina_attribute = player_attributes.get(BaseAttribute.AttributeType.STAMINA)
-	visibility_attribute = player_attributes.get(BaseAttribute.AttributeType.VISIBILITY)
+	stamina_attribute = attributes.get(BaseAttribute.AttributeType.STAMINA)
+	visibility_attribute = attributes.get(BaseAttribute.AttributeType.VISIBILITY)
 
 	_apply_settings()
 	EventBus.settings_changed.connect(_apply_settings)
@@ -159,33 +153,6 @@ func load_state(state: Dictionary) -> void:
 	ladder_movement.load_state(state.get(&"ladder_movement", Dictionary()))
 	sitting_handler.load_state(state.get(&"sitting_handler", Dictionary()))
 	carry_controller.load_state(state.get(&"carry_controller", Dictionary()))
-
-
-func increase_attribute(attribute_type: BaseAttribute.AttributeType, value: float, value_type: BaseAttribute.ValueType) -> bool:
-	var attribute: BaseAttribute = player_attributes.get(attribute_type)
-	if not attribute:
-		print("Increase attribute: " + str(attribute_type) + " Attribute not found")
-		return false
-
-	if value_type == BaseAttribute.ValueType.CURRENT:
-		if not attribute.is_unlimited and attribute.value == attribute.max_value:
-			return false
-		attribute.add(value)
-		return true
-
-	if value_type == BaseAttribute.ValueType.MAX:
-		attribute.max_value += value
-		attribute.add(value)
-		return true
-	return false
-
-
-func decrease_attribute(attribute_type: BaseAttribute.AttributeType, value: float) -> void:
-	var attribute: BaseAttribute = player_attributes.get(attribute_type)
-	if not attribute:
-		print("Decrease attribute: " + str(attribute_type) + " - Attribute not found")
-		return
-	attribute.subtract(value)
 
 
 func jump() -> void:

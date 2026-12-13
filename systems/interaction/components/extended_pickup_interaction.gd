@@ -29,8 +29,8 @@ func update_disabled_state(player: Player) -> void:
 	var item := _pickup.item_stack.item
 	if item is ConsumableItem:
 		var consumable := item as ConsumableItem
-		if player.player_attributes.has(consumable.consumable_effects[0].attribute_type):
-			var attribute := player.player_attributes[consumable.consumable_effects[0].attribute_type] as BaseAttribute
+		if player.attributes.has(consumable.consumable_effects[0].attribute_type):
+			var attribute := player.attributes[consumable.consumable_effects[0].attribute_type] as BaseAttribute
 			if consumable.consumable_effects[0].value_to_change == BaseAttribute.ValueType.CURRENT:
 				is_disabled = not attribute.is_unlimited and attribute.value == attribute.max_value
 			elif consumable.consumable_effects[0].value_to_change == BaseAttribute.ValueType.MAX:
