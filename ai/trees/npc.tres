@@ -19,6 +19,7 @@
 [ext_resource type="Script" uid="uid://bo6sdcr8ttxl0" path="res://ai/tasks/searching4.gd" id="8_toeif"]
 [ext_resource type="Script" uid="uid://uqfxpll31hlv" path="res://ai/tasks/detection/check_for_impact_noise.gd" id="9_8txrs"]
 [ext_resource type="Script" uid="uid://cqxux3wk0hmgn" path="res://ai/tasks/searching5.gd" id="9_jkm0k"]
+[ext_resource type="Script" uid="uid://cy5xy66jp74cy" path="res://ai/tasks/searching6.gd" id="10_yge1u"]
 [ext_resource type="Script" uid="uid://dy52kn45spwxp" path="res://ai/tasks/alerted2.gd" id="13_qmw1r"]
 [ext_resource type="Script" uid="uid://dpxvdutt6g4j6" path="res://ai/tasks/alerted3.gd" id="14_10nmm"]
 [ext_resource type="Script" uid="uid://dyeca47jwxg68" path="res://ai/tasks/detection/check_for_bumping_into_hostile.gd" id="14_o78uj"]
@@ -209,6 +210,15 @@ children = [SubResource("BTAction_387kw"), SubResource("BTAction_so0uu")]
 [sub_resource type="BTAction" id="BTAction_1l1bu"]
 script = ExtResource("3_387kw")
 
+[sub_resource type="BBVariant" id="BBVariant_jkm0k"]
+type = 1
+saved_value = true
+resource_name = "true"
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_yge1u"]
+variable = &"need_to_check_broken_los_point"
+value = SubResource("BBVariant_jkm0k")
+
 [sub_resource type="BTAction" id="BTAction_fk3gn"]
 script = ExtResource("6_10nmm")
 
@@ -218,16 +228,58 @@ children = [SubResource("BTAction_fk3gn")]
 [sub_resource type="BTAction" id="BTAction_hi1g5"]
 script = ExtResource("7_wktu6")
 
+[sub_resource type="BTSequence" id="BTSequence_xxhpe"]
+children = [SubResource("BTCheckVar_yge1u"), SubResource("BTAlwaysSucceed_jkm0k"), SubResource("BTAction_hi1g5")]
+
+[sub_resource type="BTAlwaysSucceed" id="BTAlwaysSucceed_j8v1u"]
+children = [SubResource("BTSequence_xxhpe")]
+
+[sub_resource type="BBVariant" id="BBVariant_1n8sg"]
+type = 1
+saved_value = false
+resource_name = "<null>"
+
+[sub_resource type="BTSetVar" id="BTSetVar_k21yx"]
+variable = &"need_to_check_broken_los_point"
+value = SubResource("BBVariant_1n8sg")
+
+[sub_resource type="BBVariant" id="BBVariant_k21yx"]
+type = 1
+saved_value = true
+resource_name = "true"
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_xxhpe"]
+variable = &"need_to_check_last_known_target_point"
+value = SubResource("BBVariant_k21yx")
+
 [sub_resource type="BTAction" id="BTAction_ie4eg"]
 script = ExtResource("8_toeif")
 
 [sub_resource type="BTAction" id="BTAction_88ikc"]
 script = ExtResource("9_jkm0k")
 
+[sub_resource type="BTSequence" id="BTSequence_peovs"]
+children = [SubResource("BTCheckVar_xxhpe"), SubResource("BTAction_ie4eg"), SubResource("BTAction_88ikc")]
+
+[sub_resource type="BTAction" id="BTAction_tb6fl"]
+script = ExtResource("10_yge1u")
+
+[sub_resource type="BTSelector" id="BTSelector_k3q3v"]
+children = [SubResource("BTSequence_peovs"), SubResource("BTAction_tb6fl")]
+
+[sub_resource type="BBVariant" id="BBVariant_yge1u"]
+type = 1
+saved_value = false
+resource_name = "<null>"
+
+[sub_resource type="BTSetVar" id="BTSetVar_peovs"]
+variable = &"need_to_check_last_known_target_point"
+value = SubResource("BBVariant_yge1u")
+
 [sub_resource type="BTFail" id="BTFail_jkm0k"]
 
 [sub_resource type="BTSequence" id="BTSequence_ie4eg"]
-children = [SubResource("BTAlwaysSucceed_jkm0k"), SubResource("BTAction_hi1g5"), SubResource("BTAction_ie4eg"), SubResource("BTAction_88ikc"), SubResource("BTFail_jkm0k")]
+children = [SubResource("BTAlwaysSucceed_j8v1u"), SubResource("BTSetVar_k21yx"), SubResource("BTSelector_k3q3v"), SubResource("BTSetVar_peovs"), SubResource("BTFail_jkm0k")]
 
 [sub_resource type="BTParallel" id="BTParallel_hi1g5"]
 children = [SubResource("BTAction_1l1bu"), SubResource("BTSequence_ie4eg")]

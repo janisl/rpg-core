@@ -49,7 +49,6 @@ func _tick(delta: float) -> Status:
 func _sight_detection_check() -> void:
 	var npc := agent as Npc
 	if npc.sight_detection.check_los_to(npc.chase_target):
-		npc.search_stuck_timer = 0.0
 		if npc.search_reacquire_timer <= 0.0:
 			npc.head_turner.target_node = npc.chase_target.head.get_path()
 			npc.play_sound(npc.sounds.i_see_you_sound)
