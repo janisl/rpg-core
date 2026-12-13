@@ -372,7 +372,6 @@ func save_state() -> Dictionary:
 	state[&"chase_action"] = chase_action.save_state()
 	state[&"attack_action"] = attack_action.save_state()
 	state[&"search_action"] = search_action.save_state()
-	state[&"alerted_action"] = alerted_action.save_state()
 
 	state[&"is_ragdoll"] = physical_bone_simulator.active
 	if physical_bone_simulator.active:
@@ -401,7 +400,6 @@ func load_state(state: Dictionary) -> void:
 	chase_action.load_state(state.get(&"chase_action", Dictionary()))
 	attack_action.load_state(state.get(&"attack_action", Dictionary()))
 	search_action.load_state(state.get(&"search_action", Dictionary()))
-	alerted_action.load_state(state.get(&"alerted_action", Dictionary()))
 
 	var is_ragdoll: bool = state.get(&"is_ragdoll", false)
 	if is_ragdoll:

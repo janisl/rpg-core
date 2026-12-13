@@ -10,7 +10,6 @@ func _exit() -> void:
 
 
 func _tick(delta: float) -> Status:
-	agent.alerted_action.physics_process(delta)
-	if agent.alerted_action.has_given_up:
+	if agent.alerted_action.physics_process(delta):
 		return SUCCESS
 	return RUNNING
