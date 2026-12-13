@@ -2,20 +2,13 @@ extends BTAction
 
 @export var reacquire_time := 0.5
 @export var head_target_rotation_angle := 60.0
-@export var wait_at_first_point := 5.0
-@export var end_search_after_second_point := 3.0
-@export var end_search_if_stuck_for := 10.0
 
 
 func _enter() -> void:
 	var npc := agent as Npc
-	npc.nav_agent.target_reached.connect(_on_reached_target)
-
 	if npc.search_started:
 		return
 	npc.search_started = true
-
-	npc.set_navigation_target(npc.broken_los_point, Npc.TargetType.SEARCH1)
 
 	npc.play_sound(npc.sounds.searching_sound)
 	npc.set_walking_speed()
@@ -25,12 +18,8 @@ func _enter() -> void:
 
 func _exit() -> void:
 	var npc := agent as Npc
-	npc.nav_agent.target_reached.disconnect(_on_reached_target)
 
-	npc.search_first_wait_timer = 0.0
-	npc.search_second_wait_timer = 0.0
 	npc.search_reacquire_timer = 0.0
-	npc.search_stuck_timer = 0.0
 
 	npc.searching_look_ahead_pivot.rotation_degrees.y = 0
 	npc.head_turner.target_node = NodePath("")
@@ -44,37 +33,16 @@ func _tick(delta: float) -> Status:
 	if not npc.has_valid_chase_target():
 		return FAILURE
 
-	if npc.search_first_wait_timer > 0:
-		npc.search_first_wait_timer -= delta
-		if npc.search_first_wait_timer <= 0.0:
-			npc.search_first_wait_timer = 0.0
-			_search_next_point()
-	if npc.search_second_wait_timer > 0:
-		npc.search_second_wait_timer -= delta
-		if npc.search_second_wait_timer <= 0.0:
-			npc.search_second_wait_timer = 0.0
-			return FAILURE
 	if npc.search_reacquire_timer > 0:
 		npc.search_reacquire_timer -= delta
 		if npc.search_reacquire_timer <= 0.0:
 			npc.search_reacquire_timer = 0.0
 			return SUCCESS
-	if npc.search_stuck_timer > 0:
-		npc.search_stuck_timer -= delta
-		if npc.search_stuck_timer <= 0.0:
-			npc.search_stuck_timer = 0.0
-			return FAILURE
 
 	_sight_detection_check()
-	if npc.nav_agent.is_target_reached():
-		npc.stop_moving(delta)
-	else:
+	if not npc.nav_agent.is_target_reached():
 		if npc.search_reacquire_timer <= 0.0:
 			_turn_head(delta)
-			npc.move_npc_to_next_position(delta)
-
-		if not npc.nav_agent.is_target_reachable() and npc.search_stuck_timer <= 0.0:
-			npc.search_stuck_timer = end_search_if_stuck_for
 	return RUNNING
 
 
@@ -89,21 +57,6 @@ func _sight_detection_check() -> void:
 	else:
 		npc.head_turner.target_node = npc.searching_look_ahead.get_path()
 		npc.search_reacquire_timer = 0.0
-
-
-func _on_reached_target() -> void:
-	var npc := agent as Npc
-	if npc.need_to_check_broken_los_point:
-		npc.need_to_check_broken_los_point = false
-		npc.search_first_wait_timer = wait_at_first_point
-	elif npc.need_to_check_last_known_target_point:
-		npc.need_to_check_last_known_target_point = false
-		npc.search_second_wait_timer = end_search_after_second_point
-
-
-func _search_next_point() -> void:
-	var npc := agent as Npc
-	npc.set_navigation_target(npc.last_known_target_point, Npc.TargetType.SEARCH2)
 
 
 func _turn_head(delta: float) -> void:

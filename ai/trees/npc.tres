@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://cbxuwjo3dbb3s" path="res://ai/tasks/detection/reset_detection.gd" id="4_llaco"]
 [ext_resource type="Script" uid="uid://p135klyo47rk" path="res://ai/tasks/alerted.gd" id="5_ft6dg"]
 [ext_resource type="Script" uid="uid://uwhem0oe84ai" path="res://ai/tasks/patrolling.gd" id="6_1l1bu"]
+[ext_resource type="Script" uid="uid://b4jrquh0d4hnl" path="res://ai/tasks/searching2.gd" id="6_10nmm"]
 [ext_resource type="Script" uid="uid://b6v7eoxuarjo2" path="res://ai/tasks/presentation/set_upper_body.gd" id="6_llaco"]
 [ext_resource type="Script" uid="uid://t78cpmydttxu" path="res://ai/tasks/detection/check_for_agro_target.gd" id="6_mywps"]
 [ext_resource type="Script" uid="uid://3hle1rja3d1" path="res://ai/tasks/detection/check_for_suspicious_sight_target.gd" id="6_nsq48"]
@@ -205,6 +206,12 @@ children = [SubResource("BTAction_387kw"), SubResource("BTAction_so0uu")]
 [sub_resource type="BTAction" id="BTAction_1l1bu"]
 script = ExtResource("3_387kw")
 
+[sub_resource type="BTAction" id="BTAction_fk3gn"]
+script = ExtResource("6_10nmm")
+
+[sub_resource type="BTParallel" id="BTParallel_hi1g5"]
+children = [SubResource("BTAction_1l1bu"), SubResource("BTAction_fk3gn")]
+
 [sub_resource type="BTAction" id="BTAction_wktu6"]
 script = ExtResource("4_llaco")
 
@@ -235,7 +242,7 @@ value = SubResource("BBVariant_peovs")
 children = [SubResource("BTAction_wktu6"), SubResource("BTAction_toeif"), SubResource("BTSetVar_rbxii"), SubResource("BTSetVar_sd5tc"), SubResource("BTFail_llaco")]
 
 [sub_resource type="BTSelector" id="BTSelector_sraln"]
-children = [SubResource("BTSequence_387kw"), SubResource("BTAction_1l1bu"), SubResource("BTSequence_toeif")]
+children = [SubResource("BTSequence_387kw"), SubResource("BTParallel_hi1g5"), SubResource("BTSequence_toeif")]
 
 [sub_resource type="BTSequence" id="BTSequence_llaco"]
 custom_name = "InCombat"
