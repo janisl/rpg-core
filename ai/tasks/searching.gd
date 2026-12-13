@@ -14,8 +14,6 @@ func _enter() -> void:
 	if npc.search_started:
 		return
 	npc.search_started = true
-	npc.search_target_reacquired = false
-	npc.search_given_up = false
 
 	npc.set_navigation_target(npc.broken_los_point, Npc.TargetType.SEARCH1)
 
@@ -44,7 +42,6 @@ func _exit() -> void:
 func _tick(delta: float) -> Status:
 	var npc := agent as Npc
 	if not npc.has_valid_chase_target():
-		_end_search()
 		return FAILURE
 
 	if npc.search_first_wait_timer > 0:
@@ -56,17 +53,17 @@ func _tick(delta: float) -> Status:
 		npc.search_second_wait_timer -= delta
 		if npc.search_second_wait_timer <= 0.0:
 			npc.search_second_wait_timer = 0.0
-			_end_search()
+			return FAILURE
 	if npc.search_reacquire_timer > 0:
 		npc.search_reacquire_timer -= delta
 		if npc.search_reacquire_timer <= 0.0:
 			npc.search_reacquire_timer = 0.0
-			_start_chasing()
+			return SUCCESS
 	if npc.search_stuck_timer > 0:
 		npc.search_stuck_timer -= delta
 		if npc.search_stuck_timer <= 0.0:
 			npc.search_stuck_timer = 0.0
-			_end_search()
+			return FAILURE
 
 	_sight_detection_check()
 	if npc.nav_agent.is_target_reached():
@@ -78,10 +75,6 @@ func _tick(delta: float) -> Status:
 
 		if not npc.nav_agent.is_target_reachable() and npc.search_stuck_timer <= 0.0:
 			npc.search_stuck_timer = end_search_if_stuck_for
-	if agent.search_target_reacquired:
-		return SUCCESS
-	elif agent.search_given_up:
-		return FAILURE
 	return RUNNING
 
 
@@ -123,13 +116,3 @@ func _turn_head(delta: float) -> void:
 		npc.searching_look_ahead_pivot.rotate_y(deg_to_rad(-180) * delta)
 		if npc.searching_look_ahead_pivot.rotation_degrees.y <= head_target_rotation_angle:
 			head_target_rotation_angle *= -1
-
-
-func _start_chasing() -> void:
-	var npc := agent as Npc
-	npc.search_target_reacquired = true
-
-
-func _end_search() -> void:
-	var npc := agent as Npc
-	npc.search_given_up = true

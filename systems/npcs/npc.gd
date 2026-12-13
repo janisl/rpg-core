@@ -151,16 +151,6 @@ var attack_did_attack: bool:
 		return behavior.blackboard.get_var(&"attack_did_attack", false)
 	set(value):
 		behavior.blackboard.set_var(&"attack_did_attack", value)
-var search_target_reacquired: bool:
-	get:
-		return behavior.blackboard.get_var(&"search_target_reacquired", false)
-	set(value):
-		behavior.blackboard.set_var(&"search_target_reacquired", value)
-var search_given_up: bool:
-	get:
-		return behavior.blackboard.get_var(&"search_given_up", false)
-	set(value):
-		behavior.blackboard.set_var(&"search_given_up", value)
 
 var current_chase_status: int:
 	get:
