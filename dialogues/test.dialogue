@@ -1,8 +1,9 @@
 ~ start
 Nathan: [[Hi|Hello|Howdy]], this is some dialogue.
 Nathan: Here are some choices.
-- First one
-	Nathan: You picked the first one.
+- Do you have any quest for me?
+	Nathan: Yes, please go to the area with chets and destroy those 2 crates.
+	do start_quest("quest2")
 - Second one
 	Nathan: You picked the second one.
 - Start again => start

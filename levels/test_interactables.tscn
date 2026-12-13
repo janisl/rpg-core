@@ -308,11 +308,6 @@ script = ExtResource("15_x0p6p")
 quest_to_update = ExtResource("17_nhhem")
 metadata/_custom_type_script = "uid://d2jjqadlnhp6x"
 
-[node name="QuestUpdater2" type="Node3D" parent="AutoSittArea/Area3D" unique_id=407103456]
-script = ExtResource("15_x0p6p")
-quest_to_update = ExtResource("16_nhhem")
-metadata/_custom_type_script = "uid://d2jjqadlnhp6x"
-
 [node name="SittablesAndCarryables" type="Node3D" parent="." unique_id=698549468]
 
 [node name="Chair" parent="SittablesAndCarryables" unique_id=1326040903 instance=ExtResource("12_4j5gu")]
@@ -804,7 +799,6 @@ dialogue = ExtResource("48_jv78v")
 [connection signal="body_entered" from="Sittables/Area3D" to="Sittables/AnimatableBody3D2/Chair2/StaticBody3D" method="_on_sit_area_body_entered"]
 [connection signal="body_exited" from="Sittables/Area3D" to="Sittables/AnimatableBody3D2/Chair2/StaticBody3D" method="_on_sit_area_body_exited"]
 [connection signal="body_entered" from="AutoSittArea/Area3D" to="AutoSittArea/Area3D/QuestUpdater" method="_on_body_entered"]
-[connection signal="body_entered" from="AutoSittArea/Area3D" to="AutoSittArea/Area3D/QuestUpdater2" method="_on_body_entered"]
 [connection signal="plate_activated" from="SittablesAndCarryables/PressurePlate" to="SittablesAndCarryables/IndicatorLamp" method="switch_on"]
 [connection signal="plate_deactivated" from="SittablesAndCarryables/PressurePlate" to="SittablesAndCarryables/IndicatorLamp" method="switch_off"]
 [connection signal="was_interacted_with" from="Pickups/Key1/PickupInteraction" to="Pickups/Key1/QuestUpdater" method="_on_pickup_interaction_was_interacted_with"]
