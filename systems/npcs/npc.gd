@@ -135,6 +135,53 @@ var search_stuck_timer: float:
 		return behavior.blackboard.get_var(&"search_stuck_timer", 0.0)
 	set(value):
 		behavior.blackboard.set_var(&"search_stuck_timer", value)
+var attack_count_down: float:
+	get:
+		return behavior.blackboard.get_var(&"attack_count_down", 0.0)
+	set(value):
+		behavior.blackboard.set_var(&"attack_count_down", value)
+
+var patrol_started: bool:
+	get:
+		return behavior.blackboard.get_var(&"patrol_started", false)
+	set(value):
+		behavior.blackboard.set_var(&"patrol_started", value)
+var chase_task_started: bool:
+	get:
+		return behavior.blackboard.get_var(&"chase_task_started", false)
+	set(value):
+		behavior.blackboard.set_var(&"chase_task_started", value)
+var search_started: bool:
+	get:
+		return behavior.blackboard.get_var(&"search_started", false)
+	set(value):
+		behavior.blackboard.set_var(&"search_started", value)
+var attack_did_attack: bool:
+	get:
+		return behavior.blackboard.get_var(&"attack_did_attack", false)
+	set(value):
+		behavior.blackboard.set_var(&"attack_did_attack", value)
+var search_target_reacquired: bool:
+	get:
+		return behavior.blackboard.get_var(&"search_target_reacquired", false)
+	set(value):
+		behavior.blackboard.set_var(&"search_target_reacquired", value)
+var search_given_up: bool:
+	get:
+		return behavior.blackboard.get_var(&"search_given_up", false)
+	set(value):
+		behavior.blackboard.set_var(&"search_given_up", value)
+
+var patrol_current_travel_status: int:
+	get:
+		return behavior.blackboard.get_var(&"patrol_current_travel_status", 0)
+	set(value):
+		behavior.blackboard.set_var(&"patrol_current_travel_status", value)
+var current_chase_status: int:
+	get:
+		return behavior.blackboard.get_var(&"current_chase_status", 0)
+	set(value):
+		behavior.blackboard.set_var(&"current_chase_status", value)
 
 var _health: HealthAttribute
 
@@ -368,11 +415,6 @@ func save_state() -> Dictionary:
 		state[&"head_turner_active"] = head_turner.active
 		state[&"head_turner_target"] = head_turner.target_node
 
-	state[&"patrol_action"] = patrol_action.save_state()
-	state[&"chase_action"] = chase_action.save_state()
-	state[&"attack_action"] = attack_action.save_state()
-	state[&"search_action"] = search_action.save_state()
-
 	state[&"is_ragdoll"] = physical_bone_simulator.active
 	if physical_bone_simulator.active:
 		state[&"ragdoll"] = ragdoll_skeleton_modifier.save_state()
@@ -395,11 +437,6 @@ func load_state(state: Dictionary) -> void:
 	if head_turner:
 		head_turner.active = state.get(&"head_turner_active", false)
 		head_turner.target_node = state.get(&"head_turner_target", head_turner.target_node)
-
-	patrol_action.load_state(state.get(&"patrol_action", Dictionary()))
-	chase_action.load_state(state.get(&"chase_action", Dictionary()))
-	attack_action.load_state(state.get(&"attack_action", Dictionary()))
-	search_action.load_state(state.get(&"search_action", Dictionary()))
 
 	var is_ragdoll: bool = state.get(&"is_ragdoll", false)
 	if is_ragdoll:

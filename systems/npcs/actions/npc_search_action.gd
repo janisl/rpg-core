@@ -11,39 +11,20 @@ extends Node
 @export var end_search_after_second_point := 3.0
 @export var end_search_if_stuck_for := 10.0
 
-var target_reacquired: bool
-var given_up: bool
-
-var _started: bool
-
 var _head: LookAtModifier3D
 
 @onready var npc: Npc = $".."
-
-
-func save_state() -> Dictionary:
-	var state := Dictionary()
-	state[&"started"] = _started
-	state[&"target_reacquired"] = target_reacquired
-	state[&"given_up"] = given_up
-	return state
-
-
-func load_state(state: Dictionary) -> void:
-	_started = state.get(&"started", false)
-	target_reacquired = state.get(&"target_reacquired", false)
-	given_up = state.get(&"given_up", false)
 
 
 func start() -> void:
 	npc.nav_agent.target_reached.connect(_on_reached_target)
 	_head = npc.head_turner
 
-	if _started:
+	if npc.search_started:
 		return
-	_started = true
-	target_reacquired = false
-	given_up = false
+	npc.search_started = true
+	npc.search_target_reacquired = false
+	npc.search_given_up = false
 
 	npc.set_navigation_target(npc.broken_los_point, Npc.TargetType.SEARCH1)
 
@@ -65,7 +46,7 @@ func stop() -> void:
 	_head.target_node = NodePath("")
 	_head.active = false
 
-	_started = false
+	npc.search_started = false
 
 
 func physics_process(delta: float) -> void:
@@ -143,8 +124,8 @@ func _turn_head(delta: float) -> void:
 
 
 func _start_chasing() -> void:
-	target_reacquired = true
+	npc.search_target_reacquired = true
 
 
 func _end_search() -> void:
-	given_up = true
+	npc.search_given_up = true

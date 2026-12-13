@@ -5,35 +5,20 @@ enum TravelStatus { RUNNING, WAITING }
 
 @export var patrol_point_wait_time := 3.0
 
-var _started: bool
-var _current_travel_status: TravelStatus
-
 @onready var npc: Npc = $".."
 
 
-func save_state() -> Dictionary:
-	var state := Dictionary()
-	state[&"started"] = _started
-	state[&"current_travel_status"] = _current_travel_status
-	return state
-
-
-func load_state(state: Dictionary) -> void:
-	_started = state.get(&"started", false)
-	_current_travel_status = state.get(&"current_travel_status", TravelStatus.RUNNING)
-
-
 func start() -> void:
-	if _started:
+	if npc.patrol_started:
 		return
-	_started = true
+	npc.patrol_started = true
 	assert(npc.patrol_path, "Entered patrol state without patrol path")
 	_resume_patrolling()
 
 
 func stop() -> void:
 	npc.patrol_wait_timer = 0.0
-	_started = false
+	npc.patrol_started = false
 
 
 func physics_process(delta: float) -> void:
@@ -43,7 +28,7 @@ func physics_process(delta: float) -> void:
 			npc.patrol_wait_timer = 0.0
 			_resume_patrolling()
 
-	match _current_travel_status:
+	match npc.patrol_current_travel_status:
 		TravelStatus.WAITING:
 			npc.stop_moving(delta)
 		TravelStatus.RUNNING:
@@ -63,9 +48,9 @@ func _running(delta: float) -> void:
 
 func _wait_at_patrol_point() -> void:
 	npc.patrol_wait_timer = patrol_point_wait_time
-	_current_travel_status = TravelStatus.WAITING
+	npc.patrol_current_travel_status = TravelStatus.WAITING
 
 
 func _resume_patrolling() -> void:
 	npc.set_navigation_target(npc.patrol_path.target_next_patrol_point().global_position, Npc.TargetType.IDLE)
-	_current_travel_status = TravelStatus.RUNNING
+	npc.patrol_current_travel_status = TravelStatus.RUNNING
