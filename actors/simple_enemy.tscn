@@ -31,6 +31,7 @@
 [ext_resource type="Script" uid="uid://c0wkbigr3oabl" path="res://systems/npcs/detection/hearing_detection.gd" id="35_bqx5n"]
 [ext_resource type="Script" uid="uid://kcer2y7lixdg" path="res://systems/npcs/actions/npc_chase_action.gd" id="35_mfil8"]
 [ext_resource type="Script" uid="uid://cd3222nx3y3k5" path="res://addons/dialogue_manager/nodes/context/dialogue_state_context.gd" id="35_ol0oh"]
+[ext_resource type="Script" uid="uid://c6ndbh1dwgaat" path="res://systems/dialogues/npc_dialogue_integration.gd" id="36_bqx5n"]
 [ext_resource type="Script" uid="uid://bixwysc1m3btm" path="res://systems/npcs/actions/npc_attack_action.gd" id="36_gdyrv"]
 [ext_resource type="Script" uid="uid://c276vbb4cey4x" path="res://systems/npcs/actions/npc_search_action.gd" id="37_e2qw7"]
 [ext_resource type="Script" uid="uid://bqvbcpj5ekq7c" path="res://systems/npcs/actions/npc_alerted_action.gd" id="38_xiwia"]
@@ -4098,8 +4099,12 @@ metadata/_custom_type_script = "uid://bqvbcpj5ekq7c"
 [node name="DialogueStateContext" type="Node" parent="." unique_id=1332606835 node_paths=PackedStringArray("target")]
 script = ExtResource("35_ol0oh")
 alias = "npc"
-target = NodePath("..")
+target = NodePath("../DialogueIntegration")
 metadata/_custom_type_script = "uid://cd3222nx3y3k5"
+
+[node name="DialogueIntegration" type="Node" parent="." unique_id=1781475470]
+script = ExtResource("36_bqx5n")
+metadata/_custom_type_script = "uid://c6ndbh1dwgaat"
 
 [connection signal="state_entered" from="StateChart/Root/Posture/UpperBody/Neutral" to="StateChart/Root/Posture/Processor" method="_on_neutral_state_entered"]
 [connection signal="state_entered" from="StateChart/Root/Posture/UpperBody/RaisedWeapon" to="StateChart/Root/Posture/Processor" method="_on_raised_weapon_state_entered"]

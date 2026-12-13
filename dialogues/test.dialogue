@@ -4,8 +4,9 @@ Nathan: Here are some choices.
 - Do you have any quest for me?
 	Nathan: Yes, please go to the area with chets and destroy those 2 crates.
 	do start_quest("quest2")
-- Second one
-	Nathan: You picked the second one.
+- Do you have ammo for my pistol? [if player.has_item("weapons/pistol/pistol")  /]
+	Nathan: Yes, here you go.
+	do player.give_item("ammo/pistol_ammo", 20)
 - Start again => start
 - End the conversation => END
 Nathan: For more information see the online documentation.

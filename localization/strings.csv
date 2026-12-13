@@ -105,3 +105,5 @@ MENU OPTION Fullscreen,Fullscreen
 MENU OPTION VSync,V-Sync
 MENU OPTION Anti aliasing,Anti aliasing
 MENU OPTION Off,Off
+DIALOGUE ACTION Item added,Item added
+DIALOGUE ACTION Item removed,Item removed

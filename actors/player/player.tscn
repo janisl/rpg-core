@@ -32,6 +32,7 @@
 [ext_resource type="PackedScene" uid="uid://b473k73oyrxdp" path="res://systems/attributes/strength_attribute.tscn" id="34_ivjma"]
 [ext_resource type="Script" uid="uid://cd3222nx3y3k5" path="res://addons/dialogue_manager/nodes/context/dialogue_state_context.gd" id="35_j5me0"]
 [ext_resource type="PackedScene" uid="uid://brg2prx3b1ap8" path="res://systems/attributes/health_attribute.tscn" id="35_qls60"]
+[ext_resource type="Script" uid="uid://h2egkwgdx50p" path="res://systems/dialogues/player_dialogue_integration.gd" id="36_j5me0"]
 [ext_resource type="PackedScene" uid="uid://n1doui0jpn1v" path="res://systems/attributes/currency_attribute.tscn" id="39_52j8m"]
 [ext_resource type="AudioStream" uid="uid://c5etqcpobd0u" path="res://assets/footsteps/generic_footstep_profile.tres" id="40_ifggu"]
 [ext_resource type="PackedScene" uid="uid://ce7bjv28uakxl" path="res://systems/attributes/stamina_attribute.tscn" id="44_a13rm"]
@@ -1349,8 +1350,12 @@ target_desired_distance = 1.5
 [node name="DialogueStateContext" type="Node" parent="." unique_id=1646466666 node_paths=PackedStringArray("target")]
 script = ExtResource("35_j5me0")
 alias = "player"
-target = NodePath("..")
+target = NodePath("../DialogueIntegration")
 metadata/_custom_type_script = "uid://cd3222nx3y3k5"
+
+[node name="DialogueIntegration" type="Node" parent="." unique_id=1771477784]
+script = ExtResource("36_j5me0")
+metadata/_custom_type_script = "uid://h2egkwgdx50p"
 
 [connection signal="ladder_entered" from="." to="MovementHandlers/LadderMovement" method="_on_ladder_entered"]
 [connection signal="ladder_exited" from="." to="MovementHandlers/LadderMovement" method="_on_ladder_exited"]
