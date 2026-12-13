@@ -14,8 +14,11 @@
 [ext_resource type="Script" uid="uid://0cschx3wu4aj" path="res://ai/tasks/presentation/play_npc_sound.gd" id="7_1pv20"]
 [ext_resource type="Script" uid="uid://cp6sqd1c2wb3i" path="res://ai/tasks/idle.gd" id="7_sraln"]
 [ext_resource type="Script" uid="uid://86a7ivjc1t0" path="res://ai/tasks/detection/check_for_suspicious_noise.gd" id="7_u5yni"]
+[ext_resource type="Script" uid="uid://drddlyn5j44gy" path="res://ai/tasks/searching3.gd" id="7_wktu6"]
 [ext_resource type="Script" uid="uid://d3uta0jiu1qr3" path="res://ai/tasks/detection/check_for_no_suspicion.gd" id="8_5a506"]
+[ext_resource type="Script" uid="uid://bo6sdcr8ttxl0" path="res://ai/tasks/searching4.gd" id="8_toeif"]
 [ext_resource type="Script" uid="uid://uqfxpll31hlv" path="res://ai/tasks/detection/check_for_impact_noise.gd" id="9_8txrs"]
+[ext_resource type="Script" uid="uid://cqxux3wk0hmgn" path="res://ai/tasks/searching5.gd" id="9_jkm0k"]
 [ext_resource type="Script" uid="uid://dy52kn45spwxp" path="res://ai/tasks/alerted2.gd" id="13_qmw1r"]
 [ext_resource type="Script" uid="uid://dpxvdutt6g4j6" path="res://ai/tasks/alerted3.gd" id="14_10nmm"]
 [ext_resource type="Script" uid="uid://dyeca47jwxg68" path="res://ai/tasks/detection/check_for_bumping_into_hostile.gd" id="14_o78uj"]
@@ -209,8 +212,22 @@ script = ExtResource("3_387kw")
 [sub_resource type="BTAction" id="BTAction_fk3gn"]
 script = ExtResource("6_10nmm")
 
+[sub_resource type="BTAction" id="BTAction_hi1g5"]
+script = ExtResource("7_wktu6")
+
+[sub_resource type="BTAction" id="BTAction_ie4eg"]
+script = ExtResource("8_toeif")
+
+[sub_resource type="BTAction" id="BTAction_88ikc"]
+script = ExtResource("9_jkm0k")
+
+[sub_resource type="BTFail" id="BTFail_jkm0k"]
+
+[sub_resource type="BTSequence" id="BTSequence_ie4eg"]
+children = [SubResource("BTAction_fk3gn"), SubResource("BTAction_hi1g5"), SubResource("BTAction_ie4eg"), SubResource("BTAction_88ikc"), SubResource("BTFail_jkm0k")]
+
 [sub_resource type="BTParallel" id="BTParallel_hi1g5"]
-children = [SubResource("BTAction_1l1bu"), SubResource("BTAction_fk3gn")]
+children = [SubResource("BTAction_1l1bu"), SubResource("BTSequence_ie4eg")]
 
 [sub_resource type="BTAction" id="BTAction_wktu6"]
 script = ExtResource("4_llaco")
