@@ -4,7 +4,6 @@ extends Node
 @export var can_attack_while_moving := false
 
 @export_group("Melee attack properties")
-@export var attack_impact_zone: ImpactZone
 @export var attack_duration := 1.0
 
 @onready var npc: Npc = $".."
@@ -16,7 +15,7 @@ func start() -> void:
 
 
 func stop() -> void:
-	attack_impact_zone.set_collision(false)
+	npc.attack_impact_zone.set_collision(false)
 
 
 func physics_process(delta: float) -> bool:
@@ -54,4 +53,4 @@ func _attempt_attack() -> void:
 func _punch_attack() -> void:
 	AudioManager.play_sound_3d(npc.sounds.attack_sound, npc.global_position)
 
-	attack_impact_zone.set_collision(true)
+	npc.attack_impact_zone.set_collision(true)

@@ -4080,16 +4080,12 @@ metadata/_custom_type_script = "uid://4pdjmb8h2tpe"
 script = ExtResource("35_mfil8")
 metadata/_custom_type_script = "uid://kcer2y7lixdg"
 
-[node name="AttackAction" type="Node" parent="." unique_id=24342092 node_paths=PackedStringArray("attack_impact_zone")]
+[node name="AttackAction" type="Node" parent="." unique_id=24342092]
 script = ExtResource("36_gdyrv")
-attack_impact_zone = NodePath("../Rig/GeneralSkeleton/HandAttachment/ImpactZone")
 metadata/_custom_type_script = "uid://bixwysc1m3btm"
 
-[node name="SearchAction" type="Node" parent="." unique_id=201327018 node_paths=PackedStringArray("sight_detection", "searching_look_ahead_pivot", "searching_look_ahead")]
+[node name="SearchAction" type="Node" parent="." unique_id=201327018]
 script = ExtResource("37_e2qw7")
-sight_detection = NodePath("../SightDetection")
-searching_look_ahead_pivot = NodePath("../Rig/GeneralSkeleton/LookingPivot")
-searching_look_ahead = NodePath("../Rig/GeneralSkeleton/LookingPivot/LookAtWhileSearching")
 metadata/_custom_type_script = "uid://c276vbb4cey4x"
 
 [node name="AlertedAction" type="Node" parent="." unique_id=1792355420]

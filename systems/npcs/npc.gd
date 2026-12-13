@@ -203,7 +203,6 @@ var _attention_marker: AttentionMarker
 @onready var state_chart: StateChart = $StateChart
 @onready var footstep_player: FootstepPlayer = $FootstepPlayer
 @onready var audio: AudioStreamPlayer3D = $Audio
-
 @onready var behavior: BTPlayer = $Behavior
 @onready var patrol_action: NpcPatrolAction = $PatrolAction
 @onready var chase_action: NpcChaseAction = $ChaseAction
@@ -218,6 +217,9 @@ var _attention_marker: AttentionMarker
 @onready var ragdoll_skeleton_modifier: RagdollSkeletonModifier = $Rig/GeneralSkeleton/RagdollSkeletonModifier
 @onready var ragdoll_carry_interaction1: CarryInteraction = $"Rig/GeneralSkeleton/PhysicalBoneSimulator/Physical Bone LeftLowerArm/CarryInteraction"
 @onready var ragdoll_carry_interaction2: CarryInteraction = $"Rig/GeneralSkeleton/PhysicalBoneSimulator/Physical Bone RightLowerLeg/CarryInteraction"
+@onready var attack_impact_zone: ImpactZone = $Rig/GeneralSkeleton/HandAttachment/ImpactZone
+@onready var searching_look_ahead_pivot: Node3D = $Rig/GeneralSkeleton/LookingPivot
+@onready var searching_look_ahead: Node3D = %LookAtWhileSearching
 
 
 func _ready() -> void:
