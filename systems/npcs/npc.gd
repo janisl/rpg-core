@@ -141,11 +141,6 @@ var attack_count_down: float:
 	set(value):
 		behavior.blackboard.set_var(&"attack_count_down", value)
 
-var patrol_started: bool:
-	get:
-		return behavior.blackboard.get_var(&"patrol_started", false)
-	set(value):
-		behavior.blackboard.set_var(&"patrol_started", value)
 var chase_task_started: bool:
 	get:
 		return behavior.blackboard.get_var(&"chase_task_started", false)
