@@ -1,6 +1,6 @@
 extends BTAction
 
-enum ChaseStatus { CHASING, CAUGHT, WAITING, LOST }
+enum ChaseStatus { CHASING, WAITING, LOST }
 
 @export var target_melee_distance := 1.5
 @export var target_ranged_distance_offset := 1.0
@@ -38,12 +38,12 @@ func _tick(delta: float) -> Status:
 		npc.chase_wait_timer -= delta
 		if npc.chase_wait_timer <= 0.0:
 			npc.chase_wait_timer = 0.0
-			_stop_chasing()
+			npc.current_chase_status = ChaseStatus.LOST
 	if npc.chase_los_broken_timer > 0:
 		npc.chase_los_broken_timer -= delta
 		if npc.chase_los_broken_timer <= 0.0:
 			npc.chase_los_broken_timer = 0.0
-			_target_los_lost()
+			npc.current_chase_status = ChaseStatus.LOST
 
 	var can_see_target := npc.sight_detection.check_los_to(npc.chase_target)
 	if can_see_target:
@@ -53,9 +53,9 @@ func _tick(delta: float) -> Status:
 		var distance_to_target := npc.global_position.distance_to(npc.chase_target.global_position)
 		var ranged_distance := _get_wieldable_range()
 		if ranged_distance > 0 and distance_to_target <= ranged_distance - target_ranged_distance_offset:
-			npc.current_chase_status = ChaseStatus.CAUGHT
+			return SUCCESS
 		elif distance_to_target <= target_melee_distance:
-			npc.current_chase_status = ChaseStatus.CAUGHT
+			return SUCCESS
 	else:
 		npc.head_turner.active = false
 		if npc.chase_los_broken_timer <= 0.0 and npc.chase_wait_timer <= 0.0:
@@ -82,9 +82,6 @@ func _tick(delta: float) -> Status:
 			npc.remember_lost_target()
 			return FAILURE
 
-		ChaseStatus.CAUGHT:
-			return SUCCESS
-
 	return RUNNING
 
 
@@ -109,13 +106,3 @@ func _start_waiting() -> void:
 	var npc := agent as Npc
 	npc.current_chase_status = ChaseStatus.WAITING
 	npc.chase_wait_timer = giveup_chase_time
-
-
-func _stop_chasing() -> void:
-	var npc := agent as Npc
-	npc.current_chase_status = ChaseStatus.LOST
-
-
-func _target_los_lost() -> void:
-	var npc := agent as Npc
-	npc.current_chase_status = ChaseStatus.LOST
