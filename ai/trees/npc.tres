@@ -212,6 +212,9 @@ script = ExtResource("3_387kw")
 [sub_resource type="BTAction" id="BTAction_fk3gn"]
 script = ExtResource("6_10nmm")
 
+[sub_resource type="BTAlwaysSucceed" id="BTAlwaysSucceed_jkm0k"]
+children = [SubResource("BTAction_fk3gn")]
+
 [sub_resource type="BTAction" id="BTAction_hi1g5"]
 script = ExtResource("7_wktu6")
 
@@ -224,7 +227,7 @@ script = ExtResource("9_jkm0k")
 [sub_resource type="BTFail" id="BTFail_jkm0k"]
 
 [sub_resource type="BTSequence" id="BTSequence_ie4eg"]
-children = [SubResource("BTAction_fk3gn"), SubResource("BTAction_hi1g5"), SubResource("BTAction_ie4eg"), SubResource("BTAction_88ikc"), SubResource("BTFail_jkm0k")]
+children = [SubResource("BTAlwaysSucceed_jkm0k"), SubResource("BTAction_hi1g5"), SubResource("BTAction_ie4eg"), SubResource("BTAction_88ikc"), SubResource("BTFail_jkm0k")]
 
 [sub_resource type="BTParallel" id="BTParallel_hi1g5"]
 children = [SubResource("BTAction_1l1bu"), SubResource("BTSequence_ie4eg")]
