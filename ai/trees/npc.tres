@@ -15,6 +15,8 @@
 [ext_resource type="Script" uid="uid://86a7ivjc1t0" path="res://ai/tasks/detection/check_for_suspicious_noise.gd" id="7_u5yni"]
 [ext_resource type="Script" uid="uid://d3uta0jiu1qr3" path="res://ai/tasks/detection/check_for_no_suspicion.gd" id="8_5a506"]
 [ext_resource type="Script" uid="uid://uqfxpll31hlv" path="res://ai/tasks/detection/check_for_impact_noise.gd" id="9_8txrs"]
+[ext_resource type="Script" uid="uid://dy52kn45spwxp" path="res://ai/tasks/alerted2.gd" id="13_qmw1r"]
+[ext_resource type="Script" uid="uid://dpxvdutt6g4j6" path="res://ai/tasks/alerted3.gd" id="14_10nmm"]
 [ext_resource type="Script" uid="uid://dyeca47jwxg68" path="res://ai/tasks/detection/check_for_bumping_into_hostile.gd" id="14_o78uj"]
 [ext_resource type="Script" uid="uid://ber80hgtk6jx3" path="res://ai/tasks/idling/get_patrol_point.gd" id="14_un25s"]
 [ext_resource type="Script" uid="uid://7cy0tc8r4nyp" path="res://ai/tasks/patrolling2.gd" id="17_rbxii"]
@@ -339,6 +341,12 @@ sound = 1
 [sub_resource type="BTAction" id="BTAction_sraln"]
 script = ExtResource("5_ft6dg")
 
+[sub_resource type="BTAction" id="BTAction_j8v1u"]
+script = ExtResource("13_qmw1r")
+
+[sub_resource type="BTAction" id="BTAction_ryyo6"]
+script = ExtResource("14_10nmm")
+
 [sub_resource type="BBVariant" id="BBVariant_u5yni"]
 type = 1
 saved_value = false
@@ -354,7 +362,7 @@ sound = 2
 
 [sub_resource type="BTSequence" id="BTSequence_5a506"]
 custom_name = "Alerted"
-children = [SubResource("BTCheckVar_mywps"), SubResource("BTAction_rbxii"), SubResource("BTAction_sraln"), SubResource("BTSetVar_8txrs"), SubResource("BTAction_67ndc")]
+children = [SubResource("BTCheckVar_mywps"), SubResource("BTAction_rbxii"), SubResource("BTAction_sraln"), SubResource("BTAction_j8v1u"), SubResource("BTAction_ryyo6"), SubResource("BTSetVar_8txrs"), SubResource("BTAction_67ndc")]
 
 [sub_resource type="BTAction" id="BTAction_5a506"]
 script = ExtResource("9_8txrs")
