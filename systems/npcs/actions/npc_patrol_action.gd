@@ -8,31 +8,19 @@ enum TravelStatus { RUNNING, WAITING }
 var _started: bool
 var _current_travel_status: TravelStatus
 
-var _patrol_wait_timer: Timer
-
 @onready var npc: Npc = $".."
-
-
-func _enter_tree() -> void:
-	_patrol_wait_timer = Timer.new()
-	_patrol_wait_timer.wait_time = patrol_point_wait_time
-	_patrol_wait_timer.one_shot = true
-	_patrol_wait_timer.timeout.connect(_resume_patrolling)
-	add_child(_patrol_wait_timer)
 
 
 func save_state() -> Dictionary:
 	var state := Dictionary()
 	state[&"started"] = _started
 	state[&"current_travel_status"] = _current_travel_status
-	SaveUtils.save_timer(state, &"patrol_wait_timer", _patrol_wait_timer)
 	return state
 
 
 func load_state(state: Dictionary) -> void:
 	_started = state.get(&"started", false)
 	_current_travel_status = state.get(&"current_travel_status", TravelStatus.RUNNING)
-	SaveUtils.load_timer(state, &"patrol_wait_timer", _patrol_wait_timer)
 
 
 func start() -> void:
@@ -44,11 +32,17 @@ func start() -> void:
 
 
 func stop() -> void:
-	_patrol_wait_timer.stop()
+	npc.patrol_wait_timer = 0.0
 	_started = false
 
 
 func physics_process(delta: float) -> void:
+	if npc.patrol_wait_timer > 0:
+		npc.patrol_wait_timer -= delta
+		if npc.patrol_wait_timer <= 0.0:
+			npc.patrol_wait_timer = 0.0
+			_resume_patrolling()
+
 	match _current_travel_status:
 		TravelStatus.WAITING:
 			npc.stop_moving(delta)
@@ -68,7 +62,7 @@ func _running(delta: float) -> void:
 
 
 func _wait_at_patrol_point() -> void:
-	_patrol_wait_timer.start()
+	npc.patrol_wait_timer = patrol_point_wait_time
 	_current_travel_status = TravelStatus.WAITING
 
 

@@ -16,21 +16,9 @@ var given_up: bool
 
 var _started: bool
 
-var _reacquire_timer: Timer
-var _first_wait_timer: Timer
-var _second_wait_timer: Timer
-var _stuck_timer: Timer
-
 var _head: LookAtModifier3D
 
 @onready var npc: Npc = $".."
-
-
-func _enter_tree() -> void:
-	_first_wait_timer = _create_timer(wait_at_first_point, _search_next_point)
-	_second_wait_timer = _create_timer(end_search_after_second_point, _end_search)
-	_reacquire_timer = _create_timer(reacquire_time, _start_chasing)
-	_stuck_timer = _create_timer(end_search_if_stuck_for, _end_search)
 
 
 func save_state() -> Dictionary:
@@ -38,10 +26,6 @@ func save_state() -> Dictionary:
 	state[&"started"] = _started
 	state[&"target_reacquired"] = target_reacquired
 	state[&"given_up"] = given_up
-	SaveUtils.save_timer(state, &"reacquire_timer", _reacquire_timer)
-	SaveUtils.save_timer(state, &"first_wait_timer", _first_wait_timer)
-	SaveUtils.save_timer(state, &"second_wait_timer", _second_wait_timer)
-	SaveUtils.save_timer(state, &"stuck_timer", _stuck_timer)
 	return state
 
 
@@ -49,10 +33,6 @@ func load_state(state: Dictionary) -> void:
 	_started = state.get(&"started", false)
 	target_reacquired = state.get(&"target_reacquired", false)
 	given_up = state.get(&"given_up", false)
-	SaveUtils.load_timer(state, &"reacquire_timer", _reacquire_timer)
-	SaveUtils.load_timer(state, &"first_wait_timer", _first_wait_timer)
-	SaveUtils.load_timer(state, &"second_wait_timer", _second_wait_timer)
-	SaveUtils.load_timer(state, &"stuck_timer", _stuck_timer)
 
 
 func start() -> void:
@@ -76,10 +56,10 @@ func start() -> void:
 func stop() -> void:
 	npc.nav_agent.target_reached.disconnect(_on_reached_target)
 
-	_first_wait_timer.stop()
-	_second_wait_timer.stop()
-	_reacquire_timer.stop()
-	_stuck_timer.stop()
+	npc.search_first_wait_timer = 0.0
+	npc.search_second_wait_timer = 0.0
+	npc.search_reacquire_timer = 0.0
+	npc.search_stuck_timer = 0.0
 
 	searching_look_ahead_pivot.rotation_degrees.y = 0
 	_head.target_node = NodePath("")
@@ -93,37 +73,58 @@ func physics_process(delta: float) -> void:
 		_end_search()
 		return
 
+	if npc.search_first_wait_timer > 0:
+		npc.search_first_wait_timer -= delta
+		if npc.search_first_wait_timer <= 0.0:
+			npc.search_first_wait_timer = 0.0
+			_search_next_point()
+	if npc.search_second_wait_timer > 0:
+		npc.search_second_wait_timer -= delta
+		if npc.search_second_wait_timer <= 0.0:
+			npc.search_second_wait_timer = 0.0
+			_end_search()
+	if npc.search_reacquire_timer > 0:
+		npc.search_reacquire_timer -= delta
+		if npc.search_reacquire_timer <= 0.0:
+			npc.search_reacquire_timer = 0.0
+			_start_chasing()
+	if npc.search_stuck_timer > 0:
+		npc.search_stuck_timer -= delta
+		if npc.search_stuck_timer <= 0.0:
+			npc.search_stuck_timer = 0.0
+			_end_search()
+
 	_sight_detection_check()
 	if npc.nav_agent.is_target_reached():
 		npc.stop_moving(delta)
 	else:
-		if _reacquire_timer.is_stopped():
+		if npc.search_reacquire_timer <= 0.0:
 			_turn_head(delta)
 			npc.move_npc_to_next_position(delta)
 
-		if not npc.nav_agent.is_target_reachable() and _stuck_timer.is_stopped():
-			_stuck_timer.start()
+		if not npc.nav_agent.is_target_reachable() and npc.search_stuck_timer <= 0.0:
+			npc.search_stuck_timer = end_search_if_stuck_for
 
 
 func _sight_detection_check() -> void:
 	if sight_detection.check_los_to(npc.chase_target):
-		_stuck_timer.stop()
-		if _reacquire_timer.is_stopped():
+		npc.search_stuck_timer = 0.0
+		if npc.search_reacquire_timer <= 0.0:
 			_head.target_node = npc.chase_target.head.get_path()
 			npc.play_sound(npc.sounds.i_see_you_sound)
-			_reacquire_timer.start()
+			npc.search_reacquire_timer = reacquire_time
 	else:
 		_head.target_node = searching_look_ahead.get_path()
-		_reacquire_timer.stop()
+		npc.search_reacquire_timer = 0.0
 
 
 func _on_reached_target() -> void:
 	if npc.need_to_check_broken_los_point:
 		npc.need_to_check_broken_los_point = false
-		_first_wait_timer.start()
+		npc.search_first_wait_timer = wait_at_first_point
 	elif npc.need_to_check_last_known_target_point:
 		npc.need_to_check_last_known_target_point = false
-		_second_wait_timer.start()
+		npc.search_second_wait_timer = end_search_after_second_point
 
 
 func _search_next_point() -> void:
@@ -147,19 +148,3 @@ func _start_chasing() -> void:
 
 func _end_search() -> void:
 	given_up = true
-
-
-func _create_timer(wait_time: float, call_on_timeout: Callable) -> Timer:
-	var timer := Timer.new()
-	timer.wait_time = wait_time
-	timer.one_shot = true
-	timer.timeout.connect(call_on_timeout)
-	add_child(timer)
-	return timer
-
-
-func _create_debug_label(text: String) -> Label3D:
-	var label := Label3D.new()
-	label.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
-	label.text = text
-	return label

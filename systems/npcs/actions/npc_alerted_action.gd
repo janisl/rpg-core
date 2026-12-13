@@ -7,30 +7,19 @@ extends Node
 var has_given_up: bool
 
 var _started: bool
-var _shock_timer: Timer
-var _give_up_timer: Timer
 
 @onready var npc: Npc = $".."
-
-
-func _enter_tree() -> void:
-	_shock_timer = _create_timer(initial_shock_time, _start_moving)
-	_give_up_timer = _create_timer(wait_time_once_reached, _give_up)
 
 
 func save_state() -> Dictionary:
 	var state := Dictionary()
 	state[&"started"] = _started
-	SaveUtils.save_timer(state, &"shock_timer", _shock_timer)
-	SaveUtils.save_timer(state, &"give_up_timer", _give_up_timer)
 	state[&"has_given_up"] = has_given_up
 	return state
 
 
 func load_state(state: Dictionary) -> void:
 	_started = state.get(&"started", false)
-	SaveUtils.load_timer(state, &"shock_timer", _shock_timer)
-	SaveUtils.load_timer(state, &"give_up_timer", _give_up_timer)
 	has_given_up = state.get(&"has_given_up", false)
 
 
@@ -39,17 +28,28 @@ func start() -> void:
 		return
 	_started = true
 	has_given_up = false
-	_shock_timer.start()
+	npc.alerted_shock_timer = initial_shock_time
 
 
 func stop() -> void:
-	_shock_timer.stop()
-	_give_up_timer.stop()
+	npc.alerted_shock_timer = 0.0
+	npc.alerted_give_up_timer = 0.0
 	_started = false
 
 
 func physics_process(delta: float) -> void:
-	if not _shock_timer.is_stopped() or not _give_up_timer.is_stopped():
+	if npc.alerted_shock_timer > 0:
+		npc.alerted_shock_timer -= delta
+		if npc.alerted_shock_timer <= 0.0:
+			npc.alerted_shock_timer = 0.0
+			_start_moving()
+	if npc.alerted_give_up_timer > 0:
+		npc.alerted_give_up_timer -= delta
+		if npc.alerted_give_up_timer <= 0.0:
+			npc.alerted_give_up_timer = 0.0
+			_give_up()
+
+	if npc.alerted_shock_timer > 0.0 or npc.alerted_give_up_timer > 0.0:
 		npc.face_direction(npc.alert_target)
 
 	if not npc.nav_agent.is_target_reached():
@@ -57,8 +57,8 @@ func physics_process(delta: float) -> void:
 	else:
 		npc.stop_moving(delta)
 
-	if _shock_timer.is_stopped() and (npc.nav_agent.is_target_reached() or not npc.nav_agent.is_target_reachable()) and _give_up_timer.is_stopped():
-		_give_up_timer.start()
+	if npc.alerted_shock_timer <= 0.0 and (npc.nav_agent.is_target_reached() or not npc.nav_agent.is_target_reachable()) and npc.alerted_give_up_timer <= 0.0:
+		npc.alerted_give_up_timer = wait_time_once_reached
 
 
 func _start_moving() -> void:
@@ -67,12 +67,3 @@ func _start_moving() -> void:
 
 func _give_up() -> void:
 	has_given_up = true
-
-
-func _create_timer(wait_time: float, call_on_timeout: Callable) -> Timer:
-	var timer := Timer.new()
-	timer.wait_time = wait_time
-	timer.one_shot = true
-	timer.timeout.connect(call_on_timeout)
-	add_child(timer)
-	return timer

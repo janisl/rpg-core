@@ -10,40 +10,20 @@ enum ChaseStatus { CHASING, CAUGHT, WAITING, LOST }
 @export var face_target_while_waiting := true
 
 var _started: bool
-var _chase_wait_timer: Timer
-var _los_broken_timer: Timer
 var _current_chase_status: ChaseStatus
 
 @onready var npc: Npc = $".."
 
 
-func _enter_tree() -> void:
-	_chase_wait_timer = Timer.new()
-	_chase_wait_timer.wait_time = giveup_chase_time
-	_chase_wait_timer.one_shot = true
-	_chase_wait_timer.timeout.connect(_stop_chasing)
-	add_child(_chase_wait_timer)
-
-	_los_broken_timer = Timer.new()
-	_los_broken_timer.wait_time = wait_after_broken_los_time
-	_los_broken_timer.one_shot = true
-	_los_broken_timer.timeout.connect(_target_los_lost)
-	add_child(_los_broken_timer)
-
-
 func save_state() -> Dictionary:
 	var state := Dictionary()
 	state[&"started"] = _started
-	SaveUtils.save_timer(state, &"chase_wait_timer", _chase_wait_timer)
-	SaveUtils.save_timer(state, &"los_broken_timer", _los_broken_timer)
 	state[&"current_chase_status"] = _current_chase_status
 	return state
 
 
 func load_state(state: Dictionary) -> void:
 	_started = state.get(&"started", false)
-	SaveUtils.load_timer(state, &"chase_wait_timer", _chase_wait_timer)
-	SaveUtils.load_timer(state, &"los_broken_timer", _los_broken_timer)
 	_current_chase_status = state.get(&"current_chase_status", ChaseStatus.CHASING)
 
 
@@ -60,8 +40,8 @@ func start() -> void:
 
 
 func stop() -> void:
-	_chase_wait_timer.stop()
-	_los_broken_timer.stop()
+	npc.chase_wait_timer = 0.0
+	npc.chase_los_broken_timer = 0.0
 	_started = false
 
 
@@ -69,10 +49,21 @@ func physics_process(delta: float) -> ChaseStatus:
 	if not npc.has_valid_chase_target():
 		return ChaseStatus.LOST
 
+	if npc.chase_wait_timer > 0:
+		npc.chase_wait_timer -= delta
+		if npc.chase_wait_timer <= 0.0:
+			npc.chase_wait_timer = 0.0
+			_stop_chasing()
+	if npc.chase_los_broken_timer > 0:
+		npc.chase_los_broken_timer -= delta
+		if npc.chase_los_broken_timer <= 0.0:
+			npc.chase_los_broken_timer = 0.0
+			_target_los_lost()
+
 	var can_see_target := npc.sight_detection.check_los_to(npc.chase_target)
 	if can_see_target:
 		npc.head_turner.active = true
-		_los_broken_timer.stop()
+		npc.chase_los_broken_timer = 0.0
 
 		var distance_to_target := npc.global_position.distance_to(npc.chase_target.global_position)
 		var ranged_distance := _get_wieldable_range()
@@ -82,10 +73,10 @@ func physics_process(delta: float) -> ChaseStatus:
 			_current_chase_status = ChaseStatus.CAUGHT
 	else:
 		npc.head_turner.active = false
-		if _los_broken_timer.is_stopped() and _chase_wait_timer.is_stopped():
+		if npc.chase_los_broken_timer <= 0.0 and npc.chase_wait_timer <= 0.0:
 			npc.broken_los_point = npc.chase_target.global_position
 			npc.need_to_check_broken_los_point = true
-			_los_broken_timer.start()
+			npc.chase_los_broken_timer = wait_after_broken_los_time
 
 	match _current_chase_status:
 		ChaseStatus.CHASING:
@@ -99,7 +90,7 @@ func physics_process(delta: float) -> ChaseStatus:
 
 			npc.set_navigation_target(npc.chase_target.global_position, Npc.TargetType.CHASE)
 			if npc.nav_agent.is_target_reachable():
-				_chase_wait_timer.stop()
+				npc.chase_wait_timer = 0.0
 				_current_chase_status = ChaseStatus.CHASING
 
 		ChaseStatus.LOST:
@@ -125,7 +116,7 @@ func _get_wieldable_range() -> float:
 
 func _start_waiting() -> void:
 	_current_chase_status = ChaseStatus.WAITING
-	_chase_wait_timer.start()
+	npc.chase_wait_timer = giveup_chase_time
 
 
 func _stop_chasing() -> void:
