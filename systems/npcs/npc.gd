@@ -204,11 +204,6 @@ var _attention_marker: AttentionMarker
 @onready var footstep_player: FootstepPlayer = $FootstepPlayer
 @onready var audio: AudioStreamPlayer3D = $Audio
 @onready var behavior: BTPlayer = $Behavior
-@onready var patrol_action: NpcPatrolAction = $PatrolAction
-@onready var chase_action: NpcChaseAction = $ChaseAction
-@onready var attack_action: NpcAttackAction = $AttackAction
-@onready var search_action: NpcSearchAction = $SearchAction
-@onready var alerted_action: NpcAlertedAction = $AlertedAction
 @onready var collision_shape: CollisionShape3D = $CollisionShape
 @onready var physical_bone_simulator: PhysicalBoneSimulator3D = $Rig/GeneralSkeleton/PhysicalBoneSimulator
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
