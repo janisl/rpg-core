@@ -3,10 +3,7 @@
 [ext_resource type="Script" uid="uid://443ic7ubkicy" path="res://ai/tasks/attacking.gd" id="1_2b0tu"]
 [ext_resource type="Script" uid="uid://k0g6ys2088b1" path="res://ai/tasks/chasing.gd" id="1_so0uu"]
 [ext_resource type="Script" uid="uid://b1whddyu2qo0n" path="res://ai/tasks/searching.gd" id="3_387kw"]
-[ext_resource type="Script" uid="uid://djqk1qptepkbp" path="res://ai/tasks/investigating.gd" id="4_78wb1"]
 [ext_resource type="Script" uid="uid://cbxuwjo3dbb3s" path="res://ai/tasks/detection/reset_detection.gd" id="4_llaco"]
-[ext_resource type="Script" uid="uid://uwhem0oe84ai" path="res://ai/tasks/patrolling.gd" id="6_1l1bu"]
-[ext_resource type="Script" uid="uid://b4jrquh0d4hnl" path="res://ai/tasks/searching2.gd" id="6_10nmm"]
 [ext_resource type="Script" uid="uid://b6v7eoxuarjo2" path="res://ai/tasks/presentation/set_upper_body.gd" id="6_llaco"]
 [ext_resource type="Script" uid="uid://t78cpmydttxu" path="res://ai/tasks/detection/check_for_agro_target.gd" id="6_mywps"]
 [ext_resource type="Script" uid="uid://3hle1rja3d1" path="res://ai/tasks/detection/check_for_suspicious_sight_target.gd" id="6_nsq48"]
@@ -14,11 +11,10 @@
 [ext_resource type="Script" uid="uid://cp6sqd1c2wb3i" path="res://ai/tasks/idle.gd" id="7_sraln"]
 [ext_resource type="Script" uid="uid://86a7ivjc1t0" path="res://ai/tasks/detection/check_for_suspicious_noise.gd" id="7_u5yni"]
 [ext_resource type="Script" uid="uid://d3uta0jiu1qr3" path="res://ai/tasks/detection/check_for_no_suspicion.gd" id="8_5a506"]
-[ext_resource type="Script" uid="uid://bo6sdcr8ttxl0" path="res://ai/tasks/searching4.gd" id="8_toeif"]
 [ext_resource type="Script" uid="uid://uqfxpll31hlv" path="res://ai/tasks/detection/check_for_impact_noise.gd" id="9_8txrs"]
-[ext_resource type="Script" uid="uid://dy52kn45spwxp" path="res://ai/tasks/alerted2.gd" id="13_qmw1r"]
 [ext_resource type="Script" uid="uid://dyeca47jwxg68" path="res://ai/tasks/detection/check_for_bumping_into_hostile.gd" id="14_o78uj"]
 [ext_resource type="Script" uid="uid://ber80hgtk6jx3" path="res://ai/tasks/idling/get_patrol_point.gd" id="14_un25s"]
+[ext_resource type="Script" uid="uid://lkw32weg1oe" path="res://ai/tasks/movement/move_to_point.gd" id="19_qmw1r"]
 [ext_resource type="Script" uid="uid://boc280t7fv12g" path="res://ai/tasks/movement/stand_waiting.gd" id="24_yge1u"]
 
 [sub_resource type="BlackboardPlan" id="BlackboardPlan_lpdai"]
@@ -215,7 +211,9 @@ variable = &"need_to_check_broken_los_point"
 value = SubResource("BBVariant_jkm0k")
 
 [sub_resource type="BTAction" id="BTAction_fk3gn"]
-script = ExtResource("6_10nmm")
+script = ExtResource("19_qmw1r")
+point_var = &"broken_los_point"
+debug_target_type = 3
 
 [sub_resource type="BTAlwaysSucceed" id="BTAlwaysSucceed_jkm0k"]
 children = [SubResource("BTAction_fk3gn")]
@@ -250,7 +248,9 @@ variable = &"need_to_check_last_known_target_point"
 value = SubResource("BBVariant_k21yx")
 
 [sub_resource type="BTAction" id="BTAction_ie4eg"]
-script = ExtResource("8_toeif")
+script = ExtResource("19_qmw1r")
+point_var = &"last_known_target_point"
+debug_target_type = 4
 
 [sub_resource type="BTAction" id="BTAction_k3q3v"]
 script = ExtResource("24_yge1u")
@@ -338,8 +338,14 @@ sound = 3
 script = ExtResource("6_llaco")
 posture = 1
 
-[sub_resource type="BTAction" id="BTAction_ft6dg"]
-script = ExtResource("4_78wb1")
+[sub_resource type="BTAction" id="BTAction_x10hl"]
+script = ExtResource("19_qmw1r")
+point_var = &"investigate_target"
+debug_target_type = 2
+
+[sub_resource type="BTRepeat" id="BTRepeat_xurgc"]
+forever = true
+children = [SubResource("BTAction_x10hl")]
 
 [sub_resource type="BTAction" id="BTAction_llaco"]
 script = ExtResource("6_mywps")
@@ -379,7 +385,7 @@ children = [SubResource("BTAction_qmw1r"), SubResource("BTSetVar_o78uj")]
 children = [SubResource("BTSequence_10nmm")]
 
 [sub_resource type="BTParallel" id="BTParallel_rbxii"]
-children = [SubResource("BTAction_ft6dg"), SubResource("BTRepeatUntilSuccess_un25s"), SubResource("BTRepeatUntilSuccess_wktu6")]
+children = [SubResource("BTRepeat_xurgc"), SubResource("BTRepeatUntilSuccess_un25s"), SubResource("BTRepeatUntilSuccess_wktu6")]
 
 [sub_resource type="BTSequence" id="BTSequence_1pv20"]
 custom_name = "Investigating"
@@ -415,7 +421,12 @@ timer_var = &"alerted_shock_timer"
 face_target_var = &"alert_target"
 
 [sub_resource type="BTAction" id="BTAction_j8v1u"]
-script = ExtResource("13_qmw1r")
+script = ExtResource("19_qmw1r")
+point_var = &"alert_target"
+debug_target_type = 1
+
+[sub_resource type="BTAlwaysSucceed" id="BTAlwaysSucceed_ryyo6"]
+children = [SubResource("BTAction_j8v1u")]
 
 [sub_resource type="BTAction" id="BTAction_tb6fl"]
 script = ExtResource("24_yge1u")
@@ -438,7 +449,7 @@ sound = 2
 
 [sub_resource type="BTSequence" id="BTSequence_5a506"]
 custom_name = "Alerted"
-children = [SubResource("BTCheckVar_mywps"), SubResource("BTAction_rbxii"), SubResource("BTAction_ryyo6"), SubResource("BTAction_j8v1u"), SubResource("BTAction_tb6fl"), SubResource("BTSetVar_8txrs"), SubResource("BTAction_67ndc")]
+children = [SubResource("BTCheckVar_mywps"), SubResource("BTAction_rbxii"), SubResource("BTAction_ryyo6"), SubResource("BTAlwaysSucceed_ryyo6"), SubResource("BTAction_tb6fl"), SubResource("BTSetVar_8txrs"), SubResource("BTAction_67ndc")]
 
 [sub_resource type="BTAction" id="BTAction_5a506"]
 script = ExtResource("9_8txrs")
@@ -493,9 +504,10 @@ target_var = "chase_target"
 [sub_resource type="BTRepeatUntilSuccess" id="BTRepeatUntilSuccess_sd5tc"]
 children = [SubResource("BTAction_peovs")]
 
-[sub_resource type="BTAction" id="BTAction_khe27"]
-script = ExtResource("6_1l1bu")
-patrol_point_var = "patrol_point"
+[sub_resource type="BTAction" id="BTAction_xxhpe"]
+script = ExtResource("19_qmw1r")
+point_var = &"patrol_point"
+fail_early_when_not_reachable = true
 
 [sub_resource type="BTAction" id="BTAction_1n8sg"]
 script = ExtResource("14_un25s")
@@ -504,12 +516,15 @@ patrol_point_var = &"patrol_point"
 [sub_resource type="BTAlwaysFail" id="BTAlwaysFail_k21yx"]
 children = [SubResource("BTAction_1n8sg")]
 
-[sub_resource type="BTAction" id="BTAction_xxhpe"]
-script = ExtResource("6_1l1bu")
-patrol_point_var = "patrol_point"
+[sub_resource type="BTAction" id="BTAction_vl5fk"]
+script = ExtResource("19_qmw1r")
+point_var = &"patrol_point"
+
+[sub_resource type="BTAlwaysSucceed" id="BTAlwaysSucceed_x10hl"]
+children = [SubResource("BTAction_vl5fk")]
 
 [sub_resource type="BTSelector" id="BTSelector_j8v1u"]
-children = [SubResource("BTAction_khe27"), SubResource("BTAlwaysFail_k21yx"), SubResource("BTAction_xxhpe")]
+children = [SubResource("BTAction_xxhpe"), SubResource("BTAlwaysFail_k21yx"), SubResource("BTAlwaysSucceed_x10hl")]
 
 [sub_resource type="BTAction" id="BTAction_k21yx"]
 script = ExtResource("24_yge1u")

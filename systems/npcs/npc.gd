@@ -55,11 +55,6 @@ var alert_target: Vector3:
 		return behavior.blackboard.get_var(&"alert_target", Vector3.ZERO)
 	set(value):
 		behavior.blackboard.set_var(&"alert_target", value)
-var investigate_target: Vector3:
-	get:
-		return behavior.blackboard.get_var(&"investigate_target", Vector3.ZERO)
-	set(value):
-		behavior.blackboard.set_var(&"investigate_target", value)
 var chase_target: Actor:
 	get:
 		return behavior.blackboard.get_var(&"chase_target")
