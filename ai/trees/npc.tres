@@ -2,12 +2,12 @@
 
 [ext_resource type="Script" uid="uid://443ic7ubkicy" path="res://ai/tasks/attacking.gd" id="1_2b0tu"]
 [ext_resource type="Script" uid="uid://k0g6ys2088b1" path="res://ai/tasks/chasing.gd" id="1_so0uu"]
-[ext_resource type="Script" uid="uid://b1whddyu2qo0n" path="res://ai/tasks/searching.gd" id="3_387kw"]
 [ext_resource type="Script" uid="uid://cbxuwjo3dbb3s" path="res://ai/tasks/detection/reset_detection.gd" id="4_llaco"]
 [ext_resource type="Script" uid="uid://bveh38npv8h3a" path="res://ai/tasks/movement/set_movement_speed.gd" id="5_rbxii"]
 [ext_resource type="Script" uid="uid://b6v7eoxuarjo2" path="res://ai/tasks/presentation/set_upper_body.gd" id="6_llaco"]
 [ext_resource type="Script" uid="uid://t78cpmydttxu" path="res://ai/tasks/detection/check_for_agro_target.gd" id="6_mywps"]
 [ext_resource type="Script" uid="uid://3hle1rja3d1" path="res://ai/tasks/detection/check_for_suspicious_sight_target.gd" id="6_nsq48"]
+[ext_resource type="Script" uid="uid://b1whddyu2qo0n" path="res://ai/tasks/combat/reacquire_target.gd" id="6_rbxii"]
 [ext_resource type="Script" uid="uid://0cschx3wu4aj" path="res://ai/tasks/presentation/play_npc_sound.gd" id="7_1pv20"]
 [ext_resource type="Script" uid="uid://cp6sqd1c2wb3i" path="res://ai/tasks/idle.gd" id="7_sraln"]
 [ext_resource type="Script" uid="uid://86a7ivjc1t0" path="res://ai/tasks/detection/check_for_suspicious_noise.gd" id="7_u5yni"]
@@ -181,6 +181,7 @@ script = ExtResource("6_llaco")
 posture = 1
 
 [sub_resource type="BTSequence" id="BTSequence_jkm0k"]
+custom_name = "Initialize chase"
 children = [SubResource("BTCheckVar_qmw1r"), SubResource("BTSetVar_wktu6"), SubResource("BTAction_o78uj"), SubResource("BTAction_jkm0k")]
 
 [sub_resource type="BTAlwaysSucceed" id="BTAlwaysSucceed_yge1u"]
@@ -203,18 +204,20 @@ children = [SubResource("BTAction_ibot5"), SubResource("BTAction_387kw"), SubRes
 script = ExtResource("7_1pv20")
 sound = 6
 
-[sub_resource type="BTAction" id="BTAction_6xi6g"]
-script = ExtResource("5_rbxii")
-
 [sub_resource type="BTAction" id="BTAction_1l1bu"]
-script = ExtResource("3_387kw")
+script = ExtResource("6_rbxii")
+timer_var = &"search_reacquire_timer"
+target_var = &"chase_target"
 
 [sub_resource type="BTAction" id="BTAction_xurgc"]
 script = ExtResource("7_1pv20")
 sound = 7
 
 [sub_resource type="BTSequence" id="BTSequence_ajycj"]
-children = [SubResource("BTAction_l4t0f"), SubResource("BTAction_6xi6g"), SubResource("BTAction_1l1bu"), SubResource("BTAction_xurgc")]
+children = [SubResource("BTAction_l4t0f"), SubResource("BTAction_1l1bu"), SubResource("BTAction_xurgc")]
+
+[sub_resource type="BTAction" id="BTAction_6xi6g"]
+script = ExtResource("5_rbxii")
 
 [sub_resource type="BBVariant" id="BBVariant_jkm0k"]
 type = 1
@@ -295,12 +298,13 @@ value = SubResource("BBVariant_yge1u")
 [sub_resource type="BTFail" id="BTFail_jkm0k"]
 
 [sub_resource type="BTSequence" id="BTSequence_ie4eg"]
-children = [SubResource("BTAlwaysSucceed_j8v1u"), SubResource("BTSetVar_k21yx"), SubResource("BTSelector_k3q3v"), SubResource("BTSetVar_peovs"), SubResource("BTFail_jkm0k")]
+children = [SubResource("BTAction_6xi6g"), SubResource("BTAlwaysSucceed_j8v1u"), SubResource("BTSetVar_k21yx"), SubResource("BTSelector_k3q3v"), SubResource("BTSetVar_peovs"), SubResource("BTFail_jkm0k")]
 
 [sub_resource type="BTAction" id="BTAction_ajycj"]
 script = ExtResource("8_un25s")
 
 [sub_resource type="BTParallel" id="BTParallel_hi1g5"]
+custom_name = "Searching"
 children = [SubResource("BTSequence_ajycj"), SubResource("BTSequence_ie4eg"), SubResource("BTAction_ajycj")]
 
 [sub_resource type="BTAction" id="BTAction_wktu6"]
@@ -330,6 +334,7 @@ value = SubResource("BBVariant_peovs")
 [sub_resource type="BTFail" id="BTFail_llaco"]
 
 [sub_resource type="BTSequence" id="BTSequence_toeif"]
+custom_name = "Finish combat"
 children = [SubResource("BTAction_wktu6"), SubResource("BTAction_toeif"), SubResource("BTSetVar_rbxii"), SubResource("BTSetVar_sd5tc"), SubResource("BTFail_llaco")]
 
 [sub_resource type="BTSelector" id="BTSelector_sraln"]
