@@ -64,36 +64,6 @@ var chase_target: Actor:
 var move_speed := 2.0
 var last_reachable_path: Vector3
 
-var need_to_check_broken_los_point: bool:
-	get:
-		return behavior.blackboard.get_var(&"need_to_check_broken_los_point", false)
-	set(value):
-		behavior.blackboard.set_var(&"need_to_check_broken_los_point", value)
-var broken_los_point: Vector3:
-	get:
-		return behavior.blackboard.get_var(&"broken_los_point", Vector3.ZERO)
-	set(value):
-		behavior.blackboard.set_var(&"broken_los_point", value)
-
-var chase_wait_timer: float:
-	get:
-		return behavior.blackboard.get_var(&"chase_wait_timer", 0.0)
-	set(value):
-		behavior.blackboard.set_var(&"chase_wait_timer", value)
-var chase_los_broken_timer: float:
-	get:
-		return behavior.blackboard.get_var(&"chase_los_broken_timer", 0.0)
-	set(value):
-		behavior.blackboard.set_var(&"chase_los_broken_timer", value)
-
-var can_see_target: bool:
-	get:
-		return behavior.blackboard.get_var(&"can_see_target", false)
-	set(value):
-		behavior.blackboard.set_var(&"can_see_target", value)
-
-var _health: HealthAttribute
-
 var _weapon_data: WeaponData
 var _weapon: Weapon
 var _weapon_third_person: ThirdPersonWieldable
@@ -129,14 +99,13 @@ var _attention_marker: AttentionMarker
 func _ready() -> void:
 	add_to_group("persist")
 	_spawn_weapon()
-	_find_health_attribute()
 	_create_attention_marker.call_deferred()
 	nav_agent.velocity_computed.connect(_on_velocity_computed)
 	_enable_interactions(false)
 
 
 func _physics_process(delta: float) -> void:
-	if not _health.is_alive:
+	if not health_attribute.is_alive:
 		return
 
 	if not is_on_floor():
@@ -292,15 +261,6 @@ func is_hostile_towards(node: Node3D) -> bool:
 	return false
 
 
-func has_valid_chase_target() -> bool:
-	if not chase_target:
-		return false
-	if not is_hostile_towards(chase_target):
-		chase_target = null
-		return false
-	return true
-
-
 func save_state() -> Dictionary:
 	var state := super()
 	SaveUtils.save_behavior_tree(state, &"behavior", behavior)
@@ -365,10 +325,6 @@ func _can_attack_with_weapon() -> bool:
 	if _weapon_data.weapon_range <= 0.0:
 		return true
 	return not _weapon._fire_rate_timer > 0
-
-
-func _find_health_attribute() -> void:
-	_health = find_children("", "HealthAttribute", true).front()
 
 
 func _on_health_attribute_damage_taken(hit_info: HitInfo) -> void:

@@ -1,6 +1,5 @@
 [gd_resource type="BehaviorTree" format=3 uid="uid://cs475p3slskbh"]
 
-[ext_resource type="Script" uid="uid://k0g6ys2088b1" path="res://ai/tasks/chasing.gd" id="1_so0uu"]
 [ext_resource type="Script" uid="uid://cbxuwjo3dbb3s" path="res://ai/tasks/detection/reset_detection.gd" id="4_llaco"]
 [ext_resource type="Script" uid="uid://sgkltdv5os4c" path="res://ai/tasks/combat/can_fire_weapon.gd" id="4_wktu6"]
 [ext_resource type="Script" uid="uid://eqjfh21xntpv" path="res://ai/tasks/movement/move_towards_target.gd" id="5_qmw1r"]
@@ -20,6 +19,7 @@
 [ext_resource type="Script" uid="uid://cfpyy2huabyys" path="res://ai/tasks/presentation/turn_head.gd" id="8_un25s"]
 [ext_resource type="Script" uid="uid://uqfxpll31hlv" path="res://ai/tasks/detection/check_for_impact_noise.gd" id="9_8txrs"]
 [ext_resource type="Script" uid="uid://443ic7ubkicy" path="res://ai/tasks/combat/melee_attack.gd" id="9_toeif"]
+[ext_resource type="Script" uid="uid://k0g6ys2088b1" path="res://ai/tasks/combat/look_at_target.gd" id="9_yge1u"]
 [ext_resource type="Script" uid="uid://hrry2lusu2ia" path="res://ai/tasks/detection/check_los_to.gd" id="13_10nmm"]
 [ext_resource type="Script" uid="uid://dyeca47jwxg68" path="res://ai/tasks/detection/check_for_bumping_into_hostile.gd" id="14_o78uj"]
 [ext_resource type="Script" uid="uid://ber80hgtk6jx3" path="res://ai/tasks/idling/get_patrol_point.gd" id="14_un25s"]
@@ -250,7 +250,12 @@ custom_name = "Melee attack"
 children = [SubResource("BTAction_qfjeu"), SubResource("BTAction_so0uu")]
 
 [sub_resource type="BTAction" id="BTAction_387kw"]
-script = ExtResource("1_so0uu")
+script = ExtResource("9_yge1u")
+target_var = &"chase_target"
+timer_var = &"chase_los_broken_timer"
+can_see_var = &"can_see_target"
+save_target_var = &"broken_los_point"
+need_to_check_var = &"need_to_check_broken_los_point"
 
 [sub_resource type="BTAction" id="BTAction_ibot5"]
 script = ExtResource("5_rbxii")
