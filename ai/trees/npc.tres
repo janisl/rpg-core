@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://443ic7ubkicy" path="res://ai/tasks/attacking.gd" id="1_2b0tu"]
 [ext_resource type="Script" uid="uid://k0g6ys2088b1" path="res://ai/tasks/chasing.gd" id="1_so0uu"]
 [ext_resource type="Script" uid="uid://cbxuwjo3dbb3s" path="res://ai/tasks/detection/reset_detection.gd" id="4_llaco"]
+[ext_resource type="Script" uid="uid://eqjfh21xntpv" path="res://ai/tasks/movement/move_towards_target.gd" id="5_qmw1r"]
 [ext_resource type="Script" uid="uid://bveh38npv8h3a" path="res://ai/tasks/movement/set_movement_speed.gd" id="5_rbxii"]
 [ext_resource type="Script" uid="uid://d078xyg834fho" path="res://ai/tasks/combat/remember_last_reachable_path.gd" id="6_67ndc"]
 [ext_resource type="Script" uid="uid://b6v7eoxuarjo2" path="res://ai/tasks/presentation/set_upper_body.gd" id="6_llaco"]
@@ -218,11 +219,19 @@ speed = 1
 [sub_resource type="BTAction" id="BTAction_387kw"]
 script = ExtResource("1_so0uu")
 
+[sub_resource type="BTAction" id="BTAction_p3ywa"]
+script = ExtResource("5_qmw1r")
+target_var = &"chase_target"
+timer_var = &"chase_wait_timer"
+
+[sub_resource type="BTParallel" id="BTParallel_gg3s7"]
+children = [SubResource("BTAction_387kw"), SubResource("BTAction_p3ywa")]
+
 [sub_resource type="BTAction" id="BTAction_so0uu"]
 script = ExtResource("1_2b0tu")
 
 [sub_resource type="BTSequence" id="BTSequence_387kw"]
-children = [SubResource("BTCheckVar_j8v1u"), SubResource("BTAction_ibot5"), SubResource("BTAction_387kw"), SubResource("BTAction_so0uu")]
+children = [SubResource("BTCheckVar_j8v1u"), SubResource("BTAction_ibot5"), SubResource("BTParallel_gg3s7"), SubResource("BTAction_so0uu")]
 
 [sub_resource type="BBVariant" id="BBVariant_j8v1u"]
 type = 1

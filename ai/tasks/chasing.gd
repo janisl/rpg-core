@@ -2,9 +2,7 @@ extends BTAction
 
 @export var target_melee_distance := 1.5
 @export var target_ranged_distance_offset := 1.0
-@export var giveup_chase_time := 5.0
 @export var wait_after_broken_los_time := 3.0
-@export var face_target_while_waiting := true
 
 
 func _enter() -> void:
@@ -20,7 +18,6 @@ func _enter() -> void:
 
 func _exit() -> void:
 	var npc := agent as Npc
-	npc.chase_wait_timer = 0.0
 	npc.chase_los_broken_timer = 0.0
 	npc.chase_task_started = false
 
@@ -30,11 +27,6 @@ func _tick(delta: float) -> Status:
 	if not npc.has_valid_chase_target():
 		return FAILURE
 
-	if npc.chase_wait_timer > 0:
-		npc.chase_wait_timer -= delta
-		if npc.chase_wait_timer <= 0.0:
-			npc.chase_wait_timer = 0.0
-			return FAILURE
 	if npc.chase_los_broken_timer > 0:
 		npc.chase_los_broken_timer -= delta
 		if npc.chase_los_broken_timer <= 0.0:
@@ -58,21 +50,6 @@ func _tick(delta: float) -> Status:
 			npc.broken_los_point = npc.chase_target.global_position
 			npc.need_to_check_broken_los_point = true
 			npc.chase_los_broken_timer = wait_after_broken_los_time
-
-	npc.set_navigation_target(npc.chase_target.global_position, Npc.TargetType.CHASE)
-	if npc.chase_wait_timer > 0:
-		npc.stop_moving(delta)
-
-		if face_target_while_waiting:
-			npc.face_direction(npc.chase_target.global_position)
-
-		if npc.nav_agent.is_target_reachable():
-			npc.chase_wait_timer = 0.0
-	else:
-		if not npc.nav_agent.is_target_reachable():
-			npc.chase_wait_timer = giveup_chase_time
-
-		npc.move_npc_to_next_position(delta)
 
 	return RUNNING
 
