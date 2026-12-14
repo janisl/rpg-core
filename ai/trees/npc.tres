@@ -201,6 +201,13 @@ children = [SubResource("BTAction_387kw"), SubResource("BTAction_so0uu")]
 [sub_resource type="BTAction" id="BTAction_1l1bu"]
 script = ExtResource("3_387kw")
 
+[sub_resource type="BTAction" id="BTAction_xurgc"]
+script = ExtResource("7_1pv20")
+sound = 7
+
+[sub_resource type="BTSequence" id="BTSequence_ajycj"]
+children = [SubResource("BTAction_1l1bu"), SubResource("BTAction_xurgc")]
+
 [sub_resource type="BBVariant" id="BBVariant_jkm0k"]
 type = 1
 saved_value = true
@@ -283,7 +290,7 @@ value = SubResource("BBVariant_yge1u")
 children = [SubResource("BTAlwaysSucceed_j8v1u"), SubResource("BTSetVar_k21yx"), SubResource("BTSelector_k3q3v"), SubResource("BTSetVar_peovs"), SubResource("BTFail_jkm0k")]
 
 [sub_resource type="BTParallel" id="BTParallel_hi1g5"]
-children = [SubResource("BTAction_1l1bu"), SubResource("BTSequence_ie4eg")]
+children = [SubResource("BTSequence_ajycj"), SubResource("BTSequence_ie4eg")]
 
 [sub_resource type="BTAction" id="BTAction_wktu6"]
 script = ExtResource("4_llaco")
