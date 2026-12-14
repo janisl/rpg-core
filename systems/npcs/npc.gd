@@ -97,6 +97,7 @@ var _attention_marker: AttentionMarker
 
 
 func _ready() -> void:
+	super()
 	add_to_group("persist")
 	_spawn_weapon()
 	_create_attention_marker.call_deferred()
