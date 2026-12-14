@@ -17,7 +17,6 @@ func _enter() -> void:
 	if not npc.has_valid_chase_target():
 		return
 
-	npc.set_running_speed()
 	npc.current_chase_status = ChaseStatus.CHASING
 	npc.head_turner.target_node = npc.chase_target.get_path()
 

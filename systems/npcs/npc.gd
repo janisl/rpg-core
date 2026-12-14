@@ -111,11 +111,6 @@ var chase_task_started: bool:
 		return behavior.blackboard.get_var(&"chase_task_started", false)
 	set(value):
 		behavior.blackboard.set_var(&"chase_task_started", value)
-var search_started: bool:
-	get:
-		return behavior.blackboard.get_var(&"search_started", false)
-	set(value):
-		behavior.blackboard.set_var(&"search_started", value)
 var attack_did_attack: bool:
 	get:
 		return behavior.blackboard.get_var(&"attack_did_attack", false)
