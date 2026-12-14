@@ -1,11 +1,14 @@
 [gd_resource type="BehaviorTree" format=3 uid="uid://cs475p3slskbh"]
 
-[ext_resource type="Script" uid="uid://443ic7ubkicy" path="res://ai/tasks/attacking.gd" id="1_2b0tu"]
 [ext_resource type="Script" uid="uid://k0g6ys2088b1" path="res://ai/tasks/chasing.gd" id="1_so0uu"]
 [ext_resource type="Script" uid="uid://cbxuwjo3dbb3s" path="res://ai/tasks/detection/reset_detection.gd" id="4_llaco"]
+[ext_resource type="Script" uid="uid://sgkltdv5os4c" path="res://ai/tasks/combat/can_fire_weapon.gd" id="4_wktu6"]
 [ext_resource type="Script" uid="uid://eqjfh21xntpv" path="res://ai/tasks/movement/move_towards_target.gd" id="5_qmw1r"]
 [ext_resource type="Script" uid="uid://bveh38npv8h3a" path="res://ai/tasks/movement/set_movement_speed.gd" id="5_rbxii"]
+[ext_resource type="Script" uid="uid://bprtf781qbque" path="res://ai/tasks/combat/fire_weapon.gd" id="5_toeif"]
+[ext_resource type="Script" uid="uid://tnhb0awoq87g" path="res://ai/tasks/combat/stop_to_fire_weapon.gd" id="5_yge1u"]
 [ext_resource type="Script" uid="uid://d078xyg834fho" path="res://ai/tasks/combat/remember_last_reachable_path.gd" id="6_67ndc"]
+[ext_resource type="Script" uid="uid://br20s6x1osrsq" path="res://ai/tasks/combat/can_melee_attack.gd" id="6_jkm0k"]
 [ext_resource type="Script" uid="uid://b6v7eoxuarjo2" path="res://ai/tasks/presentation/set_upper_body.gd" id="6_llaco"]
 [ext_resource type="Script" uid="uid://t78cpmydttxu" path="res://ai/tasks/detection/check_for_agro_target.gd" id="6_mywps"]
 [ext_resource type="Script" uid="uid://3hle1rja3d1" path="res://ai/tasks/detection/check_for_suspicious_sight_target.gd" id="6_nsq48"]
@@ -16,6 +19,7 @@
 [ext_resource type="Script" uid="uid://d3uta0jiu1qr3" path="res://ai/tasks/detection/check_for_no_suspicion.gd" id="8_5a506"]
 [ext_resource type="Script" uid="uid://cfpyy2huabyys" path="res://ai/tasks/presentation/turn_head.gd" id="8_un25s"]
 [ext_resource type="Script" uid="uid://uqfxpll31hlv" path="res://ai/tasks/detection/check_for_impact_noise.gd" id="9_8txrs"]
+[ext_resource type="Script" uid="uid://443ic7ubkicy" path="res://ai/tasks/combat/melee_attack.gd" id="9_toeif"]
 [ext_resource type="Script" uid="uid://hrry2lusu2ia" path="res://ai/tasks/detection/check_los_to.gd" id="13_10nmm"]
 [ext_resource type="Script" uid="uid://dyeca47jwxg68" path="res://ai/tasks/detection/check_for_bumping_into_hostile.gd" id="14_o78uj"]
 [ext_resource type="Script" uid="uid://ber80hgtk6jx3" path="res://ai/tasks/idling/get_patrol_point.gd" id="14_un25s"]
@@ -117,26 +121,11 @@ var/search_stuck_timer/type = 3
 var/search_stuck_timer/value = 0.0
 var/search_stuck_timer/hint = 0
 var/search_stuck_timer/hint_string = ""
-var/chase_task_started/name = &"chase_task_started"
-var/chase_task_started/type = 1
-var/chase_task_started/value = false
-var/chase_task_started/hint = 0
-var/chase_task_started/hint_string = ""
-var/current_chase_status/name = &"current_chase_status"
-var/current_chase_status/type = 2
-var/current_chase_status/value = 0
-var/current_chase_status/hint = 0
-var/current_chase_status/hint_string = ""
 var/attack_count_down/name = &"attack_count_down"
 var/attack_count_down/type = 3
 var/attack_count_down/value = 0.0
 var/attack_count_down/hint = 0
 var/attack_count_down/hint_string = ""
-var/attack_did_attack/name = &"attack_did_attack"
-var/attack_did_attack/type = 1
-var/attack_did_attack/value = false
-var/attack_did_attack/hint = 0
-var/attack_did_attack/hint_string = ""
 var/is_patrol_point_set/name = &"is_patrol_point_set"
 var/is_patrol_point_set/type = 1
 var/is_patrol_point_set/value = false
@@ -209,11 +198,6 @@ children = [SubResource("BTCheckVar_qmw1r"), SubResource("BTSetVar_wktu6"), SubR
 [sub_resource type="BTAlwaysSucceed" id="BTAlwaysSucceed_yge1u"]
 children = [SubResource("BTSequence_jkm0k")]
 
-[sub_resource type="BTAction" id="BTAction_gg3s7"]
-script = ExtResource("13_10nmm")
-target_var = &"chase_target"
-result_var = &"can_see_target"
-
 [sub_resource type="BBVariant" id="BBVariant_xxhpe"]
 type = 1
 saved_value = true
@@ -223,26 +207,75 @@ resource_name = "true"
 variable = &"target_acquired"
 value = SubResource("BBVariant_xxhpe")
 
-[sub_resource type="BTAction" id="BTAction_ibot5"]
-script = ExtResource("5_rbxii")
-speed = 1
+[sub_resource type="BTAction" id="BTAction_gg3s7"]
+script = ExtResource("13_10nmm")
+target_var = &"chase_target"
+result_var = &"can_see_target"
+
+[sub_resource type="BTRepeat" id="BTRepeat_yge1u"]
+forever = true
+children = [SubResource("BTAction_gg3s7")]
+
+[sub_resource type="BTAction" id="BTAction_hbn7p"]
+script = ExtResource("4_wktu6")
+can_see_var = &"can_see_target"
+target_var = &"chase_target"
+
+[sub_resource type="BTAction" id="BTAction_puqaf"]
+script = ExtResource("5_yge1u")
+timer_var = "attack_count_down"
+target_var = "chase_target"
+
+[sub_resource type="BTAction" id="BTAction_cjb3d"]
+script = ExtResource("5_toeif")
+timer_var = "attack_count_down"
+target_var = "chase_target"
+
+[sub_resource type="BTSequence" id="BTSequence_cjb3d"]
+custom_name = "Weapon attack"
+children = [SubResource("BTAction_hbn7p"), SubResource("BTAction_puqaf"), SubResource("BTAction_cjb3d")]
+
+[sub_resource type="BTAction" id="BTAction_qfjeu"]
+script = ExtResource("6_jkm0k")
+can_see_var = &"can_see_target"
+target_var = &"chase_target"
+
+[sub_resource type="BTAction" id="BTAction_so0uu"]
+script = ExtResource("9_toeif")
+timer_var = "attack_count_down"
+target_var = "chase_target"
+
+[sub_resource type="BTSequence" id="BTSequence_puqaf"]
+custom_name = "Melee attack"
+children = [SubResource("BTAction_qfjeu"), SubResource("BTAction_so0uu")]
 
 [sub_resource type="BTAction" id="BTAction_387kw"]
 script = ExtResource("1_so0uu")
+
+[sub_resource type="BTAction" id="BTAction_ibot5"]
+script = ExtResource("5_rbxii")
+speed = 1
 
 [sub_resource type="BTAction" id="BTAction_p3ywa"]
 script = ExtResource("5_qmw1r")
 target_var = &"chase_target"
 timer_var = &"chase_wait_timer"
 
-[sub_resource type="BTParallel" id="BTParallel_gg3s7"]
-children = [SubResource("BTAction_387kw"), SubResource("BTAction_p3ywa")]
+[sub_resource type="BTSequence" id="BTSequence_wktu6"]
+children = [SubResource("BTAction_ibot5"), SubResource("BTAction_p3ywa")]
 
-[sub_resource type="BTAction" id="BTAction_so0uu"]
-script = ExtResource("1_2b0tu")
+[sub_resource type="BTParallel" id="BTParallel_gg3s7"]
+children = [SubResource("BTAction_387kw"), SubResource("BTSequence_wktu6")]
+
+[sub_resource type="BTSelector" id="BTSelector_qfjeu"]
+children = [SubResource("BTSequence_cjb3d"), SubResource("BTSequence_puqaf"), SubResource("BTParallel_gg3s7")]
+
+[sub_resource type="BTParallel" id="BTParallel_hbn7p"]
+children = [SubResource("BTRepeat_yge1u"), SubResource("BTSelector_qfjeu")]
 
 [sub_resource type="BTSequence" id="BTSequence_387kw"]
-children = [SubResource("BTCheckVar_j8v1u"), SubResource("BTAction_ibot5"), SubResource("BTParallel_gg3s7"), SubResource("BTAction_so0uu")]
+custom_name = "Chase"
+children = [SubResource("BTCheckVar_j8v1u"), SubResource("BTParallel_hbn7p")]
 
 [sub_resource type="BBVariant" id="BBVariant_j8v1u"]
 type = 1
@@ -407,12 +440,9 @@ children = [SubResource("BTAction_wktu6"), SubResource("BTAction_toeif"), SubRes
 [sub_resource type="BTSelector" id="BTSelector_sraln"]
 children = [SubResource("BTSequence_387kw"), SubResource("BTParallel_hi1g5"), SubResource("BTSequence_toeif")]
 
-[sub_resource type="BTParallel" id="BTParallel_hbn7p"]
-children = [SubResource("BTAction_gg3s7"), SubResource("BTSelector_sraln")]
-
 [sub_resource type="BTSequence" id="BTSequence_llaco"]
 custom_name = "InCombat"
-children = [SubResource("BTCheckVar_khe27"), SubResource("BTAlwaysSucceed_yge1u"), SubResource("BTParallel_hbn7p")]
+children = [SubResource("BTCheckVar_khe27"), SubResource("BTAlwaysSucceed_yge1u"), SubResource("BTSelector_sraln")]
 
 [sub_resource type="BBVariant" id="BBVariant_nsq48"]
 type = 1

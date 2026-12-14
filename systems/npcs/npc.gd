@@ -85,33 +85,12 @@ var chase_los_broken_timer: float:
 		return behavior.blackboard.get_var(&"chase_los_broken_timer", 0.0)
 	set(value):
 		behavior.blackboard.set_var(&"chase_los_broken_timer", value)
-var attack_count_down: float:
-	get:
-		return behavior.blackboard.get_var(&"attack_count_down", 0.0)
-	set(value):
-		behavior.blackboard.set_var(&"attack_count_down", value)
 
-var chase_task_started: bool:
-	get:
-		return behavior.blackboard.get_var(&"chase_task_started", false)
-	set(value):
-		behavior.blackboard.set_var(&"chase_task_started", value)
-var attack_did_attack: bool:
-	get:
-		return behavior.blackboard.get_var(&"attack_did_attack", false)
-	set(value):
-		behavior.blackboard.set_var(&"attack_did_attack", value)
 var can_see_target: bool:
 	get:
 		return behavior.blackboard.get_var(&"can_see_target", false)
 	set(value):
 		behavior.blackboard.set_var(&"can_see_target", value)
-
-var current_chase_status: int:
-	get:
-		return behavior.blackboard.get_var(&"current_chase_status", 0)
-	set(value):
-		behavior.blackboard.set_var(&"current_chase_status", value)
 
 var _health: HealthAttribute
 
