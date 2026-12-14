@@ -101,6 +101,11 @@ var attack_did_attack: bool:
 		return behavior.blackboard.get_var(&"attack_did_attack", false)
 	set(value):
 		behavior.blackboard.set_var(&"attack_did_attack", value)
+var can_see_target: bool:
+	get:
+		return behavior.blackboard.get_var(&"can_see_target", false)
+	set(value):
+		behavior.blackboard.set_var(&"can_see_target", value)
 
 var current_chase_status: int:
 	get:

@@ -33,8 +33,7 @@ func _tick(delta: float) -> Status:
 			npc.chase_los_broken_timer = 0.0
 			return FAILURE
 
-	var can_see_target := npc.sight_detection.check_los_to(npc.chase_target)
-	if can_see_target:
+	if npc.can_see_target:
 		npc.head_turner.active = true
 		npc.chase_los_broken_timer = 0.0
 

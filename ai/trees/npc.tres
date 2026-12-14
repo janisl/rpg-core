@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://d3uta0jiu1qr3" path="res://ai/tasks/detection/check_for_no_suspicion.gd" id="8_5a506"]
 [ext_resource type="Script" uid="uid://cfpyy2huabyys" path="res://ai/tasks/presentation/turn_head.gd" id="8_un25s"]
 [ext_resource type="Script" uid="uid://uqfxpll31hlv" path="res://ai/tasks/detection/check_for_impact_noise.gd" id="9_8txrs"]
+[ext_resource type="Script" uid="uid://hrry2lusu2ia" path="res://ai/tasks/detection/check_los_to.gd" id="13_10nmm"]
 [ext_resource type="Script" uid="uid://dyeca47jwxg68" path="res://ai/tasks/detection/check_for_bumping_into_hostile.gd" id="14_o78uj"]
 [ext_resource type="Script" uid="uid://ber80hgtk6jx3" path="res://ai/tasks/idling/get_patrol_point.gd" id="14_un25s"]
 [ext_resource type="Script" uid="uid://lkw32weg1oe" path="res://ai/tasks/movement/move_to_point.gd" id="19_qmw1r"]
@@ -151,6 +152,11 @@ var/target_acquired/type = 1
 var/target_acquired/value = false
 var/target_acquired/hint = 0
 var/target_acquired/hint_string = ""
+var/can_see_target/name = &"can_see_target"
+var/can_see_target/type = 1
+var/can_see_target/value = false
+var/can_see_target/hint = 0
+var/can_see_target/hint_string = ""
 
 [sub_resource type="BBVariant" id="BBVariant_o78uj"]
 saved_value = null
@@ -202,6 +208,11 @@ children = [SubResource("BTCheckVar_qmw1r"), SubResource("BTSetVar_wktu6"), SubR
 
 [sub_resource type="BTAlwaysSucceed" id="BTAlwaysSucceed_yge1u"]
 children = [SubResource("BTSequence_jkm0k")]
+
+[sub_resource type="BTAction" id="BTAction_gg3s7"]
+script = ExtResource("13_10nmm")
+target_var = &"chase_target"
+result_var = &"can_see_target"
 
 [sub_resource type="BBVariant" id="BBVariant_xxhpe"]
 type = 1
@@ -396,9 +407,12 @@ children = [SubResource("BTAction_wktu6"), SubResource("BTAction_toeif"), SubRes
 [sub_resource type="BTSelector" id="BTSelector_sraln"]
 children = [SubResource("BTSequence_387kw"), SubResource("BTParallel_hi1g5"), SubResource("BTSequence_toeif")]
 
+[sub_resource type="BTParallel" id="BTParallel_hbn7p"]
+children = [SubResource("BTAction_gg3s7"), SubResource("BTSelector_sraln")]
+
 [sub_resource type="BTSequence" id="BTSequence_llaco"]
 custom_name = "InCombat"
-children = [SubResource("BTCheckVar_khe27"), SubResource("BTAlwaysSucceed_yge1u"), SubResource("BTSelector_sraln")]
+children = [SubResource("BTCheckVar_khe27"), SubResource("BTAlwaysSucceed_yge1u"), SubResource("BTParallel_hbn7p")]
 
 [sub_resource type="BBVariant" id="BBVariant_nsq48"]
 type = 1
