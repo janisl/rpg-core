@@ -2,6 +2,7 @@ class_name Inventory
 extends Node
 
 signal changed
+signal reloaded
 signal stack_added(stack: ItemStack)
 signal stack_updated(stack: ItemStack)
 signal stack_removed(stack: ItemStack)
@@ -21,6 +22,8 @@ func save_state() -> Dictionary:
 
 func load_state(state: Dictionary) -> void:
 	slots = state.get(&"slots", [])
+	reloaded.emit()
+	changed.emit()
 
 
 func add_item(item: ItemData, amount := 1, metadata: Dictionary[String, Variant] = {}) -> ItemStack:

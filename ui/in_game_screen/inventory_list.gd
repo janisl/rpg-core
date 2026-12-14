@@ -16,9 +16,11 @@ func connect_to_inventory(inventory: Inventory) -> void:
 	if _inventory:
 		_inventory.stack_added.disconnect(_on_stack_added)
 		_inventory.stack_removed.disconnect(_on_stack_removed)
+		_inventory.reloaded.disconnect(_recreate_slots)
 	_inventory = inventory
 	_inventory.stack_added.connect(_on_stack_added)
 	_inventory.stack_removed.connect(_on_stack_removed)
+	_inventory.reloaded.connect(_recreate_slots)
 	_recreate_slots()
 
 
