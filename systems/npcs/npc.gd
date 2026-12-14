@@ -396,11 +396,7 @@ func _spawn_weapon() -> void:
 func _can_attack_with_weapon() -> bool:
 	if _weapon_data.weapon_range <= 0.0:
 		return true
-	sight_detection.check_los_to(chase_target)
-	var detected_target := sight_detection.detected_target
-	if not detected_target:
-		return false
-	return not _weapon._fire_rate_timer > 0 and global_position.distance_to(detected_target.global_position) <= _weapon_data.weapon_range
+	return not _weapon._fire_rate_timer > 0
 
 
 func _find_health_attribute() -> void:
