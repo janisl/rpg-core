@@ -5,7 +5,6 @@
 [ext_resource type="Script" uid="uid://b1whddyu2qo0n" path="res://ai/tasks/searching.gd" id="3_387kw"]
 [ext_resource type="Script" uid="uid://djqk1qptepkbp" path="res://ai/tasks/investigating.gd" id="4_78wb1"]
 [ext_resource type="Script" uid="uid://cbxuwjo3dbb3s" path="res://ai/tasks/detection/reset_detection.gd" id="4_llaco"]
-[ext_resource type="Script" uid="uid://p135klyo47rk" path="res://ai/tasks/alerted.gd" id="5_ft6dg"]
 [ext_resource type="Script" uid="uid://uwhem0oe84ai" path="res://ai/tasks/patrolling.gd" id="6_1l1bu"]
 [ext_resource type="Script" uid="uid://b4jrquh0d4hnl" path="res://ai/tasks/searching2.gd" id="6_10nmm"]
 [ext_resource type="Script" uid="uid://b6v7eoxuarjo2" path="res://ai/tasks/presentation/set_upper_body.gd" id="6_llaco"]
@@ -14,17 +13,13 @@
 [ext_resource type="Script" uid="uid://0cschx3wu4aj" path="res://ai/tasks/presentation/play_npc_sound.gd" id="7_1pv20"]
 [ext_resource type="Script" uid="uid://cp6sqd1c2wb3i" path="res://ai/tasks/idle.gd" id="7_sraln"]
 [ext_resource type="Script" uid="uid://86a7ivjc1t0" path="res://ai/tasks/detection/check_for_suspicious_noise.gd" id="7_u5yni"]
-[ext_resource type="Script" uid="uid://drddlyn5j44gy" path="res://ai/tasks/searching3.gd" id="7_wktu6"]
 [ext_resource type="Script" uid="uid://d3uta0jiu1qr3" path="res://ai/tasks/detection/check_for_no_suspicion.gd" id="8_5a506"]
 [ext_resource type="Script" uid="uid://bo6sdcr8ttxl0" path="res://ai/tasks/searching4.gd" id="8_toeif"]
 [ext_resource type="Script" uid="uid://uqfxpll31hlv" path="res://ai/tasks/detection/check_for_impact_noise.gd" id="9_8txrs"]
-[ext_resource type="Script" uid="uid://cqxux3wk0hmgn" path="res://ai/tasks/searching5.gd" id="9_jkm0k"]
-[ext_resource type="Script" uid="uid://cy5xy66jp74cy" path="res://ai/tasks/searching6.gd" id="10_yge1u"]
 [ext_resource type="Script" uid="uid://dy52kn45spwxp" path="res://ai/tasks/alerted2.gd" id="13_qmw1r"]
-[ext_resource type="Script" uid="uid://dpxvdutt6g4j6" path="res://ai/tasks/alerted3.gd" id="14_10nmm"]
 [ext_resource type="Script" uid="uid://dyeca47jwxg68" path="res://ai/tasks/detection/check_for_bumping_into_hostile.gd" id="14_o78uj"]
 [ext_resource type="Script" uid="uid://ber80hgtk6jx3" path="res://ai/tasks/idling/get_patrol_point.gd" id="14_un25s"]
-[ext_resource type="Script" uid="uid://7cy0tc8r4nyp" path="res://ai/tasks/patrolling2.gd" id="17_rbxii"]
+[ext_resource type="Script" uid="uid://boc280t7fv12g" path="res://ai/tasks/movement/stand_waiting.gd" id="24_yge1u"]
 
 [sub_resource type="BlackboardPlan" id="BlackboardPlan_lpdai"]
 var/chase_target/name = &"chase_target"
@@ -226,7 +221,9 @@ script = ExtResource("6_10nmm")
 children = [SubResource("BTAction_fk3gn")]
 
 [sub_resource type="BTAction" id="BTAction_hi1g5"]
-script = ExtResource("7_wktu6")
+script = ExtResource("24_yge1u")
+wait_time = 5.0
+timer_var = &"search_first_wait_timer"
 
 [sub_resource type="BTSequence" id="BTSequence_xxhpe"]
 children = [SubResource("BTCheckVar_yge1u"), SubResource("BTAlwaysSucceed_jkm0k"), SubResource("BTAction_hi1g5")]
@@ -255,17 +252,21 @@ value = SubResource("BBVariant_k21yx")
 [sub_resource type="BTAction" id="BTAction_ie4eg"]
 script = ExtResource("8_toeif")
 
-[sub_resource type="BTAction" id="BTAction_88ikc"]
-script = ExtResource("9_jkm0k")
+[sub_resource type="BTAction" id="BTAction_k3q3v"]
+script = ExtResource("24_yge1u")
+wait_time = 3.0
+timer_var = &"search_second_wait_timer"
 
 [sub_resource type="BTSequence" id="BTSequence_peovs"]
-children = [SubResource("BTCheckVar_xxhpe"), SubResource("BTAction_ie4eg"), SubResource("BTAction_88ikc")]
+children = [SubResource("BTCheckVar_xxhpe"), SubResource("BTAction_ie4eg"), SubResource("BTAction_k3q3v")]
 
-[sub_resource type="BTAction" id="BTAction_tb6fl"]
-script = ExtResource("10_yge1u")
+[sub_resource type="BTAction" id="BTAction_88ikc"]
+script = ExtResource("24_yge1u")
+wait_time = 10.0
+timer_var = &"search_stuck_timer"
 
 [sub_resource type="BTSelector" id="BTSelector_k3q3v"]
-children = [SubResource("BTSequence_peovs"), SubResource("BTAction_tb6fl")]
+children = [SubResource("BTSequence_peovs"), SubResource("BTAction_88ikc")]
 
 [sub_resource type="BBVariant" id="BBVariant_yge1u"]
 type = 1
@@ -407,14 +408,20 @@ value = SubResource("BBVariant_8txrs")
 script = ExtResource("7_1pv20")
 sound = 1
 
-[sub_resource type="BTAction" id="BTAction_sraln"]
-script = ExtResource("5_ft6dg")
+[sub_resource type="BTAction" id="BTAction_ryyo6"]
+script = ExtResource("24_yge1u")
+wait_time = 1.5
+timer_var = &"alerted_shock_timer"
+face_target_var = &"alert_target"
 
 [sub_resource type="BTAction" id="BTAction_j8v1u"]
 script = ExtResource("13_qmw1r")
 
-[sub_resource type="BTAction" id="BTAction_ryyo6"]
-script = ExtResource("14_10nmm")
+[sub_resource type="BTAction" id="BTAction_tb6fl"]
+script = ExtResource("24_yge1u")
+wait_time = 5.0
+timer_var = &"alerted_give_up_timer"
+face_target_var = &"alert_target"
 
 [sub_resource type="BBVariant" id="BBVariant_u5yni"]
 type = 1
@@ -431,7 +438,7 @@ sound = 2
 
 [sub_resource type="BTSequence" id="BTSequence_5a506"]
 custom_name = "Alerted"
-children = [SubResource("BTCheckVar_mywps"), SubResource("BTAction_rbxii"), SubResource("BTAction_sraln"), SubResource("BTAction_j8v1u"), SubResource("BTAction_ryyo6"), SubResource("BTSetVar_8txrs"), SubResource("BTAction_67ndc")]
+children = [SubResource("BTCheckVar_mywps"), SubResource("BTAction_rbxii"), SubResource("BTAction_ryyo6"), SubResource("BTAction_j8v1u"), SubResource("BTAction_tb6fl"), SubResource("BTSetVar_8txrs"), SubResource("BTAction_67ndc")]
 
 [sub_resource type="BTAction" id="BTAction_5a506"]
 script = ExtResource("9_8txrs")
@@ -505,8 +512,9 @@ patrol_point_var = "patrol_point"
 children = [SubResource("BTAction_khe27"), SubResource("BTAlwaysFail_k21yx"), SubResource("BTAction_xxhpe")]
 
 [sub_resource type="BTAction" id="BTAction_k21yx"]
-script = ExtResource("17_rbxii")
-timer_var = "patrol_wait_timer"
+script = ExtResource("24_yge1u")
+wait_time = 3.0
+timer_var = &"patrol_wait_timer"
 
 [sub_resource type="BTSequence" id="BTSequence_rbxii"]
 children = [SubResource("BTSelector_j8v1u"), SubResource("BTAction_k21yx")]

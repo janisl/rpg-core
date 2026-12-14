@@ -90,16 +90,6 @@ var last_known_target_point: Vector3:
 	set(value):
 		behavior.blackboard.set_var(&"last_known_target_point", value)
 
-var alerted_shock_timer: float:
-	get:
-		return behavior.blackboard.get_var(&"alerted_shock_timer", 0.0)
-	set(value):
-		behavior.blackboard.set_var(&"alerted_shock_timer", value)
-var alerted_give_up_timer: float:
-	get:
-		return behavior.blackboard.get_var(&"alerted_give_up_timer", 0.0)
-	set(value):
-		behavior.blackboard.set_var(&"alerted_give_up_timer", value)
 var chase_wait_timer: float:
 	get:
 		return behavior.blackboard.get_var(&"chase_wait_timer", 0.0)
@@ -110,26 +100,11 @@ var chase_los_broken_timer: float:
 		return behavior.blackboard.get_var(&"chase_los_broken_timer", 0.0)
 	set(value):
 		behavior.blackboard.set_var(&"chase_los_broken_timer", value)
-var search_first_wait_timer: float:
-	get:
-		return behavior.blackboard.get_var(&"search_first_wait_timer", 0.0)
-	set(value):
-		behavior.blackboard.set_var(&"search_first_wait_timer", value)
-var search_second_wait_timer: float:
-	get:
-		return behavior.blackboard.get_var(&"search_second_wait_timer", 0.0)
-	set(value):
-		behavior.blackboard.set_var(&"search_second_wait_timer", value)
 var search_reacquire_timer: float:
 	get:
 		return behavior.blackboard.get_var(&"search_reacquire_timer", 0.0)
 	set(value):
 		behavior.blackboard.set_var(&"search_reacquire_timer", value)
-var search_stuck_timer: float:
-	get:
-		return behavior.blackboard.get_var(&"search_stuck_timer", 0.0)
-	set(value):
-		behavior.blackboard.set_var(&"search_stuck_timer", value)
 var attack_count_down: float:
 	get:
 		return behavior.blackboard.get_var(&"attack_count_down", 0.0)
