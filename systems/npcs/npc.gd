@@ -74,16 +74,6 @@ var broken_los_point: Vector3:
 		return behavior.blackboard.get_var(&"broken_los_point", Vector3.ZERO)
 	set(value):
 		behavior.blackboard.set_var(&"broken_los_point", value)
-var need_to_check_last_known_target_point: bool:
-	get:
-		return behavior.blackboard.get_var(&"need_to_check_last_known_target_point", false)
-	set(value):
-		behavior.blackboard.set_var(&"need_to_check_last_known_target_point", value)
-var last_known_target_point: Vector3:
-	get:
-		return behavior.blackboard.get_var(&"last_known_target_point", Vector3.ZERO)
-	set(value):
-		behavior.blackboard.set_var(&"last_known_target_point", value)
 
 var chase_wait_timer: float:
 	get:
@@ -303,12 +293,6 @@ func notify_alerted(pos: Vector3) -> void:
 
 func start_chasing(target: Actor) -> void:
 	chase_target = target
-
-
-func remember_lost_target() -> void:
-	last_known_target_point = last_reachable_path
-	need_to_check_last_known_target_point = true
-	sight_detection.current_suspicion -= sight_detection.aggro_threshold / 4
 
 
 func is_hostile_towards(node: Node3D) -> bool:

@@ -1,7 +1,5 @@
 extends BTAction
 
-enum ChaseStatus { CHASING, WAITING, LOST }
-
 @export var target_melee_distance := 1.5
 @export var target_ranged_distance_offset := 1.0
 @export var giveup_chase_time := 5.0
@@ -17,7 +15,6 @@ func _enter() -> void:
 	if not npc.has_valid_chase_target():
 		return
 
-	npc.current_chase_status = ChaseStatus.CHASING
 	npc.head_turner.target_node = npc.chase_target.get_path()
 
 
@@ -37,12 +34,12 @@ func _tick(delta: float) -> Status:
 		npc.chase_wait_timer -= delta
 		if npc.chase_wait_timer <= 0.0:
 			npc.chase_wait_timer = 0.0
-			npc.current_chase_status = ChaseStatus.LOST
+			return FAILURE
 	if npc.chase_los_broken_timer > 0:
 		npc.chase_los_broken_timer -= delta
 		if npc.chase_los_broken_timer <= 0.0:
 			npc.chase_los_broken_timer = 0.0
-			npc.current_chase_status = ChaseStatus.LOST
+			return FAILURE
 
 	var can_see_target := npc.sight_detection.check_los_to(npc.chase_target)
 	if can_see_target:
@@ -62,36 +59,22 @@ func _tick(delta: float) -> Status:
 			npc.need_to_check_broken_los_point = true
 			npc.chase_los_broken_timer = wait_after_broken_los_time
 
-	match npc.current_chase_status:
-		ChaseStatus.CHASING:
-			_running(delta)
+	npc.set_navigation_target(npc.chase_target.global_position, Npc.TargetType.CHASE)
+	if npc.chase_wait_timer > 0:
+		npc.stop_moving(delta)
 
-		ChaseStatus.WAITING:
-			npc.stop_moving(delta)
+		if face_target_while_waiting:
+			npc.face_direction(npc.chase_target.global_position)
 
-			if face_target_while_waiting:
-				npc.face_direction(npc.chase_target.global_position)
+		if npc.nav_agent.is_target_reachable():
+			npc.chase_wait_timer = 0.0
+	else:
+		if not npc.nav_agent.is_target_reachable():
+			npc.chase_wait_timer = giveup_chase_time
 
-			npc.set_navigation_target(npc.chase_target.global_position, Npc.TargetType.CHASE)
-			if npc.nav_agent.is_target_reachable():
-				npc.chase_wait_timer = 0.0
-				npc.current_chase_status = ChaseStatus.CHASING
-
-		ChaseStatus.LOST:
-			npc.remember_lost_target()
-			return FAILURE
+		npc.move_npc_to_next_position(delta)
 
 	return RUNNING
-
-
-func _running(delta: float) -> void:
-	var npc := agent as Npc
-	npc.set_navigation_target(npc.chase_target.global_position, Npc.TargetType.CHASE)
-
-	if not npc.nav_agent.is_target_reachable():
-		_start_waiting()
-
-	npc.move_npc_to_next_position(delta)
 
 
 func _get_wieldable_range() -> float:
@@ -99,9 +82,3 @@ func _get_wieldable_range() -> float:
 	if npc.is_using_weapon():
 		return npc.get_weapon_range()
 	return 0
-
-
-func _start_waiting() -> void:
-	var npc := agent as Npc
-	npc.current_chase_status = ChaseStatus.WAITING
-	npc.chase_wait_timer = giveup_chase_time

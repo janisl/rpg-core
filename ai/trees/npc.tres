@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://k0g6ys2088b1" path="res://ai/tasks/chasing.gd" id="1_so0uu"]
 [ext_resource type="Script" uid="uid://cbxuwjo3dbb3s" path="res://ai/tasks/detection/reset_detection.gd" id="4_llaco"]
 [ext_resource type="Script" uid="uid://bveh38npv8h3a" path="res://ai/tasks/movement/set_movement_speed.gd" id="5_rbxii"]
+[ext_resource type="Script" uid="uid://d078xyg834fho" path="res://ai/tasks/combat/remember_last_reachable_path.gd" id="6_67ndc"]
 [ext_resource type="Script" uid="uid://b6v7eoxuarjo2" path="res://ai/tasks/presentation/set_upper_body.gd" id="6_llaco"]
 [ext_resource type="Script" uid="uid://t78cpmydttxu" path="res://ai/tasks/detection/check_for_agro_target.gd" id="6_mywps"]
 [ext_resource type="Script" uid="uid://3hle1rja3d1" path="res://ai/tasks/detection/check_for_suspicious_sight_target.gd" id="6_nsq48"]
@@ -144,6 +145,11 @@ var/patrol_point/type = 9
 var/patrol_point/value = Vector3(0, 0, 0)
 var/patrol_point/hint = 0
 var/patrol_point/hint_string = ""
+var/target_acquired/name = &"target_acquired"
+var/target_acquired/type = 1
+var/target_acquired/value = false
+var/target_acquired/hint = 0
+var/target_acquired/hint_string = ""
 
 [sub_resource type="BBVariant" id="BBVariant_o78uj"]
 saved_value = null
@@ -180,12 +186,30 @@ sound = 4
 script = ExtResource("6_llaco")
 posture = 1
 
+[sub_resource type="BBVariant" id="BBVariant_toeif"]
+type = 1
+saved_value = true
+resource_name = "true"
+
+[sub_resource type="BTSetVar" id="BTSetVar_jkm0k"]
+variable = &"target_acquired"
+value = SubResource("BBVariant_toeif")
+
 [sub_resource type="BTSequence" id="BTSequence_jkm0k"]
 custom_name = "Initialize chase"
-children = [SubResource("BTCheckVar_qmw1r"), SubResource("BTSetVar_wktu6"), SubResource("BTAction_o78uj"), SubResource("BTAction_jkm0k")]
+children = [SubResource("BTCheckVar_qmw1r"), SubResource("BTSetVar_wktu6"), SubResource("BTAction_o78uj"), SubResource("BTAction_jkm0k"), SubResource("BTSetVar_jkm0k")]
 
 [sub_resource type="BTAlwaysSucceed" id="BTAlwaysSucceed_yge1u"]
 children = [SubResource("BTSequence_jkm0k")]
+
+[sub_resource type="BBVariant" id="BBVariant_xxhpe"]
+type = 1
+saved_value = true
+resource_name = "true"
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_j8v1u"]
+variable = &"target_acquired"
+value = SubResource("BBVariant_xxhpe")
 
 [sub_resource type="BTAction" id="BTAction_ibot5"]
 script = ExtResource("5_rbxii")
@@ -198,7 +222,21 @@ script = ExtResource("1_so0uu")
 script = ExtResource("1_2b0tu")
 
 [sub_resource type="BTSequence" id="BTSequence_387kw"]
-children = [SubResource("BTAction_ibot5"), SubResource("BTAction_387kw"), SubResource("BTAction_so0uu")]
+children = [SubResource("BTCheckVar_j8v1u"), SubResource("BTAction_ibot5"), SubResource("BTAction_387kw"), SubResource("BTAction_so0uu")]
+
+[sub_resource type="BBVariant" id="BBVariant_j8v1u"]
+type = 1
+saved_value = false
+resource_name = "<null>"
+
+[sub_resource type="BTSetVar" id="BTSetVar_ryyo6"]
+variable = &"target_acquired"
+value = SubResource("BBVariant_j8v1u")
+
+[sub_resource type="BTAction" id="BTAction_ddj1r"]
+script = ExtResource("6_67ndc")
+target_var = &"last_known_target_point"
+need_to_check_var = &"need_to_check_last_known_target_point"
 
 [sub_resource type="BTAction" id="BTAction_l4t0f"]
 script = ExtResource("7_1pv20")
@@ -213,8 +251,17 @@ target_var = &"chase_target"
 script = ExtResource("7_1pv20")
 sound = 7
 
+[sub_resource type="BBVariant" id="BBVariant_fk3gn"]
+type = 1
+saved_value = true
+resource_name = "true"
+
+[sub_resource type="BTSetVar" id="BTSetVar_hi1g5"]
+variable = &"target_acquired"
+value = SubResource("BBVariant_fk3gn")
+
 [sub_resource type="BTSequence" id="BTSequence_ajycj"]
-children = [SubResource("BTAction_l4t0f"), SubResource("BTAction_1l1bu"), SubResource("BTAction_xurgc")]
+children = [SubResource("BTSetVar_ryyo6"), SubResource("BTAction_ddj1r"), SubResource("BTAction_l4t0f"), SubResource("BTAction_1l1bu"), SubResource("BTAction_xurgc"), SubResource("BTSetVar_hi1g5")]
 
 [sub_resource type="BTAction" id="BTAction_6xi6g"]
 script = ExtResource("5_rbxii")
