@@ -13,7 +13,6 @@
 [ext_resource type="Script" uid="uid://3hle1rja3d1" path="res://ai/tasks/detection/check_for_suspicious_sight_target.gd" id="6_nsq48"]
 [ext_resource type="Script" uid="uid://b1whddyu2qo0n" path="res://ai/tasks/combat/reacquire_target.gd" id="6_rbxii"]
 [ext_resource type="Script" uid="uid://0cschx3wu4aj" path="res://ai/tasks/presentation/play_npc_sound.gd" id="7_1pv20"]
-[ext_resource type="Script" uid="uid://cp6sqd1c2wb3i" path="res://ai/tasks/idle.gd" id="7_sraln"]
 [ext_resource type="Script" uid="uid://86a7ivjc1t0" path="res://ai/tasks/detection/check_for_suspicious_noise.gd" id="7_u5yni"]
 [ext_resource type="Script" uid="uid://d3uta0jiu1qr3" path="res://ai/tasks/detection/check_for_no_suspicion.gd" id="8_5a506"]
 [ext_resource type="Script" uid="uid://cfpyy2huabyys" path="res://ai/tasks/presentation/turn_head.gd" id="8_un25s"]
@@ -25,6 +24,7 @@
 [ext_resource type="Script" uid="uid://ber80hgtk6jx3" path="res://ai/tasks/idling/get_patrol_point.gd" id="14_un25s"]
 [ext_resource type="Script" uid="uid://lkw32weg1oe" path="res://ai/tasks/movement/move_to_point.gd" id="19_qmw1r"]
 [ext_resource type="Script" uid="uid://boc280t7fv12g" path="res://ai/tasks/movement/stand_waiting.gd" id="24_yge1u"]
+[ext_resource type="Script" uid="uid://cp6sqd1c2wb3i" path="res://ai/tasks/movement/stand_still.gd" id="25_yge1u"]
 
 [sub_resource type="BlackboardPlan" id="BlackboardPlan_lpdai"]
 var/chase_target/name = &"chase_target"
@@ -679,7 +679,7 @@ custom_name = "Patrolling"
 children = [SubResource("BTCheckAgentProperty_sraln"), SubResource("BTAlwaysSucceed_peovs"), SubResource("BTParallel_1n8sg"), SubResource("BTSetVar_1n8sg")]
 
 [sub_resource type="BTAction" id="BTAction_nsq48"]
-script = ExtResource("7_sraln")
+script = ExtResource("25_yge1u")
 
 [sub_resource type="BTSelector" id="BTSelector_peovs"]
 children = [SubResource("BTSequence_nsq48"), SubResource("BTAction_nsq48")]
