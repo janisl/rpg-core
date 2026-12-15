@@ -82,6 +82,8 @@ var _can_play_footstep := true
 @onready var sliding_audio_player: AudioStreamPlayer3D = $SlidingAudioPlayer
 @onready var carry_controller: CarryController = %CarryablePosition
 @onready var item_drop_shape_cast: ShapeCast3D = $Neck/Head/Camera/ItemDropShapeCast
+@onready var back_camera: Camera3D = $Neck/Head/SpringArm3D/BackCamera
+@onready var front_camera: Camera3D = $Neck/Head/SpringArm3D2/FrontCamera
 
 
 func _ready() -> void:
@@ -122,6 +124,14 @@ func _physics_process(_delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("test"):
 		set_collision_layer_value(PhysicsLayers.PLAYER, not get_collision_layer_value(PhysicsLayers.PLAYER))
+
+	if event.is_action_pressed("toggle_third_person_camera"):
+		if camera_effects.current:
+			back_camera.make_current()
+		elif back_camera.current:
+			front_camera.make_current()
+		elif front_camera.current:
+			camera_effects.make_current()
 
 
 func save_state() -> Dictionary:
