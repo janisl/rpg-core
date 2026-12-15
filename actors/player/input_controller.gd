@@ -36,6 +36,7 @@ func _ready() -> void:
 	EventBus.in_game_screen_closed.connect(_on_in_game_screen_closed)
 	EventBus.dialogue_started.connect(_on_dialogue_started)
 	EventBus.dialogue_stopped.connect(_on_dialogue_stopped)
+	EventBus.free_camera_mode_changed.connect(_on_free_camera_mode_changed)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -191,3 +192,11 @@ func _on_dialogue_started() -> void:
 
 func _on_dialogue_stopped() -> void:
 	_is_disabled = false
+
+
+func _on_free_camera_mode_changed() -> void:
+	if DevTools.free_camera_mode == DevTools.FreeCameraMode.CONTROLLING:
+		_is_disabled = true
+		_clear()
+	else:
+		_is_disabled = false

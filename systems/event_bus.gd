@@ -25,3 +25,5 @@ signal settings_changed
 
 signal dialogue_started
 signal dialogue_stopped
+
+signal free_camera_mode_changed
