@@ -10,8 +10,6 @@ var _ragdoll_interactions: Array[InteractionComponent]
 
 func _ready() -> void:
 	add_to_group("persist_component")
-	if not physical_bone_simulator:
-		return
 	for node in physical_bone_simulator.find_children("", "InteractionComponent"):
 		_ragdoll_interactions.append(node)
 		node.is_disabled = true
@@ -19,8 +17,6 @@ func _ready() -> void:
 
 func save_state() -> Dictionary:
 	var state := Dictionary()
-	if not physical_bone_simulator:
-		return state
 	state[&"is_ragdoll"] = physical_bone_simulator.active
 	if physical_bone_simulator.active:
 		state[&"ragdoll"] = ragdoll_skeleton_modifier.save_state()
@@ -31,8 +27,6 @@ func save_state() -> Dictionary:
 
 
 func load_state(state: Dictionary) -> void:
-	if not physical_bone_simulator:
-		return
 	var is_ragdoll: bool = state.get(&"is_ragdoll", false)
 	if is_ragdoll:
 		ragdoll_skeleton_modifier.load_state(state.get(&"ragdoll", Dictionary()))
