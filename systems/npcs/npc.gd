@@ -84,10 +84,8 @@ var _attention_marker: AttentionMarker
 @onready var audio: AudioStreamPlayer3D = $Audio
 @onready var behavior: BTPlayer = $Behavior
 @onready var collision_shape: CollisionShape3D = $CollisionShape
-@onready var physical_bone_simulator: PhysicalBoneSimulator3D = $Rig/GeneralSkeleton/PhysicalBoneSimulator
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var animation_tree: AnimationTree = $AnimationTree
-@onready var physical_bone_chest: PhysicalBone3D = $"Rig/GeneralSkeleton/PhysicalBoneSimulator/Physical Bone Chest"
 @onready var attack_impact_zone: ImpactZone = $Rig/GeneralSkeleton/HandAttachment/ImpactZone
 @onready var searching_look_ahead_pivot: Node3D = $Rig/GeneralSkeleton/LookingPivot
 @onready var searching_look_ahead: Node3D = %LookAtWhileSearching
@@ -358,7 +356,7 @@ func _on_velocity_computed(safe_velocity: Vector3) -> void:
 func _on_health_attribute_died(hit_info: HitInfo) -> void:
 	_set_ragdoll_state()
 	if not hit_info.direction.is_zero_approx():
-		physical_bone_chest.apply_central_impulse(hit_info.direction * 50)
+		rig.apply_force_to_ragdoll(hit_info)
 
 
 func _set_ragdoll_state() -> void:
@@ -368,18 +366,14 @@ func _set_ragdoll_state() -> void:
 	animation_tree.process_mode = Node.PROCESS_MODE_DISABLED
 	animation_player.stop()
 	animation_player.process_mode = Node.PROCESS_MODE_DISABLED
-	physical_bone_simulator.active = true
-	physical_bone_simulator.physical_bones_start_simulation()
 	velocity = Vector3.ZERO
 	_enable_interactions(true)
+	rig.set_ragdoll_state()
 	if _attention_marker:
 		_attention_marker.deactivate()
 
 
 func _enable_interactions(is_dead: bool) -> void:
-	var nodes := physical_bone_simulator.find_children("", "InteractionComponent", true)
-	for n in nodes:
-		n.is_disabled = not is_dead
 	for n in get_children():
 		if n is InteractionComponent:
 			n.is_disabled = is_dead

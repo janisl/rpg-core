@@ -25,6 +25,8 @@ var liquid_level := LiquidLevel.NONE :
 var _touching_liquids: Array[Area3D]
 var touching_ladder_areas: Array[Area3D]
 
+@onready var rig: ActorRig = $Rig
+
 
 func _ready() -> void:
 	for attribute: BaseAttribute in find_children("", "BaseAttribute", false):
