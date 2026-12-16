@@ -20,6 +20,7 @@
 [ext_resource type="AnimationNodeBlendTree" uid="uid://bbe1e835q82bc" path="res://systems/actors/humanoid_animation_tree.tres" id="20_icg72"]
 [ext_resource type="Script" uid="uid://dek1hlgqh6p45" path="res://actors/player/player_ground_movement_handler.gd" id="20_otn2r"]
 [ext_resource type="Script" uid="uid://dte1dx7wmo5ca" path="res://actors/player/player_airborne_movement_handler.gd" id="21_ctwkf"]
+[ext_resource type="Script" uid="uid://d0eajqrn60k3h" path="res://systems/actors/actor_rig.gd" id="22_et2yc"]
 [ext_resource type="Script" uid="uid://v3eyncouit2i" path="res://actors/player/player_swimming_movement_handler.gd" id="23_lj3dd"]
 [ext_resource type="Script" uid="uid://ccwu2fc84l1rx" path="res://systems/footsteps/footstep_player.gd" id="25_qct7d"]
 [ext_resource type="Script" uid="uid://cqmmur7bbutym" path="res://actors/player/player_ladder_movement_handler.gd" id="25_yeioo"]
@@ -920,6 +921,7 @@ collision_mask = 33
 
 [node name="Rig" type="Node3D" parent="." unique_id=852891228]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+script = ExtResource("22_et2yc")
 
 [node name="GeneralSkeleton" type="Skeleton3D" parent="Rig" unique_id=1542646887]
 unique_name_in_owner = true

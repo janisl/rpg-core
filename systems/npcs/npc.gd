@@ -88,9 +88,6 @@ var _attention_marker: AttentionMarker
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var physical_bone_chest: PhysicalBone3D = $"Rig/GeneralSkeleton/PhysicalBoneSimulator/Physical Bone Chest"
-@onready var ragdoll_skeleton_modifier: RagdollSkeletonModifier = $Rig/GeneralSkeleton/RagdollSkeletonModifier
-@onready var ragdoll_carry_interaction1: CarryInteraction = $"Rig/GeneralSkeleton/PhysicalBoneSimulator/Physical Bone LeftLowerArm/CarryInteraction"
-@onready var ragdoll_carry_interaction2: CarryInteraction = $"Rig/GeneralSkeleton/PhysicalBoneSimulator/Physical Bone RightLowerLeg/CarryInteraction"
 @onready var attack_impact_zone: ImpactZone = $Rig/GeneralSkeleton/HandAttachment/ImpactZone
 @onready var searching_look_ahead_pivot: Node3D = $Rig/GeneralSkeleton/LookingPivot
 @onready var searching_look_ahead: Node3D = %LookAtWhileSearching
@@ -275,12 +272,6 @@ func save_state() -> Dictionary:
 	if head_turner:
 		state[&"head_turner_active"] = head_turner.active
 		state[&"head_turner_target"] = head_turner.target_node
-
-	state[&"is_ragdoll"] = physical_bone_simulator.active
-	if physical_bone_simulator.active:
-		state[&"ragdoll"] = ragdoll_skeleton_modifier.save_state()
-		state[&"ragdoll_carry_interaction1"] = ragdoll_carry_interaction1.save_state()
-		state[&"ragdoll_carry_interaction2"] = ragdoll_carry_interaction2.save_state()
 	return state
 
 
@@ -299,12 +290,8 @@ func load_state(state: Dictionary) -> void:
 		head_turner.active = state.get(&"head_turner_active", false)
 		head_turner.target_node = state.get(&"head_turner_target", head_turner.target_node)
 
-	var is_ragdoll: bool = state.get(&"is_ragdoll", false)
-	if is_ragdoll:
+	if not behavior.active:
 		_set_ragdoll_state()
-		ragdoll_skeleton_modifier.load_state(state.get(&"ragdoll", Dictionary()))
-		ragdoll_carry_interaction1.load_state(state.get(&"ragdoll_carry_interaction1", Dictionary()))
-		ragdoll_carry_interaction2.load_state(state.get(&"ragdoll_carry_interaction2", Dictionary()))
 
 
 func _spawn_weapon() -> void:

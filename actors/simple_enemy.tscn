@@ -11,6 +11,7 @@
 [ext_resource type="ArrayMesh" uid="uid://caxjp2wqc7o7n" path="res://assets/models/mannequin.mesh" id="6_a0x3i"]
 [ext_resource type="AnimationLibrary" uid="uid://dm7sapnp2plx2" path="res://assets/animations/humanoid/universal_animation_library_standard.res" id="7_ngyoi"]
 [ext_resource type="AudioStream" uid="uid://bjtmd38r3mmyg" path="res://assets/sounds/rpg_sound_pack/npc/ogre/ogre4.wav" id="10_1cfep"]
+[ext_resource type="Script" uid="uid://d0eajqrn60k3h" path="res://systems/actors/actor_rig.gd" id="10_oxcgc"]
 [ext_resource type="Script" uid="uid://b5ekeqtjbhney" path="res://systems/npcs/states/posture.gd" id="11_rpt3r"]
 [ext_resource type="Script" uid="uid://ye4ywev58xp2" path="res://systems/npcs/impact_zone.gd" id="11_wimj6"]
 [ext_resource type="AudioStream" uid="uid://dt6y5pgrmcume" path="res://assets/sounds/kenney_impact-sounds/impact_punch_medium_000.ogg" id="12_25hyd"]
@@ -510,6 +511,7 @@ shape = SubResource("CapsuleShape3D_bsiym")
 
 [node name="Rig" type="Node3D" parent="." unique_id=852891228]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+script = ExtResource("10_oxcgc")
 
 [node name="GeneralSkeleton" type="Skeleton3D" parent="Rig" unique_id=1542646887]
 unique_name_in_owner = true
