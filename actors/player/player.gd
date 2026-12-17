@@ -12,7 +12,6 @@ extends Actor
 @export var stairs_ahead_ray_cast: RayCast3D
 @export var stairs_below_ray_cast: RayCast3D
 @export var wield_controller: WieldController
-@export var animation_tree: AnimationTree
 @export var inventory: Inventory
 
 @export_group("Movement settings")
@@ -66,8 +65,6 @@ var is_sliding := false
 
 var jumped_from_slide := false
 
-var anim_tree_state: AnimationNodeStateMachinePlayback
-
 var stamina_attribute: StaminaAttribute
 var visibility_attribute: BaseAttribute
 
@@ -92,7 +89,6 @@ func _ready() -> void:
 	var meshes := %GeneralSkeleton.find_children("*", "MeshInstance3D", true, false)
 	for m in meshes:
 		m.layers = mesh_layer
-	anim_tree_state = animation_tree["parameters/LowerBody/playback"]
 
 	stamina_attribute = attributes.get(BaseAttribute.AttributeType.STAMINA)
 	visibility_attribute = attributes.get(BaseAttribute.AttributeType.VISIBILITY)
@@ -101,12 +97,6 @@ func _ready() -> void:
 	EventBus.settings_changed.connect(_apply_settings)
 
 	EventBus.player_spawned.emit(self)
-
-
-func _process(_delta: float) -> void:
-	var move_amount := velocity.length()
-	animation_tree["parameters/LowerBody/Standing/blend_position"].y = remap(-velocity.z, -10.0, 10.0, -1.0, 1.0)
-	animation_tree["parameters/LowerBody/Crouching/blend_position"].y = remap(move_amount, -8.0, 8.0, -1.0, 1.0)
 
 
 func _physics_process(_delta: float) -> void:
@@ -261,7 +251,7 @@ func _on_standing_state_entered() -> void:
 	state_chart.set_expression_property(&"is_crouching", false)
 	standing_collision.disabled = false
 	crouching_collision.disabled = true
-	anim_tree_state.travel("Standing")
+	rig.is_crouching = false
 	try_crouch = false
 
 
@@ -270,7 +260,7 @@ func _on_crouching_state_entered() -> void:
 	state_chart.set_expression_property(&"is_crouching", true)
 	standing_collision.disabled = true
 	crouching_collision.disabled = false
-	anim_tree_state.travel("Crouching")
+	rig.is_crouching = true
 
 
 func _on_health_attribute_died(_hit_info: HitInfo) -> void:

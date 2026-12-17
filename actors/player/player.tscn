@@ -397,7 +397,7 @@ _data = {
 &"RESET": SubResource("Animation_4ihbh")
 }
 
-[node name="Player" type="CharacterBody3D" unique_id=86196454 node_paths=PackedStringArray("camera_controller", "camera_effects", "state_chart", "standing_collision", "crouching_collision", "crouch_check", "interaction_controller", "stairs_ahead_ray_cast", "stairs_below_ray_cast", "wield_controller", "animation_tree", "inventory", "head") groups=["player"]]
+[node name="Player" type="CharacterBody3D" unique_id=86196454 node_paths=PackedStringArray("camera_controller", "camera_effects", "state_chart", "standing_collision", "crouching_collision", "crouch_check", "interaction_controller", "stairs_ahead_ray_cast", "stairs_below_ray_cast", "wield_controller", "inventory", "head") groups=["player"]]
 collision_layer = 772
 collision_mask = 45
 platform_floor_layers = 1
@@ -412,7 +412,6 @@ interaction_controller = NodePath("Neck/Head/Camera/InteractionRayCast")
 stairs_ahead_ray_cast = NodePath("StairsAheadRayCast")
 stairs_below_ray_cast = NodePath("StairsBelowRayCast")
 wield_controller = NodePath("WieldController")
-animation_tree = NodePath("Rig/AnimationTree")
 inventory = NodePath("Inventory")
 mesh_layer = 4
 jump_sound = ExtResource("2_jjb1w")

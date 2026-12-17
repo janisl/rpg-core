@@ -108,6 +108,10 @@ func _physics_process(delta: float) -> void:
 	if footsteps_enabled:
 		_npc_footsteps(delta)
 
+	if velocity_debug_shape.visible:
+		var relative_velocity := global_basis.inverse() * ((velocity * Vector3(1, 0, 1)) / 4)
+		velocity_debug_shape.position = relative_velocity
+
 
 func _exit_tree() -> void:
 	if _attention_marker:
@@ -166,12 +170,10 @@ func do_weapon_attack() -> void:
 
 func set_walking_speed() -> void:
 	move_speed = walk_speed
-	state_chart.send_event("body_walk")
 
 
 func set_running_speed() -> void:
 	move_speed = sprint_speed
-	state_chart.send_event("body_run")
 
 
 func set_navigation_target(pos: Vector3, target_type: TargetType) -> void:

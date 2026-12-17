@@ -10,11 +10,22 @@ extends Node3D
 @onready var ragdoll_skeleton_modifier: RagdollSkeletonModifier = $GeneralSkeleton/RagdollSkeletonModifier
 @onready var physical_bone_chest: PhysicalBone3D = $"GeneralSkeleton/PhysicalBoneSimulator/Physical Bone Chest"
 
+var is_crouching: bool:
+	set(value):
+		is_crouching = value
+		if is_crouching:
+			_anim_tree_state.travel("Crouching")
+		else:
+			_anim_tree_state.travel("Standing")
+
+var _actor: Actor
 var _ragdoll_interactions: Array[InteractionComponent]
+var _anim_tree_state: AnimationNodeStateMachinePlayback
 
 
 func _ready() -> void:
 	add_to_group("persist_component")
+	_actor = get_parent()
 
 	for node in physical_bone_simulator.find_children("", "InteractionComponent"):
 		_ragdoll_interactions.append(node)
@@ -22,6 +33,17 @@ func _ready() -> void:
 
 	animation_tree["parameters/LowerBody/Standing/BlendTree/TimeSeek/seek_request"] = randf_range(0.0, idle_random_range)
 	animation_tree.process_mode = Node.PROCESS_MODE_INHERIT
+	_anim_tree_state = animation_tree["parameters/LowerBody/playback"]
+
+
+func _physics_process(_delta: float) -> void:
+	if physical_bone_simulator.active:
+		return
+
+	var relative_velocity := _actor.global_basis.inverse() * (_actor.velocity * Vector3(1, 0, 1))
+	var rel_velocity_xz := Vector2(-relative_velocity.x, -relative_velocity.z)
+	animation_tree["parameters/LowerBody/Standing/blend_position"] = rel_velocity_xz / 4
+	animation_tree["parameters/LowerBody/Crouching/blend_position"] = rel_velocity_xz / 4
 
 
 func save_state() -> Dictionary:

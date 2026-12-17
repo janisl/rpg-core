@@ -323,27 +323,8 @@ to = NodePath("../../RaisedWeapon")
 event = &"ubody_raise_weapon"
 delay_in_seconds = "0.0"
 
-[node name="LowerBody" type="Node" parent="StateChart/Root/Posture" unique_id=439160564]
-script = ExtResource("3_4s1oe")
-initial_state = NodePath("Walking")
-
-[node name="Walking" type="Node" parent="StateChart/Root/Posture/LowerBody" unique_id=1247860955]
+[node name="Dummy" type="Node" parent="StateChart/Root/Posture" unique_id=2079343215]
 script = ExtResource("4_4a0lb")
-
-[node name="ToRunning" type="Node" parent="StateChart/Root/Posture/LowerBody/Walking" unique_id=286340394]
-script = ExtResource("5_a0x3i")
-to = NodePath("../../Running")
-event = &"body_run"
-delay_in_seconds = "0.0"
-
-[node name="Running" type="Node" parent="StateChart/Root/Posture/LowerBody" unique_id=1673697108]
-script = ExtResource("4_4a0lb")
-
-[node name="ToWalking" type="Node" parent="StateChart/Root/Posture/LowerBody/Running" unique_id=9802481]
-script = ExtResource("5_a0x3i")
-to = NodePath("../../Walking")
-event = &"body_walk"
-delay_in_seconds = "0.0"
 
 [node name="Dummy" type="Node" parent="StateChart/Root" unique_id=1060296641]
 script = ExtResource("4_4a0lb")
@@ -927,8 +908,6 @@ metadata/_custom_type_script = "uid://c6ndbh1dwgaat"
 [connection signal="state_entered" from="StateChart/Root/Posture/UpperBody/RaisedWeapon" to="StateChart/Root/Posture/Processor" method="_on_raised_weapon_state_entered"]
 [connection signal="state_entered" from="StateChart/Root/Posture/UpperBody/Attack" to="StateChart/Root/Posture/Processor" method="_on_attack_state_entered"]
 [connection signal="state_physics_processing" from="StateChart/Root/Posture/UpperBody/Attack" to="StateChart/Root/Posture/Processor" method="_on_attack_state_physics_processing"]
-[connection signal="state_physics_processing" from="StateChart/Root/Posture/LowerBody/Walking" to="StateChart/Root/Posture/Processor" method="_on_walking_state_physics_processing"]
-[connection signal="state_physics_processing" from="StateChart/Root/Posture/LowerBody/Running" to="StateChart/Root/Posture/Processor" method="_on_running_state_physics_processing"]
 [connection signal="area_entered" from="HearingDetection/HearingRadius" to="HearingDetection" method="_on_hearing_radius_area_entered"]
 [connection signal="area_exited" from="HearingDetection/HearingRadius" to="HearingDetection" method="_on_hearing_radius_area_exited"]
 [connection signal="damage_taken" from="HealthAttribute" to="." method="_on_health_attribute_damage_taken"]
