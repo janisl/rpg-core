@@ -84,8 +84,6 @@ var _attention_marker: AttentionMarker
 @onready var audio: AudioStreamPlayer3D = $Audio
 @onready var behavior: BTPlayer = $Behavior
 @onready var collision_shape: CollisionShape3D = $CollisionShape
-@onready var animation_player: AnimationPlayer = $Rig/AnimationPlayer
-@onready var animation_tree: AnimationTree = $Rig/AnimationTree
 @onready var attack_impact_zone: ImpactZone = $Rig/GeneralSkeleton/HandAttachment/ImpactZone
 @onready var searching_look_ahead_pivot: Node3D = $Rig/GeneralSkeleton/LookingPivot
 @onready var searching_look_ahead: Node3D = %LookAtWhileSearching
@@ -363,9 +361,6 @@ func _set_ragdoll_state() -> void:
 	behavior.active = false
 	state_chart.freeze()
 	collision_shape.disabled = true
-	animation_tree.process_mode = Node.PROCESS_MODE_DISABLED
-	animation_player.stop()
-	animation_player.process_mode = Node.PROCESS_MODE_DISABLED
 	velocity = Vector3.ZERO
 	_enable_interactions(true)
 	rig.set_ragdoll_state()

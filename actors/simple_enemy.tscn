@@ -283,7 +283,6 @@ script = ExtResource("3_ngyoi")
 [node name="Processor" type="Node" parent="StateChart/Root/Posture" unique_id=722321629 node_paths=PackedStringArray("animation_tree", "npc", "state_chart")]
 script = ExtResource("11_rpt3r")
 animation_tree = NodePath("../../../../Rig/AnimationTree")
-idle_random_range = 2.5
 npc = NodePath("../../../..")
 state_chart = NodePath("../../..")
 
@@ -356,6 +355,7 @@ shape = SubResource("CapsuleShape3D_bsiym")
 [node name="Rig" type="Node3D" parent="." unique_id=852891228]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 script = ExtResource("10_oxcgc")
+idle_random_range = 2.5
 
 [node name="GeneralSkeleton" type="Skeleton3D" parent="Rig" unique_id=1542646887]
 unique_name_in_owner = true

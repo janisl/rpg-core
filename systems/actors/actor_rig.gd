@@ -1,6 +1,11 @@
 class_name ActorRig
 extends Node3D
 
+@export var idle_random_range := 1.0
+
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var animation_tree: AnimationTree = $AnimationTree
+
 @onready var physical_bone_simulator: PhysicalBoneSimulator3D = $GeneralSkeleton/PhysicalBoneSimulator
 @onready var ragdoll_skeleton_modifier: RagdollSkeletonModifier = $GeneralSkeleton/RagdollSkeletonModifier
 @onready var physical_bone_chest: PhysicalBone3D = $"GeneralSkeleton/PhysicalBoneSimulator/Physical Bone Chest"
@@ -10,9 +15,13 @@ var _ragdoll_interactions: Array[InteractionComponent]
 
 func _ready() -> void:
 	add_to_group("persist_component")
+
 	for node in physical_bone_simulator.find_children("", "InteractionComponent"):
 		_ragdoll_interactions.append(node)
 		node.is_disabled = true
+
+	animation_tree["parameters/LowerBody/Standing/BlendTree/TimeSeek/seek_request"] = randf_range(0.0, idle_random_range)
+	animation_tree.process_mode = Node.PROCESS_MODE_INHERIT
 
 
 func save_state() -> Dictionary:
@@ -36,6 +45,9 @@ func load_state(state: Dictionary) -> void:
 
 
 func set_ragdoll_state() -> void:
+	animation_tree.process_mode = Node.PROCESS_MODE_DISABLED
+	animation_player.stop()
+	animation_player.process_mode = Node.PROCESS_MODE_DISABLED
 	physical_bone_simulator.active = true
 	physical_bone_simulator.physical_bones_start_simulation()
 	for interaction in _ragdoll_interactions:

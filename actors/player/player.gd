@@ -93,7 +93,6 @@ func _ready() -> void:
 	for m in meshes:
 		m.layers = mesh_layer
 	anim_tree_state = animation_tree["parameters/LowerBody/playback"]
-	animation_tree.process_mode = Node.PROCESS_MODE_INHERIT
 
 	stamina_attribute = attributes.get(BaseAttribute.AttributeType.STAMINA)
 	visibility_attribute = attributes.get(BaseAttribute.AttributeType.VISIBILITY)
@@ -276,7 +275,7 @@ func _on_crouching_state_entered() -> void:
 
 func _on_health_attribute_died(_hit_info: HitInfo) -> void:
 	state_chart.set_expression_property(&"is_dead", true)
-	anim_tree_state.travel("Dead")
+	rig.set_ragdoll_state()
 	wield_controller.switch_wieldable(null)
 	carry_controller.carried_object = null
 	UserInterface.show_game_over()
