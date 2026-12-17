@@ -84,8 +84,8 @@ var _attention_marker: AttentionMarker
 @onready var audio: AudioStreamPlayer3D = $Audio
 @onready var behavior: BTPlayer = $Behavior
 @onready var collision_shape: CollisionShape3D = $CollisionShape
-@onready var animation_player: AnimationPlayer = $AnimationPlayer
-@onready var animation_tree: AnimationTree = $AnimationTree
+@onready var animation_player: AnimationPlayer = $Rig/AnimationPlayer
+@onready var animation_tree: AnimationTree = $Rig/AnimationTree
 @onready var attack_impact_zone: ImpactZone = $Rig/GeneralSkeleton/HandAttachment/ImpactZone
 @onready var searching_look_ahead_pivot: Node3D = $Rig/GeneralSkeleton/LookingPivot
 @onready var searching_look_ahead: Node3D = %LookAtWhileSearching

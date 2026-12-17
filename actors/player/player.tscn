@@ -411,7 +411,7 @@ interaction_controller = NodePath("Neck/Head/Camera/InteractionRayCast")
 stairs_ahead_ray_cast = NodePath("StairsAheadRayCast")
 stairs_below_ray_cast = NodePath("StairsBelowRayCast")
 wield_controller = NodePath("WieldController")
-animation_tree = NodePath("AnimationTree")
+animation_tree = NodePath("Rig/AnimationTree")
 inventory = NodePath("Inventory")
 mesh_layer = 4
 jump_sound = ExtResource("2_jjb1w")
@@ -1314,11 +1314,11 @@ transform = Transform3D(1.3113416e-07, 1, 4.371139e-08, 3.821371e-15, 4.371139e-
 
 [node name="PhysicalBoneSimulator" parent="Rig/GeneralSkeleton" unique_id=1065303815 instance=ExtResource("24_jjb1w")]
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=654230401]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Rig" unique_id=654230401]
 libraries/ = SubResource("AnimationLibrary_ne5l8")
 libraries/universal_animation_library_standard = ExtResource("20_ctwkf")
 
-[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1632634472]
+[node name="AnimationTree" type="AnimationTree" parent="Rig" unique_id=1632634472]
 process_mode = 4
 tree_root = ExtResource("20_icg72")
 anim_player = NodePath("../AnimationPlayer")
