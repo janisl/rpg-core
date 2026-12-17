@@ -12,7 +12,9 @@ func _generate_name() -> String:
 
 func _tick(_delta: float) -> Status:
 	var npc := agent as Npc
-	var distance_to_target := npc.global_position.distance_to(blackboard.get_var(target_var).global_position)
-	if distance_to_target <= target_melee_distance:
-		return SUCCESS
+	var target: Actor = blackboard.get_var(target_var)
+	if blackboard.get_var(can_see_var, false) and target:
+		var distance_to_target := npc.global_position.distance_to(target.global_position)
+		if distance_to_target <= target_melee_distance:
+			return SUCCESS
 	return FAILURE
