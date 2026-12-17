@@ -1,6 +1,12 @@
 class_name ActorRig
 extends Node3D
 
+enum UpperBodyAnimation {
+	NEUTRAL,
+	FISTS,
+	PISTOL,
+}
+
 @export var idle_random_range := 1.0
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
@@ -17,6 +23,17 @@ var is_crouching: bool:
 			_anim_tree_state.travel("Crouching")
 		else:
 			_anim_tree_state.travel("Standing")
+
+var upper_body_animation: UpperBodyAnimation:
+	set(value):
+		upper_body_animation = value
+		match upper_body_animation:
+			UpperBodyAnimation.NEUTRAL:
+				_upper_body_travel("Neutral")
+			UpperBodyAnimation.FISTS:
+				_upper_body_travel("RaisedFists")
+			UpperBodyAnimation.PISTOL:
+				_upper_body_travel("PistolReady")
 
 var _actor: Actor
 var _ragdoll_interactions: Array[InteractionComponent]
@@ -66,6 +83,14 @@ func load_state(state: Dictionary) -> void:
 			interaction.load_state(state.get(path, Dictionary()))
 
 
+func play_attack() -> void:
+	animation_tree.set("parameters/UpperBody/RaisedFists/attack/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+
+
+func play_hurt() -> void:
+	animation_tree.set("parameters/hurt/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+
+
 func set_ragdoll_state() -> void:
 	animation_tree.process_mode = Node.PROCESS_MODE_DISABLED
 	animation_player.stop()
@@ -78,3 +103,9 @@ func set_ragdoll_state() -> void:
 
 func apply_force_to_ragdoll(hit_info: HitInfo) -> void:
 	physical_bone_chest.apply_central_impulse(hit_info.direction * 50)
+
+
+func _upper_body_travel(state: String) -> void:
+	var upper_body_state: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/UpperBody/playback")
+	if upper_body_state.get_current_node() != state:
+		upper_body_state.travel(state)

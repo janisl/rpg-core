@@ -79,7 +79,6 @@ var _attention_marker: AttentionMarker
 @onready var hearing_detection: HearingDetection = $HearingDetection
 @onready var hand_slot: Node3D = %HandSlot
 @onready var nav_agent: NavigationAgent3D = $NavAgent
-@onready var state_chart: StateChart = $StateChart
 @onready var footstep_player: FootstepPlayer = $FootstepPlayer
 @onready var audio: AudioStreamPlayer3D = $Audio
 @onready var behavior: BTPlayer = $Behavior
@@ -224,15 +223,20 @@ func stop_moving(delta: float) -> void:
 
 
 func set_upper_body_neutral() -> void:
-	state_chart.send_event("ubody_neutral")
+	rig.upper_body_animation = ActorRig.UpperBodyAnimation.NEUTRAL
+	unequip_weapon()
 
 
 func set_upper_body_raised_weapon() -> void:
-	state_chart.send_event("ubody_raise_weapon")
+	if is_using_weapon():
+		equip_weapon()
+		rig.upper_body_animation = ActorRig.UpperBodyAnimation.PISTOL
+	else:
+		rig.upper_body_animation = ActorRig.UpperBodyAnimation.FISTS
 
 
 func set_upper_body_attack() -> void:
-	state_chart.send_event("ubody_attack")
+	rig.play_attack()
 
 
 func notify_alerted(pos: Vector3) -> void:
@@ -260,7 +264,6 @@ func is_hostile_towards(node: Node3D) -> bool:
 func save_state() -> Dictionary:
 	var state := super()
 	SaveUtils.save_behavior_tree(state, &"behavior", behavior)
-	SaveUtils.save_state_chart(state, &"state_chart", state_chart)
 
 	state[&"move_speed"] = move_speed
 	state[&"last_reachable_path"] = last_reachable_path
@@ -276,7 +279,6 @@ func save_state() -> Dictionary:
 func load_state(state: Dictionary) -> void:
 	super(state)
 	SaveUtils.load_behavior_tree(state, &"behavior", behavior)
-	SaveUtils.load_state_chart(state, &"state_chart", state_chart)
 
 	move_speed = state.get(&"move_speed", move_speed)
 	last_reachable_path = state.get(&"last_reachable_path", Vector3.ZERO)
@@ -318,6 +320,7 @@ func _on_health_attribute_damage_taken(hit_info: HitInfo) -> void:
 		start_chasing(hit_info.source)
 	elif not hit_info.direction.is_zero_approx():
 		notify_alerted(hit_info.source_position)
+	rig.play_hurt()
 
 
 func _npc_footsteps(delta: float) -> void:
@@ -361,7 +364,6 @@ func _on_health_attribute_died(hit_info: HitInfo) -> void:
 
 func _set_ragdoll_state() -> void:
 	behavior.active = false
-	state_chart.freeze()
 	collision_shape.disabled = true
 	velocity = Vector3.ZERO
 	_enable_interactions(true)

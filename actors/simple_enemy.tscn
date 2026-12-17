@@ -2,17 +2,11 @@
 
 [ext_resource type="Script" uid="uid://b5uu3v3sgtosr" path="res://actors/simple_enemy.gd" id="1_4s1oe"]
 [ext_resource type="Resource" uid="uid://82345wkjvlkm" path="res://actors/simple_enemy_sounds.tres" id="2_f3ltb"]
-[ext_resource type="Script" uid="uid://couw105c3bde4" path="res://addons/godot_state_charts/state_chart.gd" id="2_tmhjk"]
-[ext_resource type="Script" uid="uid://jk2jm1g6q853" path="res://addons/godot_state_charts/compound_state.gd" id="3_4s1oe"]
-[ext_resource type="Script" uid="uid://c1vp0ojjvaby1" path="res://addons/godot_state_charts/parallel_state.gd" id="3_ngyoi"]
-[ext_resource type="Script" uid="uid://cytafq8i1y8qm" path="res://addons/godot_state_charts/atomic_state.gd" id="4_4a0lb"]
-[ext_resource type="Script" uid="uid://cf1nsco3w0mf6" path="res://addons/godot_state_charts/transition.gd" id="5_a0x3i"]
 [ext_resource type="PackedScene" uid="uid://brg2prx3b1ap8" path="res://systems/attributes/health_attribute.tscn" id="6_4s1oe"]
 [ext_resource type="ArrayMesh" uid="uid://caxjp2wqc7o7n" path="res://assets/models/mannequin.mesh" id="6_a0x3i"]
 [ext_resource type="AnimationLibrary" uid="uid://dm7sapnp2plx2" path="res://assets/animations/humanoid/universal_animation_library_standard.res" id="7_ngyoi"]
 [ext_resource type="AudioStream" uid="uid://bjtmd38r3mmyg" path="res://assets/sounds/rpg_sound_pack/npc/ogre/ogre4.wav" id="10_1cfep"]
 [ext_resource type="Script" uid="uid://d0eajqrn60k3h" path="res://systems/actors/actor_rig.gd" id="10_oxcgc"]
-[ext_resource type="Script" uid="uid://b5ekeqtjbhney" path="res://systems/npcs/states/posture.gd" id="11_rpt3r"]
 [ext_resource type="Script" uid="uid://ye4ywev58xp2" path="res://systems/npcs/impact_zone.gd" id="11_wimj6"]
 [ext_resource type="AudioStream" uid="uid://dt6y5pgrmcume" path="res://assets/sounds/kenney_impact-sounds/impact_punch_medium_000.ogg" id="12_25hyd"]
 [ext_resource type="AudioStream" uid="uid://da00ldi5hp5g" path="res://assets/sounds/kenney_impact-sounds/impact_punch_medium_001.ogg" id="13_qld51"]
@@ -269,65 +263,6 @@ head = NodePath("Rig/GeneralSkeleton/HeadAttachment/Head")
 [node name="Behavior" type="BTPlayer" parent="." unique_id=1156491719]
 behavior_tree = ExtResource("40_mfil8")
 blackboard_plan = SubResource("BlackboardPlan_gdyrv")
-
-[node name="StateChart" type="Node" parent="." unique_id=1116907845]
-script = ExtResource("2_tmhjk")
-metadata/_custom_type_script = "uid://couw105c3bde4"
-
-[node name="Root" type="Node" parent="StateChart" unique_id=1315856345]
-script = ExtResource("3_ngyoi")
-
-[node name="Posture" type="Node" parent="StateChart/Root" unique_id=1113553867]
-script = ExtResource("3_ngyoi")
-
-[node name="Processor" type="Node" parent="StateChart/Root/Posture" unique_id=722321629 node_paths=PackedStringArray("animation_tree", "npc", "state_chart")]
-script = ExtResource("11_rpt3r")
-animation_tree = NodePath("../../../../Rig/AnimationTree")
-npc = NodePath("../../../..")
-state_chart = NodePath("../../..")
-
-[node name="UpperBody" type="Node" parent="StateChart/Root/Posture" unique_id=364074532]
-script = ExtResource("3_4s1oe")
-initial_state = NodePath("Neutral")
-
-[node name="Neutral" type="Node" parent="StateChart/Root/Posture/UpperBody" unique_id=1730256287]
-script = ExtResource("4_4a0lb")
-
-[node name="ToRaisedWeapon" type="Node" parent="StateChart/Root/Posture/UpperBody/Neutral" unique_id=848493444]
-script = ExtResource("5_a0x3i")
-to = NodePath("../../RaisedWeapon")
-event = &"ubody_raise_weapon"
-delay_in_seconds = "0.0"
-
-[node name="RaisedWeapon" type="Node" parent="StateChart/Root/Posture/UpperBody" unique_id=1998574946]
-script = ExtResource("4_4a0lb")
-
-[node name="ToNeutral" type="Node" parent="StateChart/Root/Posture/UpperBody/RaisedWeapon" unique_id=615229405]
-script = ExtResource("5_a0x3i")
-to = NodePath("../../Neutral")
-event = &"ubody_neutral"
-delay_in_seconds = "0.0"
-
-[node name="ToAttack" type="Node" parent="StateChart/Root/Posture/UpperBody/RaisedWeapon" unique_id=329787236]
-script = ExtResource("5_a0x3i")
-to = NodePath("../../Attack")
-event = &"ubody_attack"
-delay_in_seconds = "0.0"
-
-[node name="Attack" type="Node" parent="StateChart/Root/Posture/UpperBody" unique_id=1918823857]
-script = ExtResource("4_4a0lb")
-
-[node name="ToRaisedWeapon" type="Node" parent="StateChart/Root/Posture/UpperBody/Attack" unique_id=865227466]
-script = ExtResource("5_a0x3i")
-to = NodePath("../../RaisedWeapon")
-event = &"ubody_raise_weapon"
-delay_in_seconds = "0.0"
-
-[node name="Dummy" type="Node" parent="StateChart/Root/Posture" unique_id=2079343215]
-script = ExtResource("4_4a0lb")
-
-[node name="Dummy" type="Node" parent="StateChart/Root" unique_id=1060296641]
-script = ExtResource("4_4a0lb")
 
 [node name="CollisionShape" type="CollisionShape3D" parent="." unique_id=2117515800]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
@@ -904,12 +839,7 @@ metadata/_custom_type_script = "uid://cd3222nx3y3k5"
 script = ExtResource("36_bqx5n")
 metadata/_custom_type_script = "uid://c6ndbh1dwgaat"
 
-[connection signal="state_entered" from="StateChart/Root/Posture/UpperBody/Neutral" to="StateChart/Root/Posture/Processor" method="_on_neutral_state_entered"]
-[connection signal="state_entered" from="StateChart/Root/Posture/UpperBody/RaisedWeapon" to="StateChart/Root/Posture/Processor" method="_on_raised_weapon_state_entered"]
-[connection signal="state_entered" from="StateChart/Root/Posture/UpperBody/Attack" to="StateChart/Root/Posture/Processor" method="_on_attack_state_entered"]
-[connection signal="state_physics_processing" from="StateChart/Root/Posture/UpperBody/Attack" to="StateChart/Root/Posture/Processor" method="_on_attack_state_physics_processing"]
 [connection signal="area_entered" from="HearingDetection/HearingRadius" to="HearingDetection" method="_on_hearing_radius_area_entered"]
 [connection signal="area_exited" from="HearingDetection/HearingRadius" to="HearingDetection" method="_on_hearing_radius_area_exited"]
 [connection signal="damage_taken" from="HealthAttribute" to="." method="_on_health_attribute_damage_taken"]
-[connection signal="damage_taken" from="HealthAttribute" to="StateChart/Root/Posture/Processor" method="_on_health_attribute_damage_taken"]
 [connection signal="died" from="HealthAttribute" to="." method="_on_health_attribute_died"]
