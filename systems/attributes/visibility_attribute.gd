@@ -115,7 +115,7 @@ func _calculate_area_illumination(light: AreaLight3D, parent_position: Vector3, 
 	if distance >= light.area_range:
 		return 0.0
 
-	var dot := light.global_basis.z.dot(closest_point)
+	var dot := light.global_basis.z.dot(closest_point - light_position)
 	if dot > 0:
 		return 0.0
 
