@@ -79,7 +79,6 @@ var _attention_marker: AttentionMarker
 @onready var audio: AudioStreamPlayer3D = $Audio
 @onready var behavior: BTPlayer = $Behavior
 @onready var collision_shape: CollisionShape3D = $CollisionShape
-@onready var attack_impact_zone: ImpactZone = $Rig/HandAttachment/ImpactZone
 
 
 func _ready() -> void:

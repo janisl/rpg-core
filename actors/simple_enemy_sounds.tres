@@ -5,14 +5,28 @@
 [ext_resource type="AudioStream" uid="uid://dw7jtahkwgjth" path="res://assets/sounds/misc/422513__nightflame__swinging-staff-whoosh-strong-04.wav" id="2_p5ukd"]
 [ext_resource type="AudioStream" uid="uid://cxmh3hbaxd2km" path="res://assets/sounds/rpg_sound_pack/npc/ogre/ogre1.wav" id="3_y8nqh"]
 [ext_resource type="AudioStream" uid="uid://bjtmd38r3mmyg" path="res://assets/sounds/rpg_sound_pack/npc/ogre/ogre4.wav" id="4_o6t5i"]
+[ext_resource type="AudioStream" uid="uid://dt6y5pgrmcume" path="res://assets/sounds/kenney_impact-sounds/impact_punch_medium_000.ogg" id="5_1d25q"]
 [ext_resource type="AudioStream" uid="uid://ccys0rwespgyq" path="res://assets/sounds/rpg_sound_pack/npc/ogre/ogre5.wav" id="5_vg1wl"]
+[ext_resource type="AudioStream" uid="uid://da00ldi5hp5g" path="res://assets/sounds/kenney_impact-sounds/impact_punch_medium_001.ogg" id="6_4npin"]
 [ext_resource type="AudioStream" uid="uid://svp01mpbkvno" path="res://assets/sounds/rpg_sound_pack/npc/ogre/ogre2.wav" id="7_1d25q"]
+[ext_resource type="AudioStream" uid="uid://clh4hlpramjwl" path="res://assets/sounds/kenney_impact-sounds/impact_punch_medium_002.ogg" id="7_77amy"]
+[ext_resource type="AudioStream" uid="uid://cba5cvqpa62l1" path="res://assets/sounds/kenney_impact-sounds/impact_punch_medium_003.ogg" id="8_woh12"]
+[ext_resource type="AudioStream" uid="uid://l5srpaiywb2d" path="res://assets/sounds/kenney_impact-sounds/impact_punch_medium_004.ogg" id="9_40k3b"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_vl7ky"]
+streams_count = 5
+stream_0/stream = ExtResource("5_1d25q")
+stream_1/stream = ExtResource("6_4npin")
+stream_2/stream = ExtResource("7_77amy")
+stream_3/stream = ExtResource("8_woh12")
+stream_4/stream = ExtResource("9_40k3b")
 
 [resource]
 script = ExtResource("1_wfoq6")
 investigate_sound = ExtResource("4_o6t5i")
 start_chase_sound = ExtResource("3_y8nqh")
 attack_sound = ExtResource("2_p5ukd")
+melee_impact_sound = SubResource("AudioStreamRandomizer_vl7ky")
 searching_sound = ExtResource("7_1d25q")
 end_search_sound = ExtResource("1_f6gyv")
 i_see_you_sound = ExtResource("3_y8nqh")

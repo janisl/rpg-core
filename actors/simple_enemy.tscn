@@ -7,12 +7,6 @@
 [ext_resource type="AnimationLibrary" uid="uid://dm7sapnp2plx2" path="res://assets/animations/humanoid/universal_animation_library_standard.res" id="7_ngyoi"]
 [ext_resource type="AudioStream" uid="uid://bjtmd38r3mmyg" path="res://assets/sounds/rpg_sound_pack/npc/ogre/ogre4.wav" id="10_1cfep"]
 [ext_resource type="Script" uid="uid://d0eajqrn60k3h" path="res://systems/actors/actor_rig.gd" id="10_oxcgc"]
-[ext_resource type="Script" uid="uid://ye4ywev58xp2" path="res://systems/npcs/impact_zone.gd" id="11_wimj6"]
-[ext_resource type="AudioStream" uid="uid://dt6y5pgrmcume" path="res://assets/sounds/kenney_impact-sounds/impact_punch_medium_000.ogg" id="12_25hyd"]
-[ext_resource type="AudioStream" uid="uid://da00ldi5hp5g" path="res://assets/sounds/kenney_impact-sounds/impact_punch_medium_001.ogg" id="13_qld51"]
-[ext_resource type="AudioStream" uid="uid://clh4hlpramjwl" path="res://assets/sounds/kenney_impact-sounds/impact_punch_medium_002.ogg" id="14_thjgf"]
-[ext_resource type="AudioStream" uid="uid://cba5cvqpa62l1" path="res://assets/sounds/kenney_impact-sounds/impact_punch_medium_003.ogg" id="15_rpt3r"]
-[ext_resource type="AudioStream" uid="uid://l5srpaiywb2d" path="res://assets/sounds/kenney_impact-sounds/impact_punch_medium_004.ogg" id="16_gbejp"]
 [ext_resource type="PackedScene" uid="uid://ukmk3wjft8no" path="res://systems/npcs/detection/sight_indicator.tscn" id="17_dqk6m"]
 [ext_resource type="Script" uid="uid://b5fvbx4t0j21x" path="res://systems/actors/ragdoll_skeleton_modifier.gd" id="18_dqwjh"]
 [ext_resource type="PackedScene" uid="uid://c12sp7anptr4j" path="res://assets/models/mannequin_ragdoll.tscn" id="19_oxcgc"]
@@ -212,17 +206,6 @@ _data = {
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_rpt3r"]
 points = PackedVector3Array(0, 0, 0, -20, 10, 20, 20, 10, 20, 20, -10, 20, -20, -10, 20, -10, 0, 20)
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_vl7ky"]
-streams_count = 5
-stream_0/stream = ExtResource("12_25hyd")
-stream_1/stream = ExtResource("13_qld51")
-stream_2/stream = ExtResource("14_thjgf")
-stream_3/stream = ExtResource("15_rpt3r")
-stream_4/stream = ExtResource("16_gbejp")
-
-[sub_resource type="SphereShape3D" id="SphereShape3D_hxqyq"]
-radius = 0.2
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iac3b"]
 transparency = 1
@@ -749,19 +732,6 @@ bone_name = "RightHand"
 bone_idx = 29
 use_external_skeleton = true
 external_skeleton = NodePath("../GeneralSkeleton")
-
-[node name="ImpactZone" type="Area3D" parent="Rig/HandAttachment" unique_id=888741085 node_paths=PackedStringArray("npc")]
-transform = Transform3D(0.9998372, 0.009140596, 0.0155593455, -0.009313583, 0.9998951, 0.01109305, -0.015456617, -0.011236191, 0.9998175, -0.004041493, 0.07320613, 0.0038952082)
-collision_mask = 12
-monitorable = false
-script = ExtResource("11_wimj6")
-npc = NodePath("../../..")
-damage_on_impact = 1
-impact_sound = SubResource("AudioStreamRandomizer_vl7ky")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Rig/HandAttachment/ImpactZone" unique_id=719610995]
-transform = Transform3D(0.9995096, -0.018114343, -0.025539756, 0.017602995, 0.99964285, -0.020107806, 0.025894672, 0.019648463, 0.9994717, 0.026967615, 0.014783025, 0.027201623)
-shape = SubResource("SphereShape3D_hxqyq")
 
 [node name="HandSlot" type="Node3D" parent="Rig/HandAttachment" unique_id=1975747670]
 unique_name_in_owner = true
