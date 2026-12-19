@@ -43,6 +43,7 @@ signal turned_off
 var _current_state: DetectorState
 var _objects_in_detection_area: Array[Node3D]
 var _detection_time: float = 0
+var _light_tween: Tween
 
 
 func _ready() -> void:
@@ -182,17 +183,17 @@ func _is_relevant_non_player(body: Node3D) -> bool:
 
 
 func _start_alarm_light() -> void:
-	var light_tween := get_tree().create_tween()
-	light_tween.tween_property(indicator_light, "light_energy", 6, 1).set_trans(Tween.TRANS_CUBIC)
-	light_tween.tween_property(indicator_light, "light_energy", .1, 1).set_trans(Tween.TRANS_CUBIC)
-	if _current_state == DetectorState.DETECTED:
-		await get_tree().create_timer(2).timeout
-		_start_alarm_light()
-	else:
+	if _light_tween:
 		_stop_alarm_light()
+	_light_tween = get_tree().create_tween()
+	_light_tween.set_loops()
+	_light_tween.tween_property(indicator_light, "light_energy", 6, 1).set_trans(Tween.TRANS_CUBIC)
+	_light_tween.tween_property(indicator_light, "light_energy", .1, 1).set_trans(Tween.TRANS_CUBIC)
 
 
 func _stop_alarm_light() -> void:
+	_light_tween.kill()
+	_light_tween = null
 	indicator_light.light_energy = .1
 
 
