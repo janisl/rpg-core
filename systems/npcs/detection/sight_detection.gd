@@ -1,11 +1,9 @@
-@tool
 class_name SightDetection
 extends Node3D
 
 @export_group("References")
 @export var npc: Npc
 @export var detection_area: Area3D
-@export var cone_collider: CollisionShape3D
 
 @export_group("Suspicion Build-Up")
 @export var sight_suspicion_indicator: DetectionIndicator
@@ -13,7 +11,7 @@ extends Node3D
 @export var aggro_threshold := 5.0
 @export var buildup_to_investigation_rate := 2.0
 @export var buildup_to_aggro_rate := 3.0
-@export var sight_range_cone := Vector3(10, 10, 15)
+@export var sight_range := 15.0
 @export var max_distance_multiplier := 0.1
 @export_range(0, 100) var minimum_visibility := 30
 @export var visibility_modifier_curve := _linear_curve()
@@ -29,8 +27,6 @@ extends Node3D
 
 @export_group("Debug")
 @export var show_detection_line := false
-
-@export_tool_button("Generate Sight Cone") var button := _generate_sight_range_collider
 
 var detected_target: Actor
 var player_sight_collision_point := Vector3.ZERO
@@ -185,7 +181,7 @@ func _update_suspicion_indicator() -> void:
 
 
 func _get_distance_modifier_to(node: Node3D) -> float:
-	var cone_magnitude := sight_range_cone.length_squared()
+	var cone_magnitude := sight_range * sight_range
 	var distance_to := npc.global_position.distance_squared_to(node.global_position)
 	return lerp(1.0, max_distance_multiplier, distance_to / cone_magnitude)
 
@@ -203,15 +199,3 @@ func _decay_suspicion(delta: float) -> void:
 		_decay_timer.start()
 	elif _is_decaying and current_suspicion > 0:
 		current_suspicion = maxf(current_suspicion - suspicion_decay_rate * delta, 0.0)
-
-
-func _generate_sight_range_collider() -> void:
-	var sight_cone := ConvexPolygonShape3D.new()
-	var points: PackedVector3Array
-	points.append(Vector3(0, 0, 0))
-	points.append(Vector3(-sight_range_cone.x, sight_range_cone.y, sight_range_cone.z))
-	points.append(Vector3(sight_range_cone.x, sight_range_cone.y, sight_range_cone.z))
-	points.append(Vector3(sight_range_cone.x, -sight_range_cone.y, sight_range_cone.z))
-	points.append(Vector3(-sight_range_cone.x, -sight_range_cone.y, sight_range_cone.z))
-	sight_cone.points = points
-	cone_collider.shape = sight_cone

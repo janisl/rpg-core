@@ -798,6 +798,7 @@ script = ExtResource("22_gbejp")
 npc = NodePath("..")
 detection_area = NodePath("../Rig/HeadAttachment/DetectionArea")
 sight_suspicion_indicator = NodePath("../Rig/HeadAttachment/SightIndicator")
+sight_range = 20.0
 visibility_modifier_curve = SubResource("Curve_bqx5n")
 metadata/_custom_type_script = "uid://crvmh56qwb83k"
 
