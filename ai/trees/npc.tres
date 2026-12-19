@@ -272,11 +272,11 @@ children = [SubResource("BTAction_ibot5"), SubResource("BTAction_p3ywa")]
 [sub_resource type="BTParallel" id="BTParallel_gg3s7"]
 children = [SubResource("BTAction_387kw"), SubResource("BTSequence_wktu6")]
 
-[sub_resource type="BTSelector" id="BTSelector_qfjeu"]
+[sub_resource type="BTDynamicSelector" id="BTDynamicSelector_yge1u"]
 children = [SubResource("BTSequence_cjb3d"), SubResource("BTSequence_puqaf"), SubResource("BTParallel_gg3s7")]
 
 [sub_resource type="BTParallel" id="BTParallel_hbn7p"]
-children = [SubResource("BTRepeat_yge1u"), SubResource("BTSelector_qfjeu")]
+children = [SubResource("BTRepeat_yge1u"), SubResource("BTDynamicSelector_yge1u")]
 
 [sub_resource type="BTSequence" id="BTSequence_387kw"]
 custom_name = "Chase"
