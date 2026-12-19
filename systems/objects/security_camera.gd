@@ -154,6 +154,7 @@ func _find_visible_targets_within_detection_area() -> Array[Node3D]:
 
 func _object_visibile_for_detector(target: Node3D) -> bool:
 	detection_ray_cast_3d.set_target_position(detection_ray_cast_3d.to_local(target.global_position))
+	detection_ray_cast_3d.force_raycast_update()
 	return detection_ray_cast_3d.get_collider() == target
 
 
