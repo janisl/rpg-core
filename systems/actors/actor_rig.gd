@@ -100,6 +100,12 @@ func load_state(state: Dictionary) -> void:
 			interaction.load_state(state.get(path, Dictionary()))
 
 
+func set_mesh_layer(layer: int) -> void:
+	var meshes := %GeneralSkeleton.find_children("*", "MeshInstance3D", true, false)
+	for m in meshes:
+		m.layers = layer
+
+
 func play_attack() -> void:
 	animation_tree.set("parameters/UpperBody/RaisedFists/attack/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 

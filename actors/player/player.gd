@@ -86,9 +86,7 @@ var _can_play_footstep := true
 func _ready() -> void:
 	super()
 	LevelManager.current_player = self
-	var meshes := %GeneralSkeleton.find_children("*", "MeshInstance3D", true, false)
-	for m in meshes:
-		m.layers = mesh_layer
+	rig.set_mesh_layer(mesh_layer)
 
 	stamina_attribute = attributes.get(BaseAttribute.AttributeType.STAMINA)
 	visibility_attribute = attributes.get(BaseAttribute.AttributeType.VISIBILITY)
