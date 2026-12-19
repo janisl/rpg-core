@@ -9,7 +9,6 @@ NPCs
 - wandering
 - shops
 - cutscenes
-- step climbing
 - air movement
 - silent takedowns
 - movement speed affects visibility

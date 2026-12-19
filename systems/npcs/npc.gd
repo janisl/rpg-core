@@ -79,6 +79,7 @@ var _attention_marker: AttentionMarker
 @onready var audio: AudioStreamPlayer3D = $Audio
 @onready var behavior: BTPlayer = $Behavior
 @onready var collision_shape: CollisionShape3D = $CollisionShape
+@onready var movement_handler: NpcMovementHandler = $MovementHandler
 
 
 func _ready() -> void:
@@ -98,6 +99,8 @@ func _physics_process(delta: float) -> void:
 
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+
+	movement_handler.handle_ground_movement(delta)
 
 	if footsteps_enabled:
 		_npc_footsteps(delta)
@@ -205,8 +208,6 @@ func move_npc_to_next_position(_delta: float) -> void:
 	if not nav_agent.avoidance_enabled:
 		_on_velocity_computed(nav_agent.velocity)
 
-	move_and_slide()
-
 
 func stop_moving(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, 0, delta * deceleration)
@@ -214,7 +215,6 @@ func stop_moving(delta: float) -> void:
 	nav_agent.velocity = Vector3.ZERO
 	if _attention_marker:
 		_attention_marker.deactivate()
-	move_and_slide()
 
 
 func set_upper_body_neutral() -> void:

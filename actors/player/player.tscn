@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://cpbru7gt1lbmj" path="res://actors/player/camera_controller.gd" id="3_12xki"]
 [ext_resource type="Script" uid="uid://jk2jm1g6q853" path="res://addons/godot_state_charts/compound_state.gd" id="4_15y17"]
 [ext_resource type="Script" uid="uid://dbeuckaub3kor" path="res://actors/player/camera_effects.gd" id="4_dqf5y"]
+[ext_resource type="Script" uid="uid://ckiq8i16frosu" path="res://actors/player/player_movement_handler.gd" id="4_qls60"]
 [ext_resource type="Script" uid="uid://cytafq8i1y8qm" path="res://addons/godot_state_charts/atomic_state.gd" id="5_15y17"]
 [ext_resource type="Script" uid="uid://bssifbouhjhmf" path="res://systems/wieldables/wield_controller.gd" id="6_2vokq"]
 [ext_resource type="Script" uid="uid://cf1nsco3w0mf6" path="res://addons/godot_state_charts/transition.gd" id="6_bop6h"]
@@ -221,7 +222,7 @@ script = ExtResource("30_j5me0")
 expression = "not is_rotating_carried_object"
 metadata/_custom_type_script = "uid://le5w1cm0ul8p"
 
-[node name="Player" type="CharacterBody3D" unique_id=86196454 node_paths=PackedStringArray("camera_controller", "camera_effects", "state_chart", "standing_collision", "crouching_collision", "crouch_check", "interaction_controller", "stairs_ahead_ray_cast", "stairs_below_ray_cast", "wield_controller", "inventory", "head") groups=["player"]]
+[node name="Player" type="CharacterBody3D" unique_id=86196454 node_paths=PackedStringArray("camera_controller", "camera_effects", "state_chart", "standing_collision", "crouching_collision", "crouch_check", "interaction_controller", "wield_controller", "inventory", "head") groups=["player"]]
 collision_layer = 772
 collision_mask = 45
 platform_floor_layers = 1
@@ -233,8 +234,6 @@ standing_collision = NodePath("StandingCollision")
 crouching_collision = NodePath("CrouchingCollision")
 crouch_check = NodePath("CrouchCheck")
 interaction_controller = NodePath("Neck/Head/Camera/InteractionRayCast")
-stairs_ahead_ray_cast = NodePath("StairsAheadRayCast")
-stairs_below_ray_cast = NodePath("StairsBelowRayCast")
 wield_controller = NodePath("WieldController")
 inventory = NodePath("Inventory")
 mesh_layer = 4
@@ -244,6 +243,14 @@ head = NodePath("Neck/Head")
 [node name="InputController" type="Node" parent="." unique_id=740003786]
 script = ExtResource("2_nsxbo")
 metadata/_custom_type_script = "uid://cftq7c1n2yvn3"
+
+[node name="MovementHandler" type="Node3D" parent="." unique_id=2028339761 node_paths=PackedStringArray("player", "actor", "stairs_ahead_ray_cast", "stairs_below_ray_cast")]
+script = ExtResource("4_qls60")
+player = NodePath("..")
+actor = NodePath("..")
+stairs_ahead_ray_cast = NodePath("../StairsAheadRayCast")
+stairs_below_ray_cast = NodePath("../StairsBelowRayCast")
+metadata/_custom_type_script = "uid://ckiq8i16frosu"
 
 [node name="MovementHandlers" type="Node" parent="." unique_id=1802761061]
 

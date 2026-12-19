@@ -9,8 +9,6 @@ extends Actor
 @export var crouching_collision: CollisionShape3D
 @export var crouch_check: ShapeCast3D
 @export var interaction_controller: InteractionController
-@export var stairs_ahead_ray_cast: RayCast3D
-@export var stairs_below_ray_cast: RayCast3D
 @export var wield_controller: WieldController
 @export var inventory: Inventory
 
@@ -81,6 +79,7 @@ var _can_play_footstep := true
 @onready var item_drop_shape_cast: ShapeCast3D = $Neck/Head/Camera/ItemDropShapeCast
 @onready var back_camera: Camera3D = $Neck/Head/SpringArm3D/BackCamera
 @onready var front_camera: Camera3D = $Neck/Head/SpringArm3D2/FrontCamera
+@onready var movement_handler: PlayerMovementHandler = $MovementHandler
 
 
 func _ready() -> void:

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b5uu3v3sgtosr" path="res://actors/simple_enemy.gd" id="1_4s1oe"]
 [ext_resource type="Resource" uid="uid://82345wkjvlkm" path="res://actors/simple_enemy_sounds.tres" id="2_f3ltb"]
 [ext_resource type="PackedScene" uid="uid://cg804f8emto0r" path="res://actors/enemy_rig.tscn" id="4_wimj6"]
+[ext_resource type="Script" uid="uid://ld3sfgii6jmi" path="res://systems/npcs/npc_movement_handler.gd" id="4_ydgib"]
 [ext_resource type="PackedScene" uid="uid://brg2prx3b1ap8" path="res://systems/attributes/health_attribute.tscn" id="6_4s1oe"]
 [ext_resource type="AudioStream" uid="uid://bjtmd38r3mmyg" path="res://assets/sounds/rpg_sound_pack/npc/ogre/ogre4.wav" id="10_1cfep"]
 [ext_resource type="Script" uid="uid://crvmh56qwb83k" path="res://systems/npcs/detection/sight_detection.gd" id="22_gbejp"]
@@ -62,6 +63,21 @@ blackboard_plan = SubResource("BlackboardPlan_gdyrv")
 [node name="CollisionShape" type="CollisionShape3D" parent="." unique_id=2117515800]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 shape = SubResource("CapsuleShape3D_bsiym")
+
+[node name="MovementHandler" type="Node3D" parent="." unique_id=1813975864 node_paths=PackedStringArray("actor", "stairs_ahead_ray_cast", "stairs_below_ray_cast")]
+script = ExtResource("4_ydgib")
+actor = NodePath("..")
+stairs_ahead_ray_cast = NodePath("../StairsAheadRayCast")
+stairs_below_ray_cast = NodePath("../StairsBelowRayCast")
+metadata/_custom_type_script = "uid://ld3sfgii6jmi"
+
+[node name="StairsAheadRayCast" type="RayCast3D" parent="." unique_id=279268323]
+target_position = Vector3(0, -0.55, 0)
+collision_mask = 33
+
+[node name="StairsBelowRayCast" type="RayCast3D" parent="." unique_id=433790331]
+target_position = Vector3(0, -0.75, 0)
+collision_mask = 33
 
 [node name="Rig" parent="." unique_id=945062971 instance=ExtResource("4_wimj6")]
 
