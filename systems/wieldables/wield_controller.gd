@@ -7,7 +7,6 @@ signal wieldable_changed
 @export var player: Player
 @export var camera: CameraEffects
 @export var first_person_parent: WieldableEffects
-@export var third_person_parent: Node3D
 
 @export_group("Mesh layers")
 @export_flags_3d_render var first_person_mesh_layer := 1
@@ -163,7 +162,7 @@ func _spawn_wieldable_scenes() -> void:
 	first_person_model.initialize(player, wieldable, first_person_mesh_layer)
 
 	third_person_model = wieldable_data.third_person_scene.instantiate() as ThirdPersonWieldable
-	third_person_parent.add_child(third_person_model)
+	player.rig.attach_to_hand(third_person_model)
 	third_person_model.initialize(wieldable, third_person_mesh_layer)
 
 	first_person_parent.reset_effects()

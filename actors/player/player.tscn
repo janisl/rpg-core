@@ -455,12 +455,11 @@ metadata/_custom_type_script = "uid://f33qdes54r4j"
 script = ExtResource("31_4ihbh")
 metadata/_custom_type_script = "uid://bk8ufns0cjpgj"
 
-[node name="WieldController" type="Node3D" parent="." unique_id=264511219 node_paths=PackedStringArray("player", "camera", "first_person_parent", "third_person_parent")]
+[node name="WieldController" type="Node3D" parent="." unique_id=264511219 node_paths=PackedStringArray("player", "camera", "first_person_parent")]
 script = ExtResource("6_2vokq")
 player = NodePath("..")
 camera = NodePath("../Neck/Head/Camera")
 first_person_parent = NodePath("../Neck/Head/Camera/Wieldables")
-third_person_parent = NodePath("../Rig/HandAttachment/HandSlot")
 first_person_mesh_layer = 2
 third_person_mesh_layer = 4
 metadata/_custom_type_script = "uid://bssifbouhjhmf"

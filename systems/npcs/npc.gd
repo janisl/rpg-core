@@ -74,7 +74,6 @@ var _attention_marker: AttentionMarker
 @onready var velocity_debug_shape: MeshInstance3D = $VelocityDebugShape
 @onready var sight_detection: SightDetection = $SightDetection
 @onready var hearing_detection: HearingDetection = $HearingDetection
-@onready var hand_slot: Node3D = %HandSlot
 @onready var nav_agent: NavigationAgent3D = $NavAgent
 @onready var footstep_player: FootstepPlayer = $FootstepPlayer
 @onready var audio: AudioStreamPlayer3D = $Audio
@@ -295,7 +294,7 @@ func _spawn_weapon() -> void:
 	_weapon.initialize(self, null, weapon_stack)
 
 	_weapon_third_person = _weapon_data.third_person_scene.instantiate()
-	hand_slot.add_child(_weapon_third_person)
+	rig.attach_to_hand(_weapon_third_person)
 	_weapon_third_person.initialize(_weapon, 1)
 	_weapon_third_person.hide()
 

@@ -18,6 +18,7 @@ enum UpperBodyAnimation {
 @onready var head: Node3D = %Head
 @onready var sight_indicator: DetectionIndicator = $HeadAttachment/SightIndicator
 @onready var sight_detection_area: Area3D = $HeadAttachment/SightDetectionArea
+@onready var hand_slot: Node3D = %HandSlot
 
 @onready var physical_bone_simulator: PhysicalBoneSimulator3D = $GeneralSkeleton/PhysicalBoneSimulator
 @onready var ragdoll_skeleton_modifier: RagdollSkeletonModifier = $GeneralSkeleton/RagdollSkeletonModifier
@@ -105,6 +106,10 @@ func play_attack() -> void:
 
 func play_hurt() -> void:
 	animation_tree.set("parameters/hurt/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+
+
+func attach_to_hand(node: Node) -> void:
+	hand_slot.add_child(node)
 
 
 func set_ragdoll_state() -> void:
