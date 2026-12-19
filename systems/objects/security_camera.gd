@@ -103,6 +103,7 @@ func turn_off() -> void:
 	_current_state = DetectorState.OFFLINE
 	turned_off.emit()
 	_update_indicator_mesh()
+	_stop_alarm_light()
 	indicator_light.light_energy = 0
 
 
