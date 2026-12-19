@@ -206,7 +206,6 @@ fadein_time = 0.2
 fadeout_time = 0.2
 
 [resource]
-graph_offset = Vector2(-685.3333, -154.66667)
 nodes/output/position = Vector2(360, -40)
 nodes/UpperBody/node = SubResource("AnimationNodeStateMachine_bsiym")
 nodes/UpperBody/position = Vector2(-493.33334, 160)

@@ -202,6 +202,14 @@ albedo_color = Color(0.64851815, 0, 0.11471402, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m0x41"]
 albedo_color = Color(0.5509108, 0.51963705, 0, 1)
 
+[sub_resource type="Animation" id="Animation_4s1oe"]
+length = 0.001
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_a0x3i"]
+_data = {
+&"RESET": SubResource("Animation_4s1oe")
+}
+
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_rpt3r"]
 points = PackedVector3Array(0, 0, 0, -20, 10, 20, 20, 10, 20, 20, -10, 20, -20, -10, 20, -10, 0, 20)
 
@@ -215,14 +223,6 @@ stream_4/stream = ExtResource("16_gbejp")
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_hxqyq"]
 radius = 0.2
-
-[sub_resource type="Animation" id="Animation_4s1oe"]
-length = 0.001
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_a0x3i"]
-_data = {
-&"RESET": SubResource("Animation_4s1oe")
-}
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iac3b"]
 transparency = 1
@@ -258,7 +258,7 @@ script = ExtResource("1_4s1oe")
 sounds = ExtResource("2_f3ltb")
 response_to_player = "Hostile"
 head_turner = NodePath("Rig/GeneralSkeleton/HeadTurn")
-head = NodePath("Rig/GeneralSkeleton/HeadAttachment/Head")
+head = NodePath("Rig/HeadAttachment/Head")
 
 [node name="Behavior" type="BTPlayer" parent="." unique_id=1156491719]
 behavior_tree = ExtResource("40_mfil8")
@@ -657,7 +657,7 @@ surface_material_override/1 = SubResource("StandardMaterial3D_m0x41")
 
 [node name="HeadTurn" type="LookAtModifier3D" parent="Rig/GeneralSkeleton" unique_id=1364423769]
 transform = Transform3D(-1, 0, 2.3849772e-08, 0, 1, 0, -2.3849772e-08, 0, -1, 0, 0, 0)
-target_node = NodePath("../LookingPivot/LookAtWhileSearching")
+target_node = NodePath("../../LookingPivot/LookAtWhileSearching")
 bone_name = "Head"
 bone = 6
 duration = 0.3
@@ -667,59 +667,6 @@ primary_limit_angle = 3.1415927
 primary_damp_threshold = 1.0
 secondary_limit_angle = 6.28319
 secondary_damp_threshold = 1.0
-
-[node name="HeadAttachment" type="BoneAttachment3D" parent="Rig/GeneralSkeleton" unique_id=244071168]
-transform = Transform3D(0.99999905, -3.7913996e-05, -0.0013813069, -2.7615724e-10, 0.99962354, -0.027437784, 0.001381827, 0.027437758, 0.9996226, 0, 1.5687002, 0.005100037)
-bone_name = "Head"
-bone_idx = 6
-
-[node name="Head" type="Node3D" parent="Rig/GeneralSkeleton/HeadAttachment" unique_id=1524963797]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
-
-[node name="SightIndicator" parent="Rig/GeneralSkeleton/HeadAttachment" unique_id=15315927 instance=ExtResource("17_dqk6m")]
-transform = Transform3D(0.99999607, -0.0028922604, -0.00011506688, 0.0028917382, 0.99998605, -0.0046596844, 0.00012856734, 0.004659284, 0.99998957, 0.019188542, 0.3905226, -0.07442388)
-visible = false
-
-[node name="DetectionArea" type="Area3D" parent="Rig/GeneralSkeleton/HeadAttachment" unique_id=1544427392]
-transform = Transform3D(0.9999998, -0.0008125226, 0.00080436096, 0.0008076176, 0.9999807, 0.006068611, -0.00080915075, -0.006067942, 0.9999813, 0.0031453073, 0.13780785, -0.25541118)
-collision_layer = 0
-collision_mask = 12
-monitorable = false
-
-[node name="SightCone" type="CollisionShape3D" parent="Rig/GeneralSkeleton/HeadAttachment/DetectionArea" unique_id=32907982]
-transform = Transform3D(1.0000002, 0, 0, 0, 0.99999976, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConvexPolygonShape3D_rpt3r")
-debug_color = Color(1, 1, 1, 1)
-
-[node name="HandAttachment" type="BoneAttachment3D" parent="Rig/GeneralSkeleton" unique_id=1559152291]
-transform = Transform3D(-2.6149354e-07, -1, -7.748603e-07, -9.313226e-07, 7.748605e-07, -1, 1, -2.6149283e-07, -9.313227e-07, -0.73889995, 1.4408002, -0.065400004)
-bone_name = "RightHand"
-bone_idx = 29
-
-[node name="ImpactZone" type="Area3D" parent="Rig/GeneralSkeleton/HandAttachment" unique_id=888741085 node_paths=PackedStringArray("npc")]
-transform = Transform3D(0.9998372, 0.009140596, 0.0155593455, -0.009313583, 0.9998951, 0.01109305, -0.015456617, -0.011236191, 0.9998175, -0.004041493, 0.07320613, 0.0038952082)
-collision_mask = 12
-monitorable = false
-script = ExtResource("11_wimj6")
-npc = NodePath("../../../..")
-damage_on_impact = 1
-impact_sound = SubResource("AudioStreamRandomizer_vl7ky")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Rig/GeneralSkeleton/HandAttachment/ImpactZone" unique_id=719610995]
-transform = Transform3D(0.9995096, -0.018114343, -0.025539756, 0.017602995, 0.99964285, -0.020107806, 0.025894672, 0.019648463, 0.9994717, 0.026967615, 0.014783025, 0.027201623)
-shape = SubResource("SphereShape3D_hxqyq")
-
-[node name="HandSlot" type="Node3D" parent="Rig/GeneralSkeleton/HandAttachment" unique_id=1975747670]
-unique_name_in_owner = true
-transform = Transform3D(0.4226182, 0.9063078, -3.785517e-08, 3.809698e-09, -4.3545054e-08, -0.99999994, -0.90630776, 0.42261824, -2.185569e-08, 0.04, 0.13, 0.03)
-
-[node name="LookingPivot" type="Node3D" parent="Rig/GeneralSkeleton" unique_id=1113620638]
-transform = Transform3D(1, 0, -1.7484558e-07, 0, 1, 0, 1.7484558e-07, 0, 1, 0, 0, 0)
-
-[node name="LookAtWhileSearching" type="Node3D" parent="Rig/GeneralSkeleton/LookingPivot" unique_id=752475460]
-unique_name_in_owner = true
-transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -0.003101331, 1.5070887, 2.2497523)
 
 [node name="PhysicalBoneSimulator" parent="Rig/GeneralSkeleton" unique_id=1065303815 instance=ExtResource("19_oxcgc")]
 
@@ -766,6 +713,63 @@ parameters/hurt/active = false
 parameters/hurt/internal_active = false
 parameters/hurt/request = 0
 
+[node name="LookingPivot" type="Node3D" parent="Rig" unique_id=1113620638]
+transform = Transform3D(1, 0, -1.7484558e-07, 0, 1, 0, 1.7484558e-07, 0, 1, 0, 0, 0)
+
+[node name="LookAtWhileSearching" type="Node3D" parent="Rig/LookingPivot" unique_id=752475460]
+unique_name_in_owner = true
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -0.003101331, 1.5070887, 2.2497523)
+
+[node name="HeadAttachment" type="BoneAttachment3D" parent="Rig" unique_id=244071168]
+transform = Transform3D(0.99999905, -3.7913996e-05, -0.0013813069, -2.7615724e-10, 0.99962354, -0.027437784, 0.001381827, 0.027437758, 0.9996226, 0, 1.5687002, 0.005100037)
+bone_name = "Head"
+bone_idx = 6
+use_external_skeleton = true
+external_skeleton = NodePath("../GeneralSkeleton")
+
+[node name="Head" type="Node3D" parent="Rig/HeadAttachment" unique_id=1524963797]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+
+[node name="SightIndicator" parent="Rig/HeadAttachment" unique_id=15315927 instance=ExtResource("17_dqk6m")]
+transform = Transform3D(0.99999607, -0.0028922604, -0.00011506688, 0.0028917382, 0.99998605, -0.0046596844, 0.00012856734, 0.004659284, 0.99998957, 0.019188542, 0.3905226, -0.07442388)
+visible = false
+
+[node name="DetectionArea" type="Area3D" parent="Rig/HeadAttachment" unique_id=1544427392]
+transform = Transform3D(0.9999998, -0.0008125226, 0.00080436096, 0.0008076176, 0.9999807, 0.006068611, -0.00080915075, -0.006067942, 0.9999813, 0.0031453073, 0.13780785, -0.25541118)
+collision_layer = 0
+collision_mask = 12
+monitorable = false
+
+[node name="SightCone" type="CollisionShape3D" parent="Rig/HeadAttachment/DetectionArea" unique_id=32907982]
+transform = Transform3D(1.0000002, 0, 0, 0, 0.99999976, 0, 0, 0, 1.0000001, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_rpt3r")
+debug_color = Color(1, 1, 1, 1)
+
+[node name="HandAttachment" type="BoneAttachment3D" parent="Rig" unique_id=1559152291]
+transform = Transform3D(-2.6149354e-07, -1, -7.748603e-07, -9.313226e-07, 7.748605e-07, -1, 1, -2.6149283e-07, -9.313227e-07, -0.73889995, 1.4408002, -0.065400004)
+bone_name = "RightHand"
+bone_idx = 29
+use_external_skeleton = true
+external_skeleton = NodePath("../GeneralSkeleton")
+
+[node name="ImpactZone" type="Area3D" parent="Rig/HandAttachment" unique_id=888741085 node_paths=PackedStringArray("npc")]
+transform = Transform3D(0.9998372, 0.009140596, 0.0155593455, -0.009313583, 0.9998951, 0.01109305, -0.015456617, -0.011236191, 0.9998175, -0.004041493, 0.07320613, 0.0038952082)
+collision_mask = 12
+monitorable = false
+script = ExtResource("11_wimj6")
+npc = NodePath("../../..")
+damage_on_impact = 1
+impact_sound = SubResource("AudioStreamRandomizer_vl7ky")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rig/HandAttachment/ImpactZone" unique_id=719610995]
+transform = Transform3D(0.9995096, -0.018114343, -0.025539756, 0.017602995, 0.99964285, -0.020107806, 0.025894672, 0.019648463, 0.9994717, 0.026967615, 0.014783025, 0.027201623)
+shape = SubResource("SphereShape3D_hxqyq")
+
+[node name="HandSlot" type="Node3D" parent="Rig/HandAttachment" unique_id=1975747670]
+unique_name_in_owner = true
+transform = Transform3D(0.4226182, 0.9063078, -3.785517e-08, 3.809698e-09, -4.3545054e-08, -0.99999994, -0.90630776, 0.42261824, -2.185569e-08, 0.04, 0.13, 0.03)
+
 [node name="NavAgent" type="NavigationAgent3D" parent="." unique_id=120446349]
 avoidance_enabled = true
 
@@ -794,8 +798,8 @@ skeleton = NodePath("../Audio")
 [node name="SightDetection" type="Node3D" parent="." unique_id=1899700967 node_paths=PackedStringArray("npc", "detection_area", "sight_suspicion_indicator")]
 script = ExtResource("22_gbejp")
 npc = NodePath("..")
-detection_area = NodePath("../Rig/GeneralSkeleton/HeadAttachment/DetectionArea")
-sight_suspicion_indicator = NodePath("../Rig/GeneralSkeleton/HeadAttachment/SightIndicator")
+detection_area = NodePath("../Rig/HeadAttachment/DetectionArea")
+sight_suspicion_indicator = NodePath("../Rig/HeadAttachment/SightIndicator")
 visibility_modifier_curve = SubResource("Curve_bqx5n")
 metadata/_custom_type_script = "uid://crvmh56qwb83k"
 

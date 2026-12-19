@@ -84,7 +84,7 @@ var _attention_marker: AttentionMarker
 @onready var behavior: BTPlayer = $Behavior
 @onready var collision_shape: CollisionShape3D = $CollisionShape
 @onready var attack_impact_zone: ImpactZone = $Rig/GeneralSkeleton/HandAttachment/ImpactZone
-@onready var searching_look_ahead_pivot: Node3D = $Rig/GeneralSkeleton/LookingPivot
+@onready var searching_look_ahead_pivot: Node3D = $Rig/LookingPivot
 @onready var searching_look_ahead: Node3D = %LookAtWhileSearching
 
 
