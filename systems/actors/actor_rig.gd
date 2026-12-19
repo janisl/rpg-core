@@ -12,6 +12,10 @@ enum UpperBodyAnimation {
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var animation_tree: AnimationTree = $AnimationTree
 
+@onready var head_turn: LookAtModifier3D = $GeneralSkeleton/HeadTurn
+@onready var look_pivot: Node3D = $LookPivot
+@onready var look_target: Node3D = $LookPivot/LookTarget
+
 @onready var physical_bone_simulator: PhysicalBoneSimulator3D = $GeneralSkeleton/PhysicalBoneSimulator
 @onready var ragdoll_skeleton_modifier: RagdollSkeletonModifier = $GeneralSkeleton/RagdollSkeletonModifier
 @onready var physical_bone_chest: PhysicalBone3D = $"GeneralSkeleton/PhysicalBoneSimulator/Physical Bone Chest"
@@ -65,6 +69,11 @@ func _physics_process(_delta: float) -> void:
 
 func save_state() -> Dictionary:
 	var state := Dictionary()
+
+	state[&"head_turn_active"] = head_turn.active
+	state[&"head_turn_target"] = head_turn.target_node
+	state[&"look_pivot_rotation"] = look_pivot.rotation
+
 	state[&"is_ragdoll"] = physical_bone_simulator.active
 	if physical_bone_simulator.active:
 		state[&"ragdoll"] = ragdoll_skeleton_modifier.save_state()
@@ -75,6 +84,10 @@ func save_state() -> Dictionary:
 
 
 func load_state(state: Dictionary) -> void:
+	head_turn.active = state.get(&"head_turn_active", false)
+	head_turn.target_node = state.get(&"head_turn_target", NodePath(""))
+	look_pivot.rotation = state.get(&"look_pivot_rotation", Vector3.ZERO)
+
 	var is_ragdoll: bool = state.get(&"is_ragdoll", false)
 	if is_ragdoll:
 		ragdoll_skeleton_modifier.load_state(state.get(&"ragdoll", Dictionary()))

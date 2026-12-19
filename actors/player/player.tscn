@@ -1306,6 +1306,18 @@ mesh = ExtResource("19_otn2r")
 skin = SubResource("Skin_3bqo7")
 skeleton = NodePath("..")
 
+[node name="HeadTurn" type="LookAtModifier3D" parent="Rig/GeneralSkeleton" unique_id=84820544]
+transform = Transform3D(-1, 0, 2.3849772e-08, 0, 1, 0, -2.3849772e-08, 0, -1, 0, 0, 0)
+bone_name = "Head"
+bone = 6
+duration = 0.3
+use_angle_limitation = true
+symmetry_limitation = true
+primary_limit_angle = 3.1415927
+primary_damp_threshold = 1.0
+secondary_limit_angle = 6.28319
+secondary_damp_threshold = 1.0
+
 [node name="PhysicalBoneSimulator" parent="Rig/GeneralSkeleton" unique_id=1065303815 instance=ExtResource("24_jjb1w")]
 
 [node name="RagdollSkeletonModifier" type="SkeletonModifier3D" parent="Rig/GeneralSkeleton" unique_id=973260756]
@@ -1350,6 +1362,12 @@ parameters/LowerBody/Standing/BlendTree/TimeSeek/seek_request = -1.0
 parameters/hurt/active = false
 parameters/hurt/internal_active = false
 parameters/hurt/request = 0
+
+[node name="LookPivot" type="Node3D" parent="Rig" unique_id=1149213044]
+transform = Transform3D(1, 0, -1.7484558e-07, 0, 1, 0, 1.7484558e-07, 0, 1, 0, 0, 0)
+
+[node name="LookTarget" type="Node3D" parent="Rig/LookPivot" unique_id=832406163]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -0.003101331, 1.5070887, 2.2497523)
 
 [node name="HandAttachment" type="BoneAttachment3D" parent="Rig" unique_id=1994406797]
 transform = Transform3D(-2.6149354e-07, -1, -7.748603e-07, -9.313226e-07, 7.748605e-07, -1, 1, -2.6149283e-07, -9.313227e-07, -0.73889995, 1.4408002, -0.065400004)

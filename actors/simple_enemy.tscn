@@ -250,14 +250,13 @@ point_count = 3
 height = 3.0
 radius = 8.0
 
-[node name="SimpleEnemy" type="CharacterBody3D" unique_id=1330723701 node_paths=PackedStringArray("head_turner", "head")]
+[node name="SimpleEnemy" type="CharacterBody3D" unique_id=1330723701 node_paths=PackedStringArray("head")]
 collision_layer = 8
 collision_mask = 45
 platform_floor_layers = 1
 script = ExtResource("1_4s1oe")
 sounds = ExtResource("2_f3ltb")
 response_to_player = "Hostile"
-head_turner = NodePath("Rig/GeneralSkeleton/HeadTurn")
 head = NodePath("Rig/HeadAttachment/Head")
 
 [node name="Behavior" type="BTPlayer" parent="." unique_id=1156491719]
@@ -657,7 +656,7 @@ surface_material_override/1 = SubResource("StandardMaterial3D_m0x41")
 
 [node name="HeadTurn" type="LookAtModifier3D" parent="Rig/GeneralSkeleton" unique_id=1364423769]
 transform = Transform3D(-1, 0, 2.3849772e-08, 0, 1, 0, -2.3849772e-08, 0, -1, 0, 0, 0)
-target_node = NodePath("../../LookingPivot/LookAtWhileSearching")
+target_node = NodePath("../../LookPivot/LookTarget")
 bone_name = "Head"
 bone = 6
 duration = 0.3
@@ -713,11 +712,10 @@ parameters/hurt/active = false
 parameters/hurt/internal_active = false
 parameters/hurt/request = 0
 
-[node name="LookingPivot" type="Node3D" parent="Rig" unique_id=1113620638]
+[node name="LookPivot" type="Node3D" parent="Rig" unique_id=1113620638]
 transform = Transform3D(1, 0, -1.7484558e-07, 0, 1, 0, 1.7484558e-07, 0, 1, 0, 0, 0)
 
-[node name="LookAtWhileSearching" type="Node3D" parent="Rig/LookingPivot" unique_id=752475460]
-unique_name_in_owner = true
+[node name="LookTarget" type="Node3D" parent="Rig/LookPivot" unique_id=752475460]
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -0.003101331, 1.5070887, 2.2497523)
 
 [node name="HeadAttachment" type="BoneAttachment3D" parent="Rig" unique_id=244071168]

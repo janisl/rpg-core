@@ -17,8 +17,14 @@ func _enter() -> void:
 	var npc := agent as Npc
 	var target: Actor = blackboard.get_var(target_var)
 	if target:
-		npc.head_turner.target_node = target.get_path()
+		npc.rig.head_turn.target_node = target.get_path()
 	blackboard.set_var(timer_var, 0.0)
+
+
+func _exit() -> void:
+	var npc := agent as Npc
+	npc.rig.head_turn.active = false
+	npc.rig.head_turn.target_node = NodePath("")
 
 
 func _tick(delta: float) -> Status:
@@ -31,10 +37,10 @@ func _tick(delta: float) -> Status:
 			return FAILURE
 
 	if blackboard.get_var(can_see_var, false):
-		npc.head_turner.active = true
+		npc.rig.head_turn.active = true
 		timer = 0.0
 	else:
-		npc.head_turner.active = false
+		npc.rig.head_turn.active = false
 		if timer <= 0.0:
 			var target: Actor = blackboard.get_var(target_var)
 			if target:

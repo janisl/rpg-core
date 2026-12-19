@@ -35,9 +35,6 @@ const ATTENTION_MARKER = preload("uid://de4wqr4onwgie")
 @export_enum("Friendly", "Neutral", "Hostile") var response_to_player := "Neutral"
 @export var weapon_stack: ItemStack
 
-@export_group("Head LookAt")
-@export var head_turner: LookAtModifier3D
-
 @export_group("Footstep Player")
 @export var footsteps_enabled := true
 @export var walk_volume_db := -38.0
@@ -84,8 +81,6 @@ var _attention_marker: AttentionMarker
 @onready var behavior: BTPlayer = $Behavior
 @onready var collision_shape: CollisionShape3D = $CollisionShape
 @onready var attack_impact_zone: ImpactZone = $Rig/GeneralSkeleton/HandAttachment/ImpactZone
-@onready var searching_look_ahead_pivot: Node3D = $Rig/LookingPivot
-@onready var searching_look_ahead: Node3D = %LookAtWhileSearching
 
 
 func _ready() -> void:
@@ -270,9 +265,6 @@ func save_state() -> Dictionary:
 
 	state[&"weapon_equiped"] = _weapon_third_person && _weapon_third_person.visible
 	state[&"nav_agent_target"] = nav_agent.target_position
-	if head_turner:
-		state[&"head_turner_active"] = head_turner.active
-		state[&"head_turner_target"] = head_turner.target_node
 	return state
 
 
@@ -286,9 +278,6 @@ func load_state(state: Dictionary) -> void:
 	if _weapon_third_person:
 		_weapon_third_person.visible = state.get(&"weapon_equiped", false)
 	nav_agent.target_position = state.get(&"nav_agent_target", Vector3.ZERO)
-	if head_turner:
-		head_turner.active = state.get(&"head_turner_active", false)
-		head_turner.target_node = state.get(&"head_turner_target", head_turner.target_node)
 
 	if not behavior.active:
 		_set_ragdoll_state()
