@@ -80,7 +80,7 @@ var _attention_marker: AttentionMarker
 @onready var audio: AudioStreamPlayer3D = $Audio
 @onready var behavior: BTPlayer = $Behavior
 @onready var collision_shape: CollisionShape3D = $CollisionShape
-@onready var attack_impact_zone: ImpactZone = $Rig/GeneralSkeleton/HandAttachment/ImpactZone
+@onready var attack_impact_zone: ImpactZone = $Rig/HandAttachment/ImpactZone
 
 
 func _ready() -> void:
@@ -90,6 +90,8 @@ func _ready() -> void:
 	_create_attention_marker.call_deferred()
 	nav_agent.velocity_computed.connect(_on_velocity_computed)
 	_enable_interactions(false)
+	head = rig.head
+	sight_detection.initialize(rig)
 
 
 func _physics_process(delta: float) -> void:

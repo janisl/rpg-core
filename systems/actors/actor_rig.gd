@@ -15,6 +15,9 @@ enum UpperBodyAnimation {
 @onready var head_turn: LookAtModifier3D = $GeneralSkeleton/HeadTurn
 @onready var look_pivot: Node3D = $LookPivot
 @onready var look_target: Node3D = $LookPivot/LookTarget
+@onready var head: Node3D = %Head
+@onready var sight_indicator: DetectionIndicator = $HeadAttachment/SightIndicator
+@onready var sight_detection_area: Area3D = $HeadAttachment/SightDetectionArea
 
 @onready var physical_bone_simulator: PhysicalBoneSimulator3D = $GeneralSkeleton/PhysicalBoneSimulator
 @onready var ragdoll_skeleton_modifier: RagdollSkeletonModifier = $GeneralSkeleton/RagdollSkeletonModifier

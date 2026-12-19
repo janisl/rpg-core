@@ -28,6 +28,7 @@
 [ext_resource type="Script" uid="uid://cqmmur7bbutym" path="res://actors/player/player_ladder_movement_handler.gd" id="25_yeioo"]
 [ext_resource type="Resource" uid="uid://e1jfhictdb4n" path="res://assets/footsteps/footstep_library.tres" id="27_ne5l8"]
 [ext_resource type="PackedScene" uid="uid://wtf1fqndii2p" path="res://systems/attributes/visibility_attribute.tscn" id="27_s7w8x"]
+[ext_resource type="PackedScene" uid="uid://ukmk3wjft8no" path="res://systems/npcs/detection/sight_indicator.tscn" id="28_igrto"]
 [ext_resource type="AudioStream" uid="uid://dxo7lgyv6y01" path="res://assets/sounds/misc/504383__joao_janz__boots-gravel-feet-slide-1_5.wav" id="29_ivjma"]
 [ext_resource type="Script" uid="uid://le5w1cm0ul8p" path="res://addons/godot_state_charts/expression_guard.gd" id="30_j5me0"]
 [ext_resource type="Script" uid="uid://bk8ufns0cjpgj" path="res://systems/inventory/inventory.gd" id="31_4ihbh"]
@@ -396,6 +397,9 @@ length = 0.001
 _data = {
 &"RESET": SubResource("Animation_4ihbh")
 }
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_c1klp"]
+points = PackedVector3Array(0, 0, 0, -20, 10, 20, 20, 10, 20, 20, -10, 20, -20, -10, 20, -10, 0, 20)
 
 [node name="Player" type="CharacterBody3D" unique_id=86196454 node_paths=PackedStringArray("camera_controller", "camera_effects", "state_chart", "standing_collision", "crouching_collision", "crouch_check", "interaction_controller", "stairs_ahead_ray_cast", "stairs_below_ray_cast", "wield_controller", "inventory", "head") groups=["player"]]
 collision_layer = 772
@@ -1368,6 +1372,32 @@ transform = Transform3D(1, 0, -1.7484558e-07, 0, 1, 0, 1.7484558e-07, 0, 1, 0, 0
 
 [node name="LookTarget" type="Node3D" parent="Rig/LookPivot" unique_id=832406163]
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -0.003101331, 1.5070887, 2.2497523)
+
+[node name="HeadAttachment" type="BoneAttachment3D" parent="Rig" unique_id=1768726179]
+transform = Transform3D(1, 0, 0, 0, 1, -6.7800283e-07, 0, 6.7800283e-07, 1, 0, 1.5687002, 0.005100037)
+bone_name = "Head"
+bone_idx = 6
+use_external_skeleton = true
+external_skeleton = NodePath("../GeneralSkeleton")
+
+[node name="Head" type="Node3D" parent="Rig/HeadAttachment" unique_id=604869048]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+
+[node name="SightIndicator" parent="Rig/HeadAttachment" unique_id=15315927 instance=ExtResource("28_igrto")]
+transform = Transform3D(0.99999607, -0.0028922604, -0.00011506688, 0.0028917382, 0.99998605, -0.0046596844, 0.00012856734, 0.004659284, 0.99998957, 0.019188542, 0.3905226, -0.07442388)
+visible = false
+
+[node name="SightDetectionArea" type="Area3D" parent="Rig/HeadAttachment" unique_id=128981308]
+transform = Transform3D(0.9999998, -0.0008125226, 0.00080436096, 0.0008076176, 0.9999807, 0.006068611, -0.00080915075, -0.006067942, 0.9999813, 0.0031453073, 0.13780785, -0.25541118)
+collision_layer = 0
+collision_mask = 12
+monitorable = false
+
+[node name="SightCone" type="CollisionShape3D" parent="Rig/HeadAttachment/SightDetectionArea" unique_id=849495315]
+transform = Transform3D(1.0000002, 0, 0, 0, 0.99999976, 0, 0, 0, 1.0000001, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_c1klp")
+debug_color = Color(1, 1, 1, 1)
 
 [node name="HandAttachment" type="BoneAttachment3D" parent="Rig" unique_id=1994406797]
 transform = Transform3D(-2.6149354e-07, -1, -7.748603e-07, -9.313226e-07, 7.748605e-07, -1, 1, -2.6149283e-07, -9.313227e-07, -0.73889995, 1.4408002, -0.065400004)

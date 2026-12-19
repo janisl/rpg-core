@@ -3,10 +3,8 @@ extends Node3D
 
 @export_group("References")
 @export var npc: Npc
-@export var detection_area: Area3D
 
 @export_group("Suspicion Build-Up")
-@export var sight_suspicion_indicator: DetectionIndicator
 @export var investigation_threshold := 3.0
 @export var aggro_threshold := 5.0
 @export var buildup_to_investigation_rate := 2.0
@@ -32,33 +30,21 @@ var detected_target: Actor
 var player_sight_collision_point := Vector3.ZERO
 var current_suspicion := 0.0
 
+var _detection_area: Area3D
 var _nodes_inside_detection_area: Array[Node3D] = []
 
+var _suspicion_indicator: DetectionIndicator
 var _decay_timer: Timer
 var _is_decaying: bool = false
 
 
 func _ready() -> void:
-	if Engine.is_editor_hint():
-		return
-
-	_connect_detection_signals()
 	_create_decay_timer()
 	add_to_group("persist_component")
 
 
-func update_suspicion(delta: float, is_idle: bool) -> void:
-	_update_suspicion_indicator()
-
-	for node:Node in _nodes_inside_detection_area:
-		if _fire_raycast_at(node):
-			_decay_timer.stop()
-			_is_decaying = false
-			var initial_amount := buildup_to_investigation_rate if is_idle else buildup_to_aggro_rate
-			var amount := initial_amount * _get_distance_modifier_to(node) * _get_visibility_modifier(node) * delta
-			current_suspicion = clamp(current_suspicion + amount, 0, aggro_threshold + 0.5)
-
-	_decay_suspicion(delta)
+func initialize(rig: ActorRig) -> void:
+	_connect_to_rig(rig)
 
 
 func save_state() -> Dictionary:
@@ -79,6 +65,20 @@ func load_state(state: Dictionary) -> void:
 	_is_decaying = state.get(&"is_decaying", false)
 
 
+func update_suspicion(delta: float, is_idle: bool) -> void:
+	_update_suspicion_indicator()
+
+	for node:Node in _nodes_inside_detection_area:
+		if _fire_raycast_at(node):
+			_decay_timer.stop()
+			_is_decaying = false
+			var initial_amount := buildup_to_investigation_rate if is_idle else buildup_to_aggro_rate
+			var amount := initial_amount * _get_distance_modifier_to(node) * _get_visibility_modifier(node) * delta
+			current_suspicion = clamp(current_suspicion + amount, 0, aggro_threshold + 0.5)
+
+	_decay_suspicion(delta)
+
+
 func check_los_to(actor: Actor) -> bool:
 	if not actor:
 		return false
@@ -97,7 +97,7 @@ func is_suspicious_of_target() -> bool:
 
 func reset() -> void:
 	current_suspicion = 0
-	sight_suspicion_indicator.visible = false
+	_suspicion_indicator.visible = false
 
 
 static func _linear_curve() -> Curve:
@@ -111,9 +111,12 @@ static func _linear_curve() -> Curve:
 	return curve
 
 
-func _connect_detection_signals() -> void:
-	detection_area.body_entered.connect(_on_body_entered)
-	detection_area.body_exited.connect(_on_body_exited)
+func _connect_to_rig(rig: ActorRig) -> void:
+	_detection_area = rig.sight_detection_area
+	_suspicion_indicator = rig.sight_indicator
+
+	_detection_area.body_entered.connect(_on_body_entered)
+	_detection_area.body_exited.connect(_on_body_exited)
 
 
 func _on_body_entered(body: Node3D) -> void:
@@ -133,7 +136,7 @@ func _fire_raycast_at(node: Node3D) -> bool:
 	var end: Vector3 = node.head.global_position if node is Actor else node.global_position
 	var query := PhysicsRayQueryParameters3D.create(npc.head.global_position, end)
 	query.collision_mask = collision_mask
-	query.exclude = [npc.get_rid(), detection_area.get_rid()]
+	query.exclude = [npc.get_rid(), _detection_area.get_rid()]
 	var result := space_state.intersect_ray(query)
 	var last_raycasted_target: Node3D = result.collider if result else null
 	if not last_raycasted_target:
@@ -171,13 +174,13 @@ func _create_decay_timer() -> void:
 
 
 func _update_suspicion_indicator() -> void:
-	if sight_suspicion_indicator and current_suspicion > 0:
+	if _suspicion_indicator and current_suspicion > 0:
 		if current_suspicion < investigation_threshold:
-			sight_suspicion_indicator.is_investigating = false
-			sight_suspicion_indicator.update(current_suspicion, investigation_threshold)
+			_suspicion_indicator.is_investigating = false
+			_suspicion_indicator.update(current_suspicion, investigation_threshold)
 		else:
-			sight_suspicion_indicator.is_investigating = true
-			sight_suspicion_indicator.update(current_suspicion, aggro_threshold)
+			_suspicion_indicator.is_investigating = true
+			_suspicion_indicator.update(current_suspicion, aggro_threshold)
 
 
 func _get_distance_modifier_to(node: Node3D) -> float:
