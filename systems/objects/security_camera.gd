@@ -121,6 +121,7 @@ func _detecting(delta: float) -> void:
 	var detected_objects := _find_visible_targets_within_detection_area()
 	if detected_objects.size() <= 0:
 		_stop_detecting()
+		return
 
 	_detection_time += delta
 	if _detection_time >= detection_threshold:
