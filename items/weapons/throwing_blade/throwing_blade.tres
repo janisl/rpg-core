@@ -42,6 +42,6 @@ display_name = "ITEM NAME Throwing Blade"
 description = "ITEM DESCRIPTION Throwing Blade"
 icon = SubResource("GradientTexture2D_1k4dr")
 weight = 0.5
-pickup_scene = "uid://dh75686jc3dg7"
+pickup_scene = "uid://c6rioo3yrr6uk"
 pickup_sound = ExtResource("4_8rn5y")
 metadata/_custom_type_script = "uid://bjvp63efii4fn"
