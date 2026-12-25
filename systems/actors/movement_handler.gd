@@ -13,6 +13,10 @@ const MIN_STEP_HEIGHT := 0.03
 @export var ground_deceleration := 30.0
 @export var step_height := 0.5
 
+@export_group("Air movement settings")
+@export var air_acceleration := 1.5
+@export var air_deceleration := 3.0
+
 var target_velocity: Vector3
 
 var _snapped_to_stairs_last_frame := false
@@ -49,6 +53,20 @@ func handle_ground_movement(delta: float) -> void:
 	actor.push_away_rigid_bodies()
 
 	_was_on_floor_last_frame = true
+
+
+func handle_air_movement(delta: float) -> void:
+	var current_velocity := Vector2(actor.velocity.x, actor.velocity.z)
+	var accel := air_acceleration if not target_velocity.is_zero_approx() else air_deceleration
+	current_velocity = current_velocity.move_toward(Vector2(target_velocity.x, target_velocity.z), accel * delta)
+
+	actor.velocity.x = current_velocity.x
+	actor.velocity.z = current_velocity.y
+
+	actor.velocity += actor.get_gravity() * delta
+
+	actor.push_away_rigid_bodies()
+	actor.move_and_slide()
 
 
 func _snap_up_stairs_check(delta: float) -> bool:

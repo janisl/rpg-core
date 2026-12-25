@@ -5,8 +5,6 @@ extends Node
 @export var player: Player
 
 @export_group("Movement settings")
-@export var acceleration := 0.02
-@export var deceleration := 0.05
 @export var air_control_speed := 4.0
 
 @export_group("Effect settings")
@@ -17,27 +15,15 @@ extends Node
 func _on_airborne_state_physics_processing(delta: float) -> void:
 	var current_fall_velocity := player.velocity.y
 
-	player.velocity += player.get_gravity() * delta
-
 	var speed := air_control_speed
 
-	var current_velocity := Vector2(player.velocity.x, player.velocity.z)
-	var direction := (
+	player.movement_handler.target_velocity = (
 			player.global_transform.basis * Vector3(
 				player.input_controller.move_input.x,
 				0,
-				player.input_controller.move_input.y)).normalized()
+				player.input_controller.move_input.y)).normalized() * speed
 
-	if direction:
-		current_velocity = lerp(current_velocity, Vector2(direction.x, direction.z) * speed, acceleration)
-	else:
-		current_velocity = current_velocity.move_toward(Vector2.ZERO, deceleration)
-
-	player.velocity.x = current_velocity.x
-	player.velocity.z = current_velocity.y
-
-	player.push_away_rigid_bodies()
-	player.move_and_slide()
+	player.movement_handler.handle_air_movement(delta)
 
 	if player.is_on_floor():
 		if current_fall_velocity < fall_velocity_threshold:

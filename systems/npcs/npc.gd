@@ -95,13 +95,13 @@ func _physics_process(delta: float) -> void:
 	if not health_attribute.is_alive:
 		return
 
-	if not is_on_floor():
-		velocity += get_gravity() * delta
+	if is_on_floor():
+		movement_handler.handle_ground_movement(delta)
 
-	movement_handler.handle_ground_movement(delta)
-
-	if footsteps_enabled:
-		_npc_footsteps(delta)
+		if footsteps_enabled:
+			_npc_footsteps(delta)
+	else:
+		movement_handler.handle_air_movement(delta)
 
 	if velocity_debug_shape.visible:
 		var relative_velocity := global_basis.inverse() * ((velocity * Vector3(1, 0, 1)) / 4)
