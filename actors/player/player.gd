@@ -23,10 +23,6 @@ extends Actor
 @export var crouch_camera_height := 0.7
 @export var death_camera_height := 0.1
 
-@export_group("Fall damage")
-@export var fall_damage_threshold := -7.0
-@export var fall_damage_scale := 4.0
-
 @export_group("Damage effects")
 @export var damage_kick_pitch := 5.0
 @export var damage_kick_roll := 5.0
@@ -43,17 +39,12 @@ extends Actor
 @export var sprint_volume_db := -30.0
 @export var crouch_volume_db := -60.0
 
-@export_subgroup ("Landing Audio")
-@export var landing_threshold := -2.0
-@export var max_landing_velocity := -8.0
-@export var min_landing_velocity := -2.0
-@export var max_volume_db := 0.0
-@export var min_volume_db := -40.0
-@export var max_pitch := 0.8
-@export var min_pitch := 0.7
-
 @export_group("Drop settings")
 @export var item_drop_distance_offset := 0.0
+
+@export_group("Fall effect settings")
+@export var fall_velocity_threshold := -5.0
+@export var fall_kick := 2.0
 
 var try_crouch := false
 
@@ -72,7 +63,6 @@ var _can_play_footstep := true
 @onready var ground_movement: PlayerGroundMovementHandler = $MovementHandlers/GroundMovement
 @onready var ladder_movement: PlayerLadderMovementHandler = $MovementHandlers/LadderMovement
 @onready var sitting_handler: PlayerSittingHandler = $MovementHandlers/SittingHandler
-@onready var footstep_player: FootstepPlayer = $FootstepPlayer
 @onready var navigation_agent: NavigationAgent3D = $NavigationAgent
 @onready var sliding_audio_player: AudioStreamPlayer3D = $SlidingAudioPlayer
 @onready var carry_controller: CarryController = %CarryablePosition
@@ -169,15 +159,10 @@ func handle_movement_sound() -> void:
 
 
 func handle_landing(current_fall_velocity: float) -> void:
-	if current_fall_velocity < landing_threshold:
-		var velocity_ratio := clampf((current_fall_velocity - min_landing_velocity) / (max_landing_velocity - min_landing_velocity), 0.0, 1.0)
-		var volume := lerpf(min_volume_db, max_volume_db, velocity_ratio)
-		var pitch := lerpf(max_pitch, min_pitch, velocity_ratio)
-		footstep_player.play_landing(volume, pitch, -current_fall_velocity)
+	super(current_fall_velocity)
 
-	if current_fall_velocity <= fall_damage_threshold:
-		var hit_info := HitInfo.new((-current_fall_velocity + fall_damage_threshold) * fall_damage_scale)
-		health_attribute.take_damage(hit_info)
+	if current_fall_velocity < fall_velocity_threshold:
+		camera_effects.add_fall_kick(fall_kick)
 
 
 func drop_item(item_stack: ItemStack) -> bool:

@@ -12,6 +12,19 @@ const SWIM_SUBMERGED_RATIO = 0.5
 
 @export var head: Node3D
 
+@export_group("Fall damage")
+@export var fall_damage_threshold := -7.0
+@export var fall_damage_scale := 4.0
+
+@export_subgroup ("Landing Audio")
+@export var landing_threshold := -2.0
+@export var max_landing_velocity := -8.0
+@export var min_landing_velocity := -2.0
+@export var max_volume_db := 0.0
+@export var min_volume_db := -40.0
+@export var max_pitch := 0.8
+@export var min_pitch := 0.7
+
 var attributes: Dictionary[BaseAttribute.AttributeType, BaseAttribute]
 var health_attribute: HealthAttribute
 
@@ -26,6 +39,7 @@ var _touching_liquids: Array[Area3D]
 var touching_ladder_areas: Array[Area3D]
 
 @onready var rig: ActorRig = $Rig
+@onready var footstep_player: FootstepPlayer = $FootstepPlayer
 
 
 func _ready() -> void:
@@ -117,6 +131,18 @@ func get_body_vertical_bounds() -> Vector2:
 			var half_extent := _shape_vertical_half_extent(child.shape)
 			return Vector2(child.global_position.y - half_extent, child.global_position.y + half_extent)
 	return Vector2(global_position.y, global_position.y)
+
+
+func handle_landing(current_fall_velocity: float) -> void:
+	if current_fall_velocity < landing_threshold:
+		var velocity_ratio := clampf((current_fall_velocity - min_landing_velocity) / (max_landing_velocity - min_landing_velocity), 0.0, 1.0)
+		var volume := lerpf(min_volume_db, max_volume_db, velocity_ratio)
+		var pitch := lerpf(max_pitch, min_pitch, velocity_ratio)
+		footstep_player.play_landing(volume, pitch, -current_fall_velocity)
+
+	if current_fall_velocity <= fall_damage_threshold:
+		var hit_info := HitInfo.new((-current_fall_velocity + fall_damage_threshold) * fall_damage_scale)
+		health_attribute.take_damage(hit_info)
 
 
 func _update_liquid_level() -> void:

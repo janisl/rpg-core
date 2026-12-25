@@ -56,6 +56,8 @@ func handle_ground_movement(delta: float) -> void:
 
 
 func handle_air_movement(delta: float) -> void:
+	var current_fall_velocity := actor.velocity.y
+
 	var current_velocity := Vector2(actor.velocity.x, actor.velocity.z)
 	var accel := air_acceleration if not target_velocity.is_zero_approx() else air_deceleration
 	current_velocity = current_velocity.move_toward(Vector2(target_velocity.x, target_velocity.z), accel * delta)
@@ -67,6 +69,9 @@ func handle_air_movement(delta: float) -> void:
 
 	actor.push_away_rigid_bodies()
 	actor.move_and_slide()
+
+	if actor.is_on_floor():
+		actor.handle_landing(current_fall_velocity)
 
 
 func _snap_up_stairs_check(delta: float) -> bool:

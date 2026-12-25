@@ -73,7 +73,6 @@ var _attention_marker: AttentionMarker
 @onready var sight_detection: SightDetection = $SightDetection
 @onready var hearing_detection: HearingDetection = $HearingDetection
 @onready var nav_agent: NavigationAgent3D = $NavAgent
-@onready var footstep_player: FootstepPlayer = $FootstepPlayer
 @onready var audio: AudioStreamPlayer3D = $Audio
 @onready var behavior: BTPlayer = $Behavior
 @onready var collision_shape: CollisionShape3D = $CollisionShape
