@@ -183,6 +183,7 @@ weapon_stack = SubResource("Resource_08uri")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 5)
 script = ExtResource("6_kk136")
 starting_patrol_point = NodePath("PatrolPoint")
+starting_point_as_next_on_end = false
 simulate_with = NodePath("../SimpleEnemy")
 metadata/_custom_type_script = "uid://cabgyitb3d8cj"
 
@@ -430,7 +431,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, 11)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, 11)
 
 [node name="TriggerVolume" type="Area3D" parent="." unique_id=355576465]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.5, 17)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.5, 17)
 collision_layer = 0
 collision_mask = 4
 monitorable = false

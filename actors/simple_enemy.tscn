@@ -82,6 +82,7 @@ collision_mask = 33
 [node name="Rig" parent="." unique_id=945062971 instance=ExtResource("4_wimj6")]
 
 [node name="NavAgent" type="NavigationAgent3D" parent="." unique_id=120446349]
+path_desired_distance = 0.6
 avoidance_enabled = true
 
 [node name="Audio" type="AudioStreamPlayer3D" parent="." unique_id=545162603]
