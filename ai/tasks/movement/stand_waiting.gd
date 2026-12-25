@@ -28,5 +28,5 @@ func _tick(delta: float) -> Status:
 	var npc := agent as Npc
 	if face_target_var:
 		npc.face_direction(blackboard.get_var(face_target_var, Vector3.ZERO))
-	npc.stop_moving(delta)
+	npc.stop_moving()
 	return RUNNING

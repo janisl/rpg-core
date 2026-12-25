@@ -5,8 +5,6 @@ extends Node
 @export var player: Player
 
 @export_group("Movement settings")
-@export var acceleration := 0.2
-@export var deceleration := 0.5
 @export var walking_speed := 4.0
 @export var sprint_speed := 7.0
 @export var crouch_speed := 2.0
@@ -90,16 +88,12 @@ func _on_grounded_state_physics_processing(delta: float) -> void:
 	else:
 		direction_2d = player.input_controller.move_input
 
-	var current_velocity := Vector2(player.velocity.x, player.velocity.z)
 	if direction_2d:
 		var direction := Vector3(direction_2d.x, 0, direction_2d.y)
 		direction = (player.global_transform.basis * direction).normalized()
-		current_velocity = current_velocity.move_toward(Vector2(direction.x, direction.z) * speed, acceleration)
+		player.movement_handler.target_velocity = direction * speed
 	else:
-		current_velocity = current_velocity.move_toward(Vector2.ZERO, deceleration)
-
-	player.velocity.x = current_velocity.x
-	player.velocity.z = current_velocity.y
+		player.movement_handler.target_velocity = Vector3.ZERO
 
 	player.movement_handler.handle_ground_movement(delta)
 

@@ -27,8 +27,6 @@ const ATTENTION_MARKER = preload("uid://de4wqr4onwgie")
 @export_group("Movement")
 @export var walk_speed := 2.0
 @export var sprint_speed := 4.0
-@export var acceleration := 15.0
-@export var deceleration := 30.0
 @export var rotation_speed := 0.2
 
 @export_group("NPC Behaviour")
@@ -209,9 +207,8 @@ func move_npc_to_next_position(_delta: float) -> void:
 		_on_velocity_computed(nav_agent.velocity)
 
 
-func stop_moving(delta: float) -> void:
-	velocity.x = move_toward(velocity.x, 0, delta * deceleration)
-	velocity.z = move_toward(velocity.z, 0, delta * deceleration)
+func stop_moving() -> void:
+	movement_handler.target_velocity = Vector3.ZERO
 	nav_agent.velocity = Vector3.ZERO
 	if _attention_marker:
 		_attention_marker.deactivate()
@@ -339,10 +336,7 @@ func _create_attention_marker() -> void:
 
 
 func _on_velocity_computed(safe_velocity: Vector3) -> void:
-	var target_velocity := Vector3(safe_velocity.x, velocity.y, safe_velocity.z)
-	var accel := acceleration if not safe_velocity.is_zero_approx() else deceleration
-	velocity.x = move_toward(velocity.x, target_velocity.x, accel * get_physics_process_delta_time())
-	velocity.z = move_toward(velocity.z, target_velocity.z, accel * get_physics_process_delta_time())
+	movement_handler.target_velocity = safe_velocity
 
 
 func _on_health_attribute_died(hit_info: HitInfo) -> void:

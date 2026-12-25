@@ -16,7 +16,7 @@ func _enter() -> void:
 
 func _tick(delta: float) -> Status:
 	var npc := agent as Npc
-	npc.stop_moving(delta)
+	npc.stop_moving()
 	var target: Actor = blackboard.get_var(target_var)
 	if target:
 		npc.face_direction(target.global_position)

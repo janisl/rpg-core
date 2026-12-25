@@ -30,7 +30,7 @@ func _tick(delta: float) -> Status:
 
 	npc.set_navigation_target(target.global_position, Npc.TargetType.CHASE)
 	if timer > 0:
-		npc.stop_moving(delta)
+		npc.stop_moving()
 
 		if face_target_while_waiting:
 			npc.face_direction(target.global_position)

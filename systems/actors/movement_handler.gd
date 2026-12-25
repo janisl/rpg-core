@@ -8,10 +8,12 @@ const MIN_STEP_HEIGHT := 0.03
 @export var stairs_ahead_ray_cast: RayCast3D
 @export var stairs_below_ray_cast: RayCast3D
 
-@export_group("Movement settings")
-
-@export_group("Step settings")
+@export_group("Ground movement settings")
+@export var ground_acceleration := 15.0
+@export var ground_deceleration := 30.0
 @export var step_height := 0.5
+
+var target_velocity: Vector3
 
 var _snapped_to_stairs_last_frame := false
 var _was_on_floor_last_frame := false
@@ -34,6 +36,12 @@ func load_state(state: Dictionary) -> void:
 
 
 func handle_ground_movement(delta: float) -> void:
+	var accel := ground_acceleration if not target_velocity.is_zero_approx() else ground_deceleration
+	var current_velocity := Vector2(actor.velocity.x, actor.velocity.z)
+	current_velocity = current_velocity.move_toward(Vector2(target_velocity.x, target_velocity.z), accel * delta)
+	actor.velocity.x = current_velocity.x
+	actor.velocity.z = current_velocity.y
+
 	if not _snap_up_stairs_check(delta):
 		actor.move_and_slide()
 		_snap_down_to_stairs_check()
