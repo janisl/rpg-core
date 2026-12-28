@@ -9,8 +9,8 @@ extends BTAction
 
 func _enter() -> void:
 	var npc := agent as Npc
-	blackboard.set_var(timer_var, npc.get_weapon_attack_time())
-	npc.do_weapon_attack()
+	blackboard.set_var(timer_var, npc.wield_controller.get_weapon_attack_time())
+	npc.wield_controller.do_weapon_attack()
 
 
 func _tick(delta: float) -> Status:

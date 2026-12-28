@@ -22,6 +22,6 @@ func _tick(_delta: float) -> Status:
 
 func _get_wieldable_range() -> float:
 	var npc := agent as Npc
-	if npc.is_using_weapon():
-		return npc.get_weapon_range()
+	if npc.wield_controller.is_using_weapon():
+		return npc.wield_controller.get_weapon_range()
 	return 0

@@ -59,10 +59,6 @@ var chase_target: Actor:
 var move_speed := 2.0
 var last_reachable_path: Vector3
 
-var _weapon_data: WeaponData
-var _weapon: Weapon
-var _weapon_third_person: ThirdPersonWieldable
-
 var _can_play_footstep := true
 var _wiggle_vector := Vector2.ZERO
 var _wiggle_index := 0.0
@@ -77,12 +73,13 @@ var _attention_marker: AttentionMarker
 @onready var behavior: BTPlayer = $Behavior
 @onready var collision_shape: CollisionShape3D = $CollisionShape
 @onready var movement_handler: NpcMovementHandler = $MovementHandler
+@onready var wield_controller: NpcWieldController = $WieldController
 
 
 func _ready() -> void:
 	super()
 	add_to_group("persist")
-	_spawn_weapon()
+	wield_controller._spawn_weapon()
 	_create_attention_marker.call_deferred()
 	nav_agent.velocity_computed.connect(_on_velocity_computed)
 	_enable_interactions(false)
@@ -126,40 +123,6 @@ func play_sound(sound: AudioStream) -> void:
 	if audio and sound:
 		audio.stream = sound
 		audio.play()
-
-
-func is_using_weapon() -> bool:
-	return _weapon != null
-
-
-func equip_weapon() -> void:
-	if _weapon_third_person:
-		_weapon_third_person.show()
-
-
-func unequip_weapon() -> void:
-	if _weapon_third_person:
-		_weapon_third_person.hide()
-
-
-func get_weapon_range() -> float:
-	return _weapon_data.weapon_range
-
-
-func get_weapon_attack_time() -> float:
-	return _weapon.get_attack_time()
-
-
-func do_weapon_attack() -> void:
-	if not _can_attack_with_weapon():
-		return
-
-	var player_sight_collision_point := sight_detection.player_sight_collision_point
-	if player_sight_collision_point != Vector3.ZERO:
-		var from_position := head.global_position
-		var forward_direction := from_position.direction_to(player_sight_collision_point)
-		_weapon.update(from_position, forward_direction, false, false, false, false)
-		_weapon.state_chart.send_event("onFiring")
 
 
 func set_walking_speed() -> void:
@@ -215,12 +178,12 @@ func stop_moving() -> void:
 
 func set_upper_body_neutral() -> void:
 	rig.upper_body_animation = ActorRig.UpperBodyAnimation.NEUTRAL
-	unequip_weapon()
+	wield_controller.unequip_weapon()
 
 
 func set_upper_body_raised_weapon() -> void:
-	if is_using_weapon():
-		equip_weapon()
+	if wield_controller.is_using_weapon():
+		wield_controller.equip_weapon()
 		rig.upper_body_animation = ActorRig.UpperBodyAnimation.PISTOL
 	else:
 		rig.upper_body_animation = ActorRig.UpperBodyAnimation.FISTS
@@ -259,7 +222,6 @@ func save_state() -> Dictionary:
 	state[&"move_speed"] = move_speed
 	state[&"last_reachable_path"] = last_reachable_path
 
-	state[&"weapon_equiped"] = _weapon_third_person && _weapon_third_person.visible
 	state[&"nav_agent_target"] = nav_agent.target_position
 	return state
 
@@ -271,33 +233,10 @@ func load_state(state: Dictionary) -> void:
 	move_speed = state.get(&"move_speed", move_speed)
 	last_reachable_path = state.get(&"last_reachable_path", Vector3.ZERO)
 
-	if _weapon_third_person:
-		_weapon_third_person.visible = state.get(&"weapon_equiped", false)
 	nav_agent.target_position = state.get(&"nav_agent_target", Vector3.ZERO)
 
 	if not behavior.active:
 		_set_ragdoll_state()
-
-
-func _spawn_weapon() -> void:
-	if not weapon_stack:
-		return
-
-	_weapon_data = weapon_stack.item
-	_weapon = _weapon_data.controller_scene.instantiate()
-	add_child(_weapon)
-	_weapon.initialize(self, null, weapon_stack)
-
-	_weapon_third_person = _weapon_data.third_person_scene.instantiate()
-	rig.attach_to_hand(_weapon_third_person)
-	_weapon_third_person.initialize(_weapon, 1)
-	_weapon_third_person.hide()
-
-
-func _can_attack_with_weapon() -> bool:
-	if _weapon_data.weapon_range <= 0.0:
-		return true
-	return not _weapon._fire_rate_timer > 0
 
 
 func _on_health_attribute_damage_taken(hit_info: HitInfo) -> void:

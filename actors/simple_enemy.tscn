@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cg804f8emto0r" path="res://actors/enemy_rig.tscn" id="4_wimj6"]
 [ext_resource type="Script" uid="uid://ld3sfgii6jmi" path="res://systems/npcs/npc_movement_handler.gd" id="4_ydgib"]
 [ext_resource type="PackedScene" uid="uid://brg2prx3b1ap8" path="res://systems/attributes/health_attribute.tscn" id="6_4s1oe"]
+[ext_resource type="Script" uid="uid://me201588er82" path="res://systems/wieldables/npc_wield_controller.gd" id="6_hxqyq"]
 [ext_resource type="AudioStream" uid="uid://bjtmd38r3mmyg" path="res://assets/sounds/rpg_sound_pack/npc/ogre/ogre4.wav" id="10_1cfep"]
 [ext_resource type="Script" uid="uid://crvmh56qwb83k" path="res://systems/npcs/detection/sight_detection.gd" id="22_gbejp"]
 [ext_resource type="Resource" uid="uid://e1jfhictdb4n" path="res://assets/footsteps/footstep_library.tres" id="24_dqwjh"]
@@ -84,6 +85,10 @@ collision_mask = 33
 [node name="NavAgent" type="NavigationAgent3D" parent="." unique_id=120446349]
 path_desired_distance = 0.6
 avoidance_enabled = true
+
+[node name="WieldController" type="Node3D" parent="." unique_id=784012363]
+script = ExtResource("6_hxqyq")
+metadata/_custom_type_script = "uid://me201588er82"
 
 [node name="Audio" type="AudioStreamPlayer3D" parent="." unique_id=545162603]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5638493, -0.16451624)
