@@ -202,19 +202,22 @@ filter_enabled = true
 filters = ["%GeneralSkeleton:Head", "%GeneralSkeleton:LeftHand", "%GeneralSkeleton:LeftIndexDistal", "%GeneralSkeleton:LeftIndexIntermediate", "%GeneralSkeleton:LeftIndexProximal", "%GeneralSkeleton:LeftLittleDistal", "%GeneralSkeleton:LeftLittleIntermediate", "%GeneralSkeleton:LeftLittleProximal", "%GeneralSkeleton:LeftLowerArm", "%GeneralSkeleton:LeftMiddleDistal", "%GeneralSkeleton:LeftMiddleIntermediate", "%GeneralSkeleton:LeftMiddleProximal", "%GeneralSkeleton:LeftRingDistal", "%GeneralSkeleton:LeftRingIntermediate", "%GeneralSkeleton:LeftRingProximal", "%GeneralSkeleton:LeftShoulder", "%GeneralSkeleton:LeftThumbDistal", "%GeneralSkeleton:LeftThumbMetacarpal", "%GeneralSkeleton:LeftThumbProximal", "%GeneralSkeleton:LeftUpperArm", "%GeneralSkeleton:Neck", "%GeneralSkeleton:RightHand", "%GeneralSkeleton:RightIndexDistal", "%GeneralSkeleton:RightIndexIntermediate", "%GeneralSkeleton:RightIndexProximal", "%GeneralSkeleton:RightLittleDistal", "%GeneralSkeleton:RightLittleIntermediate", "%GeneralSkeleton:RightLittleProximal", "%GeneralSkeleton:RightLowerArm", "%GeneralSkeleton:RightMiddleDistal", "%GeneralSkeleton:RightMiddleIntermediate", "%GeneralSkeleton:RightMiddleProximal", "%GeneralSkeleton:RightRingDistal", "%GeneralSkeleton:RightRingIntermediate", "%GeneralSkeleton:RightRingProximal", "%GeneralSkeleton:RightShoulder", "%GeneralSkeleton:RightThumbDistal", "%GeneralSkeleton:RightThumbMetacarpal", "%GeneralSkeleton:RightThumbProximal", "%GeneralSkeleton:RightUpperArm", "%GeneralSkeleton:UpperChest"]
 
 [sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_w64io"]
+filter_enabled = true
+filters = ["%GeneralSkeleton:Head", "%GeneralSkeleton:LeftHand", "%GeneralSkeleton:LeftLowerArm", "%GeneralSkeleton:LeftShoulder", "%GeneralSkeleton:LeftUpperArm", "%GeneralSkeleton:Neck", "%GeneralSkeleton:RightHand", "%GeneralSkeleton:RightLowerArm", "%GeneralSkeleton:RightShoulder", "%GeneralSkeleton:RightUpperArm", "%GeneralSkeleton:UpperChest"]
 fadein_time = 0.2
 fadeout_time = 0.2
 
 [resource]
+graph_offset = Vector2(-426.06363, -162.68518)
 nodes/output/position = Vector2(360, -40)
 nodes/UpperBody/node = SubResource("AnimationNodeStateMachine_bsiym")
 nodes/UpperBody/position = Vector2(-493.33334, 160)
 nodes/UpperBodyBlend/node = SubResource("AnimationNodeBlend2_rpt3r")
-nodes/UpperBodyBlend/position = Vector2(146.66667, -40)
+nodes/UpperBodyBlend/position = Vector2(-160, -53.333332)
 nodes/LowerBody/node = SubResource("AnimationNodeStateMachine_f3ltb")
 nodes/LowerBody/position = Vector2(-493.33334, -40)
 nodes/Animation/node = SubResource("AnimationNodeAnimation_xqf0j")
 nodes/Animation/position = Vector2(-493.33334, 360)
 nodes/hurt/node = SubResource("AnimationNodeOneShot_w64io")
-nodes/hurt/position = Vector2(-53.333332, 133.33333)
-node_connections = [&"output", 0, &"UpperBodyBlend", &"UpperBodyBlend", 0, &"LowerBody", &"UpperBodyBlend", 1, &"hurt", &"hurt", 0, &"UpperBody", &"hurt", 1, &"Animation"]
+nodes/hurt/position = Vector2(173.33333, -53.333332)
+node_connections = [&"output", 0, &"hurt", &"UpperBodyBlend", 0, &"LowerBody", &"UpperBodyBlend", 1, &"UpperBody", &"hurt", 0, &"UpperBodyBlend", &"hurt", 1, &"Animation"]
