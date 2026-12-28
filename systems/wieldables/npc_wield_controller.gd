@@ -49,12 +49,10 @@ func do_weapon_attack() -> void:
 	if not _can_attack_with_weapon():
 		return
 
-	var player_sight_collision_point := npc.sight_detection.player_sight_collision_point
-	if player_sight_collision_point != Vector3.ZERO:
-		var from_position := npc.head.global_position
-		var forward_direction := from_position.direction_to(player_sight_collision_point)
-		_weapon.update(from_position, forward_direction, false, false, false, false)
-		_weapon.state_chart.send_event("onFiring")
+	var from_position := npc.head.global_position
+	var forward_direction := from_position.direction_to(npc.chase_target.head.global_position)
+	_weapon.update(from_position, forward_direction, false, false, false, false)
+	_weapon.state_chart.send_event("onFiring")
 
 
 func _spawn_weapon() -> void:
