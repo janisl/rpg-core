@@ -37,15 +37,16 @@ var upper_body_animation: UpperBodyAnimation:
 		upper_body_animation = value
 		match upper_body_animation:
 			UpperBodyAnimation.NEUTRAL:
-				_upper_body_travel("Neutral")
+				_upper_body_travel("Neutral", 0)
 			UpperBodyAnimation.FISTS:
-				_upper_body_travel("RaisedFists")
+				_upper_body_travel("RaisedFists", 1)
 			UpperBodyAnimation.PISTOL:
-				_upper_body_travel("PistolReady")
+				_upper_body_travel("PistolReady", 1)
 
 var _actor: Actor
 var _ragdoll_interactions: Array[InteractionComponent]
 var _anim_tree_state: AnimationNodeStateMachinePlayback
+var _upper_body_blend: float
 
 
 func _ready() -> void:
@@ -61,7 +62,7 @@ func _ready() -> void:
 	_anim_tree_state = animation_tree["parameters/LowerBody/playback"]
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if physical_bone_simulator.active:
 		return
 
@@ -70,6 +71,9 @@ func _physics_process(_delta: float) -> void:
 	animation_tree["parameters/LowerBody/Standing/blend_position"] = rel_velocity_xz / 4
 	animation_tree["parameters/LowerBody/Crouching/blend_position"] = rel_velocity_xz / 4
 
+	var upper_blend:float = animation_tree["parameters/UpperBodyBlend/blend_amount"]
+	animation_tree["parameters/UpperBodyBlend/blend_amount"] = move_toward(upper_blend, _upper_body_blend, delta * 4)
+
 
 func save_state() -> Dictionary:
 	var state := Dictionary()
@@ -77,6 +81,9 @@ func save_state() -> Dictionary:
 	state[&"head_turn_active"] = head_turn.active
 	state[&"head_turn_target"] = head_turn.target_node
 	state[&"look_pivot_rotation"] = look_pivot.rotation
+
+	state[&"is_crouching"] = is_crouching
+	state[&"upper_body_animation"] = upper_body_animation
 
 	state[&"is_ragdoll"] = physical_bone_simulator.active
 	if physical_bone_simulator.active:
@@ -91,6 +98,9 @@ func load_state(state: Dictionary) -> void:
 	head_turn.active = state.get(&"head_turn_active", false)
 	head_turn.target_node = state.get(&"head_turn_target", NodePath(""))
 	look_pivot.rotation = state.get(&"look_pivot_rotation", Vector3.ZERO)
+
+	is_crouching = state.get(&"is_crouching", false)
+	upper_body_animation = state.get(&"upper_body_animation", UpperBodyAnimation.NEUTRAL)
 
 	var is_ragdoll: bool = state.get(&"is_ragdoll", false)
 	if is_ragdoll:
@@ -132,7 +142,8 @@ func apply_force_to_ragdoll(hit_info: HitInfo) -> void:
 	physical_bone_chest.apply_central_impulse(hit_info.direction * 50)
 
 
-func _upper_body_travel(state: String) -> void:
+func _upper_body_travel(state: String, blend: float) -> void:
 	var upper_body_state: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/UpperBody/playback")
+	_upper_body_blend = blend
 	if upper_body_state.get_current_node() != state:
 		upper_body_state.travel(state)
