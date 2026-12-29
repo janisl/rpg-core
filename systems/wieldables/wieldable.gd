@@ -7,6 +7,7 @@ signal idle_started
 signal primary_action_prepare_started
 signal primary_action_started
 signal reload_started
+signal empty_started
 
 signal data_changed
 signal unequipped
@@ -106,6 +107,10 @@ func _emit_data_changed() -> void:
 
 func _emit_unequipped() -> void:
 	unequipped.emit()
+
+
+func _emit_empty_started() -> void:
+	empty_started.emit()
 
 
 func _on_equipping_state_entered() -> void:

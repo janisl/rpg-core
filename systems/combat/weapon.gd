@@ -31,10 +31,6 @@ func load_state(state: Dictionary) -> void:
 	_reload_timer = state.get(&"reload_timer", 0.0)
 
 
-func get_attack_time() -> float:
-	return _weapon_data.prepare_attack_time + 1.0 / _weapon_data.fire_rate
-
-
 func _get_magazine_ammo() -> int:
 	return _item_stack.metadata.get(MAGAZINE_KEY, 0)
 
@@ -271,6 +267,7 @@ func _on_reloading_state_physics_processing(delta: float) -> void:
 
 
 func _on_empty_state_entered() -> void:
+	_emit_empty_started()
 	print("Weapon empty!")
 
 

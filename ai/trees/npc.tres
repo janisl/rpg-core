@@ -228,7 +228,6 @@ target_var = "chase_target"
 
 [sub_resource type="BTAction" id="BTAction_cjb3d"]
 script = ExtResource("5_toeif")
-timer_var = "attack_count_down"
 target_var = "chase_target"
 
 [sub_resource type="BTSequence" id="BTSequence_cjb3d"]
