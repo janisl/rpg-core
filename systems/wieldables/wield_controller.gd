@@ -137,6 +137,7 @@ func _spawn_wieldable_scenes() -> void:
 		current_item_stack = null
 		wieldable_changed.emit()
 		is_changing_wieldables = false
+		player.rig.upper_body_animation = ActorRig.UpperBodyAnimation.NEUTRAL
 		return
 
 	wieldable_data = current_item_stack.item as WieldableData
@@ -144,6 +145,7 @@ func _spawn_wieldable_scenes() -> void:
 		current_item_stack = null
 		wieldable_changed.emit()
 		is_changing_wieldables = false
+		player.rig.upper_body_animation = ActorRig.UpperBodyAnimation.NEUTRAL
 		return
 
 	assert(wieldable_data.controller_scene, "Wieldable has no controller scene")
@@ -169,6 +171,7 @@ func _spawn_wieldable_scenes() -> void:
 
 	wieldable_changed.emit()
 	is_changing_wieldables = false
+	player.rig.upper_body_animation = ActorRig.UpperBodyAnimation.PISTOL
 
 
 func _on_primary_action_started() -> void:
