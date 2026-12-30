@@ -18,11 +18,33 @@ var _weapon_data: WeaponData
 var _weapon: Weapon
 var _weapon_third_person: ThirdPersonWieldable
 
+var _fire_down: bool
+var _start_fire_requested: bool
+var _stop_fire_requested: bool
+
 @onready var npc: SimpleEnemy = $".."
 
 
 func _ready() -> void:
 	add_to_group("persist_component")
+
+
+func _physics_process(_delta: float) -> void:
+	if not _weapon:
+		return
+
+	if _start_fire_requested:
+		_start_fire_requested = false
+		_fire_down = true
+	elif _stop_fire_requested:
+		_stop_fire_requested = false
+		_fire_down = false
+
+	var from_position := npc.head.global_position
+	var forward_direction := -npc.global_basis.z
+	if npc.chase_target:
+		forward_direction = from_position.direction_to(npc.chase_target.head.global_position)
+	_weapon.update(from_position, forward_direction, _fire_down, false, false, false)
 
 
 func save_state() -> Dictionary:
@@ -56,14 +78,18 @@ func get_weapon_range() -> float:
 	return _weapon_data.weapon_range
 
 
-func do_weapon_attack() -> void:
-	if not _can_attack_with_weapon():
+func start_fire() -> void:
+	if _stop_fire_requested:
+		_stop_fire_requested = false
 		return
+	_start_fire_requested = true
 
-	var from_position := npc.head.global_position
-	var forward_direction := from_position.direction_to(npc.chase_target.head.global_position)
-	_weapon.update(from_position, forward_direction, false, false, false, false)
-	_weapon.state_chart.send_event("onFiring")
+
+func stop_fire() -> void:
+	if _start_fire_requested:
+		_start_fire_requested = false
+		return
+	_stop_fire_requested = true
 
 
 func _spawn_weapon() -> void:
@@ -86,12 +112,6 @@ func _spawn_weapon() -> void:
 	npc.rig.attach_to_hand(_weapon_third_person)
 	_weapon_third_person.initialize(_weapon, 1)
 	_weapon_third_person.hide()
-
-
-func _can_attack_with_weapon() -> bool:
-	if _weapon_data.weapon_range <= 0.0:
-		return true
-	return not _weapon._fire_rate_timer > 0
 
 
 func _on_equip_started() -> void:

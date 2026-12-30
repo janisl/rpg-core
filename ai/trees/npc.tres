@@ -229,6 +229,7 @@ target_var = "chase_target"
 [sub_resource type="BTAction" id="BTAction_cjb3d"]
 script = ExtResource("5_toeif")
 target_var = "chase_target"
+can_see_var = "can_see_target"
 
 [sub_resource type="BTSequence" id="BTSequence_cjb3d"]
 custom_name = "Weapon attack"
