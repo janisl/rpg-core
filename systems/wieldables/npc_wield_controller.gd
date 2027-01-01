@@ -51,6 +51,9 @@ func save_state() -> Dictionary:
 	return {
 		&"weapon_equiped": _weapon_third_person && _weapon_third_person.visible,
 		&"state": state,
+		&"fire_down": _fire_down,
+		&"start_fire_requested": _start_fire_requested,
+		&"stop_fire_requested": _stop_fire_requested,
 	}
 
 
@@ -58,6 +61,9 @@ func load_state(saved_state: Dictionary) -> void:
 	if _weapon_third_person:
 		_weapon_third_person.visible = saved_state.get(&"weapon_equiped", false)
 	state = saved_state.get(&"state", State.NONE)
+	_fire_down = saved_state.get(&"fire_down", false)
+	_start_fire_requested = saved_state.get(&"start_fire_requested", false)
+	_stop_fire_requested = saved_state.get(&"stop_fire_requested", false)
 
 
 func is_using_weapon() -> bool:
